@@ -1,0 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
+import { PageHeader } from "@/components/app/page-header";
+import { StatusBadge } from "@/components/app/status-badge";
+import { useTasksList } from "@/lib/api/generated/endpoints/tasks/tasks";
+import type { TasksListOverdue, TasksListStatus } from "@/lib/api/generated/model";
+import { formatDate } from "@/lib/format";
+import { taskStatus } from "@/lib/format/status";
+
+const STATUSES = Object.keys(taskStatus) as TasksListStatus[];
+
+/** Tugas Saya: backend sudah membatasi daftar sesuai scope (PIC hanya `assigned`). */
+export default function TasksPage() {
+  const [f, setF] = useQueryStates({
+    q: parseAsString.withDefault(""),
+    status: parseAsString.withDefault(""),
+    overdue: parseAsString.withDefault(""),
+    page: parseAsInteger.withDefault(1),
+  });
+  const q = useTasksList({
+    page: f.page, pageSize: 20, q: f.q || undefined,
+    status: (f.status || undefined) as TasksListStatus | undefined,
+    overdue: (f.overdue || undefined) as TasksListOverdue | undefined,
+  });
+  const rows = q.data?.data.data ?? [];
+  const meta = q.data?.data.meta;
+  const pages = meta ? Math.max(1, Math.ceil(meta.total / meta.pageSize)) : 1;
+
+  return (
+    <>
+      <PageHeader title="Tugas Saya" description="Pekerjaan beserta PIC, status, dan bukti penyelesaiannya." />
+      <div className="mb-4 flex flex-col gap-2 sm:flex-row">
+        <Input className="flex-1" placeholder="Cari judul tugas" aria-label="Cari tugas" value={f.q}
+          onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />
+        <select aria-label="Filter status" className="h-9 rounded-md border bg-background px-3 text-sm" value={f.status}
+          onChange={(e) => setF({ status: e.target.value || null, page: 1 })}>
+          <option value="">Semua status</option>
+          {STATUSES.map((s) => <option key={s} value={s}>{taskStatus[s].label}</option>)}
+        </select>
+        <select aria-label="Filter keterlambatan" className="h-9 rounded-md border bg-background px-3 text-sm" value={f.overdue}
+          onChange={(e) => setF({ overdue: e.target.value || null, page: 1 })}>
+          <option value="">Semua</option>
+          <option value="true">Terlambat</option>
+        </select>
+      </div>
+      {q.isPending ? <PageSkeleton /> : q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : rows.length === 0 ? (
+        <EmptyState title="Tidak ada tugas" description="Tugas yang ditugaskan kepada Anda akan muncul di sini." />
+      ) : (
+        <>
+          <ul className="space-y-2">
+            {rows.map((t) => (
+              <li key={t.id}>
+                <Link href={`/tugas/${t.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
+                  <div className="min-w-0">
+                    <p className="font-medium">{t.title}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {t.startDate ? `Mulai ${formatDate(t.startDate)}` : "Belum dijadwalkan"}
+                      {t.evidenceRequired ? " · wajib bukti" : ""}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    <StatusBadge meta={taskStatus[t.status]} />
+                    {t.isOverdue && <span className="text-xs font-medium text-red-700 dark:text-red-300">Terlambat</span>}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">{meta?.total} tugas · halaman {f.page} dari {pages}</span>
+            <div className="flex gap-2">
+              <Button variant="outline" size="sm" disabled={f.page <= 1} onClick={() => setF({ page: f.page - 1 })}>Sebelumnya</Button>
+              <Button variant="outline" size="sm" disabled={f.page >= pages} onClick={() => setF({ page: f.page + 1 })}>Berikutnya</Button>
+            </div>
+          </div>
+        </>
+      )}
+    </>
+  );
+}

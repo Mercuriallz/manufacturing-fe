@@ -1,0 +1,119 @@
+import type {
+  AgreementDtoSignStatus,
+  ClientDtoRelationshipStatus,
+  ProductDtoSampleStatus,
+  ProjectDtoIntakeStatus,
+  ProjectDtoStatus,
+  SampleIterationDtoResult,
+  TaskDtoStatus,
+  DocumentDetailDtoStatus,
+} from "@/lib/api/generated/model";
+
+/** Warna konsisten di seluruh aplikasi (FE spec §12). Teks selalu tampil, warna bukan satu-satunya penanda. */
+export type StatusTone = "neutral" | "progress" | "waiting" | "success" | "danger" | "stopped";
+export interface StatusMeta {
+  label: string;
+  tone: StatusTone;
+}
+
+/**
+ * Tipe `Record<EnumDariGenerate, …>`: status baru dari backend membuat typecheck gagal sampai labelnya ditambahkan.
+ */
+export const clientStatus: Record<ClientDtoRelationshipStatus, StatusMeta> = {
+  lead: { label: "Lead", tone: "neutral" },
+  aktif: { label: "Aktif", tone: "success" },
+  nonaktif: { label: "Nonaktif", tone: "stopped" },
+  diakhiri: { label: "Diakhiri", tone: "stopped" },
+};
+
+export const sampleStatus: Record<ProductDtoSampleStatus, StatusMeta> = {
+  belum: { label: "Belum dimulai", tone: "neutral" },
+  pengembangan: { label: "Dalam pengembangan", tone: "progress" },
+  siap: { label: "Sampel siap", tone: "progress" },
+  menunggu: { label: "Menunggu tanggapan klien", tone: "waiting" },
+  revisi: { label: "Perlu revisi", tone: "waiting" },
+  disetujui: { label: "Disetujui", tone: "success" },
+  batal: { label: "Dibatalkan", tone: "stopped" },
+};
+
+export const sampleResult: Record<NonNullable<SampleIterationDtoResult>, StatusMeta> = {
+  menunggu: { label: "Menunggu", tone: "waiting" },
+  revisi: { label: "Revisi", tone: "waiting" },
+  disetujui: { label: "Disetujui", tone: "success" },
+  ditolak: { label: "Ditolak", tone: "danger" },
+};
+
+export const intakeStatus: Record<ProjectDtoIntakeStatus, StatusMeta> = {
+  lead_baru: { label: "Lead baru", tone: "neutral" },
+  pemeriksaan: { label: "Dalam pemeriksaan", tone: "progress" },
+  menunggu_dok: { label: "Menunggu dokumen klien", tone: "waiting" },
+  siap: { label: "Siap dilanjutkan", tone: "success" },
+  tidak_lanjut: { label: "Tidak dilanjutkan", tone: "stopped" },
+};
+
+export const projectStatus: Record<ProjectDtoStatus, StatusMeta> = {
+  aktif: { label: "Aktif", tone: "progress" },
+  produksi: { label: "Dalam produksi", tone: "progress" },
+  menunggu_selesai: { label: "Menunggu selesai", tone: "waiting" },
+  selesai: { label: "Selesai", tone: "success" },
+  monitoring: { label: "Monitoring", tone: "progress" },
+  khusus: { label: "Kasus khusus", tone: "danger" },
+  diakhiri: { label: "Diakhiri", tone: "stopped" },
+};
+
+export const taskStatus: Record<TaskDtoStatus, StatusMeta> = {
+  belum: { label: "Belum dimulai", tone: "neutral" },
+  proses: { label: "Dalam proses", tone: "progress" },
+  menunggu_klien: { label: "Menunggu klien", tone: "waiting" },
+  menunggu_internal: { label: "Menunggu internal", tone: "waiting" },
+  revisi: { label: "Revisi", tone: "waiting" },
+  selesai: { label: "Selesai", tone: "success" },
+  batal: { label: "Dibatalkan", tone: "stopped" },
+};
+
+export const agreementStatus: Record<AgreementDtoSignStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  review: { label: "Dalam review", tone: "progress" },
+  menunggu_ttd: { label: "Menunggu TTD", tone: "waiting" },
+  ditandatangani: { label: "Ditandatangani", tone: "success" },
+};
+
+export const documentStatus: Record<DocumentDetailDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  aktif: { label: "Aktif", tone: "success" },
+  diganti: { label: "Diganti versi baru", tone: "stopped" },
+  kedaluwarsa: { label: "Kedaluwarsa", tone: "danger" },
+};
+
+export const entityTypeLabel: Record<string, string> = {
+  badan_usaha: "Badan usaha",
+  perorangan: "Perorangan",
+};
+
+/** Nama aksi transisi untuk tombol (kode aksi dari backend → teks Indonesia). Aksi tak dikenal ditampilkan apa adanya. */
+export const actionLabel: Record<string, string> = {
+  activate: "Aktifkan",
+  deactivate: "Nonaktifkan",
+  terminate: "Akhiri hubungan",
+  drop: "Batalkan lead",
+  start_development: "Mulai pengembangan",
+  mark_ready: "Tandai siap",
+  send_to_client: "Kirim ke klien",
+  request_revision: "Minta revisi",
+  restart_development: "Kembali ke pengembangan",
+  approve: "Setujui",
+  cancel: "Batalkan",
+  start_review: "Mulai pemeriksaan",
+  request_documents: "Minta dokumen klien",
+  documents_received: "Dokumen diterima",
+  reject: "Tidak dilanjutkan",
+  start: "Mulai",
+  wait_client: "Menunggu klien",
+  wait_internal: "Menunggu internal",
+  resume: "Lanjutkan",
+  complete: "Selesaikan",
+  submit_review: "Ajukan review",
+  mark_signed: "Tandai ditandatangani",
+  reopen: "Buka kembali",
+};
+export const labelAction = (a: string) => actionLabel[a] ?? a.replace(/_/g, " ");

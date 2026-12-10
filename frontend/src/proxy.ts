@@ -1,0 +1,29 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+const SESSION_COOKIE = "sid";
+const PUBLIC_PATHS = ["/login"];
+
+/**
+ * Pemeriksaan keberadaan cookie sesi saja (FE spec §3). Validasi sebenarnya tetap di backend: cookie palsu atau
+ * kedaluwarsa menghasilkan 401 dari API, yang mengarahkan kembali ke /login.
+ */
+export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const hasSession = request.cookies.has(SESSION_COOKIE);
+
+  if (!hasSession && !isPublic) {
+    const url = new URL("/login", request.url);
+    url.searchParams.set("next", pathname + search);
+    return NextResponse.redirect(url);
+  }
+  if (hasSession && pathname === "/login") {
+    return NextResponse.redirect(new URL("/", request.url));
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  // Lewati aset statis dan API (diteruskan oleh rewrites)
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\..*).*)"],
+};

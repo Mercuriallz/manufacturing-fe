@@ -1,0 +1,62 @@
+"use client";
+
+import { createMongoAbility, type MongoAbility } from "@casl/ability";
+import { unpackRules } from "@casl/ability/extra";
+import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
+import { useRouter, usePathname } from "next/navigation";
+import { useAuthMe } from "@/lib/api/generated/endpoints/auth/auth";
+import { setUnauthorizedHandler } from "@/lib/api/fetcher";
+import type { MeDtoUser } from "@/lib/api/generated/model";
+
+type AppAbility = MongoAbility<[string, string]>;
+
+interface SessionValue {
+  user: MeDtoUser;
+  ability: AppAbility;
+  hasRole: (...codes: string[]) => boolean;
+}
+const SessionContext = createContext<SessionValue | null>(null);
+
+/**
+ * `GET /me` diambil sekali; user dan aturan ability (`@casl/ability/extra` packRules) masuk ke context (FE spec §3).
+ * Ability di sini hanya untuk kenyamanan UI (menyaring menu/tombol); keamanan tetap di backend.
+ * 401 dari API mana pun mengarahkan ke /login?next=…
+ */
+export function SessionProvider({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { data, isPending } = useAuthMe({ query: { staleTime: 5 * 60_000, retry: false } });
+
+  useEffect(() => {
+    setUnauthorizedHandler(() => router.replace(`/login?next=${encodeURIComponent(pathname)}`));
+    return () => setUnauthorizedHandler(undefined);
+  }, [router, pathname]);
+
+  const me = data?.data;
+  const value = useMemo<SessionValue | null>(() => {
+    if (!me) return null;
+    const ability = createMongoAbility<[string, string]>(
+      unpackRules(me.abilities as never) as never,
+    );
+    return { user: me.user, ability, hasRole: (...codes) => codes.some((c) => me.user.roles.includes(c)) };
+  }, [me]);
+
+  if (isPending || !value) return <>{fallback}</>;
+  return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+}
+
+export function useSession(): SessionValue {
+  const ctx = useContext(SessionContext);
+  if (!ctx) throw new Error("useSession harus dipakai di dalam <SessionProvider>");
+  return ctx;
+}
+
+/** `can('create', 'Client')` → boleh membuat klien (tingkat modul; kondisi baris diputuskan backend). */
+export function useCan() {
+  const { ability } = useSession();
+  return (action: string, subject: string) => ability.can(action, subject);
+}
+
+export function Can({ I, a, children }: { I: string; a: string; children: ReactNode }) {
+  return useCan()(I, a) ? <>{children}</> : null;
+}
