@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
 import { useTasksList } from "@/lib/api/generated/endpoints/tasks/tasks";
 import type { TasksListOverdue, TasksListStatus } from "@/lib/api/generated/model";
+import { useCanUnrestricted } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format";
 import { taskStatus } from "@/lib/format/status";
 
@@ -16,6 +17,8 @@ const STATUSES = Object.keys(taskStatus) as TasksListStatus[];
 
 /** Tugas Saya: backend sudah membatasi daftar sesuai scope (PIC hanya `assigned`). */
 export default function TasksPage() {
+  // Direktur dan Manager Ops melihat semua tugas (scope `all`); peran lain hanya tugas miliknya.
+  const allTasks = useCanUnrestricted()("read", "Task");
   const [f, setF] = useQueryStates({
     q: parseAsString.withDefault(""),
     status: parseAsString.withDefault(""),
@@ -33,7 +36,7 @@ export default function TasksPage() {
 
   return (
     <>
-      <PageHeader title="Tugas Saya" description="Pekerjaan beserta PIC, status, dan bukti penyelesaiannya." />
+      <PageHeader title={allTasks ? "Semua Tugas" : "Tugas Saya"} description={allTasks ? "Seluruh pekerjaan beserta PIC, status, dan bukti penyelesaiannya." : "Pekerjaan beserta PIC, status, dan bukti penyelesaiannya."} />
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <Input className="flex-1" placeholder="Cari judul tugas" aria-label="Cari tugas" value={f.q}
           onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />

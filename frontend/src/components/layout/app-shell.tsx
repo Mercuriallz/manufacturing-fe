@@ -25,13 +25,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, ability } = useSession();
   const logout = useAuthLogout();
 
-  // Menu disaring ability; "Pengguna" ikut modul konfigurasi (peran), "Hari Libur" selalu terbaca sebagai referensi,
-  // jadi menu pengaturan hanya untuk yang boleh mengubah.
+  // Menu disaring ability. Item ber-`gate: "manage"` (mis. Hari Libur, yang terbaca semua orang sebagai referensi)
+  // hanya tampil untuk yang boleh mengubah tanpa batasan scope.
+  const full = (a: string, s: string) => ability.rulesFor(a, s).some((r) => !r.conditions && !r.inverted);
   const visible = NAV.map((g) => ({
     ...g,
-    items: g.items.filter((i) =>
-      i.href.startsWith("/pengaturan") ? ability.can("update", i.subject) : ability.can("read", i.subject),
-    ),
+    items: g.items.filter((i) => (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject))),
   })).filter((g) => g.items.length);
 
   async function onLogout() {
@@ -57,7 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         render={<Link href={i.href} />}
                       >
                         <i.icon />
-                        <span>{i.label}</span>
+                        <span>{i.href === "/tugas" && full("read", "Task") ? "Semua Tugas" : i.label}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}

@@ -2,6 +2,7 @@ export * from './activity-logs/activity-logs.zod';
 export * from './agreements/agreements.zod';
 export * from './auth/auth.zod';
 export * from './clients/clients.zod';
+export * from './dashboard/dashboard.zod';
 export * from './documents/documents.zod';
 export * from './health/health.zod';
 export * from './holidays/holidays.zod';

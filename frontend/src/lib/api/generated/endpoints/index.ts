@@ -2,6 +2,7 @@ export * from './activity-logs/activity-logs';
 export * from './agreements/agreements';
 export * from './auth/auth';
 export * from './clients/clients';
+export * from './dashboard/dashboard';
 export * from './documents/documents';
 export * from './health/health';
 export * from './holidays/holidays';

@@ -57,6 +57,16 @@ export function useCan() {
   return (action: string, subject: string) => ability.can(action, subject);
 }
 
+/**
+ * Izin TANPA batasan kondisi (scope `all`). `can()` biasa ikut meloloskan aturan bersyarat (mis. `assigned`) pada
+ * pemeriksaan tingkat modul; untuk aksi administratif (kelola kalender/pengguna) pakai ini. Padanan `canUnrestricted` di backend.
+ */
+export function useCanUnrestricted() {
+  const { ability } = useSession();
+  return (action: string, subject: string) =>
+    ability.rulesFor(action, subject).some((r) => !r.conditions && !r.inverted);
+}
+
 export function Can({ I, a, children }: { I: string; a: string; children: ReactNode }) {
   return useCan()(I, a) ? <>{children}</> : null;
 }

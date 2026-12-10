@@ -1,0 +1,100 @@
+"use client";
+
+import Link from "next/link";
+import { AlertTriangle, CalendarClock, ClipboardList, FileSignature, FolderKanban, Package, Users, type LucideIcon } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
+import { PageHeader } from "@/components/app/page-header";
+import { useDashboardDirector } from "@/lib/api/generated/endpoints/dashboard/dashboard";
+import type { DashboardDirectorDtoAttentionItem } from "@/lib/api/generated/model";
+import { formatDate, formatDateTime } from "@/lib/format";
+import { cn } from "@/lib/utils";
+
+function Stat({ label, value, hint, href, icon: Icon, tone }: {
+  label: string; value: number; hint?: string; href: string; icon: LucideIcon; tone?: "danger" | "waiting";
+}) {
+  return (
+    <Link href={href} className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+      <Card className="h-full transition-colors group-hover:bg-muted/50">
+        <CardHeader className="flex-row items-center justify-between space-y-0 pb-2">
+          <CardDescription>{label}</CardDescription>
+          <Icon className="size-4 text-muted-foreground" aria-hidden />
+        </CardHeader>
+        <CardContent>
+          <p className={cn("text-3xl font-semibold tabular-nums",
+            tone === "danger" && value > 0 && "text-red-700 dark:text-red-300",
+            tone === "waiting" && value > 0 && "text-amber-700 dark:text-amber-300")}>{value}</p>
+          {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+        </CardContent>
+      </Card>
+    </Link>
+  );
+}
+
+const ATTENTION_HREF: Record<string, string> = { tasks: "/tugas", agreements: "/perjanjian" };
+const ATTENTION_LABEL: Record<DashboardDirectorDtoAttentionItem["kind"], { text: string; className: string }> = {
+  task_overdue: { text: "Terlambat", className: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200" },
+  agreement_review: { text: "Perlu keputusan", className: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200" },
+  agreement_expiring: { text: "Segera berakhir", className: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200" },
+};
+
+/** Modul yang angkanya baru tersedia setelah modulnya dibangun (BRD §25); ditampilkan agar tidak dikira nol. */
+const COMING_SOON = ["PO aktif", "Produksi berjalan", "Notifikasi BPOM mendekati tenggat", "Invoice belum lunas", "Total Deposit", "Komplain"];
+
+/** Dashboard Direktur (BRD §25): ringkasan seluruh perusahaan + "Critical Attention". Angka dihitung backend. */
+export function DirectorDashboard() {
+  const q = useDashboardDirector({ query: { refetchInterval: 60_000 } });
+  if (q.isPending) return <PageSkeleton rows={4} />;
+  if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
+  const { counts: c, attention, expiringWithinDays, generatedAt } = q.data.data;
+
+  return (
+    <>
+      <PageHeader title="Dashboard" description={`Ringkasan seluruh perusahaan · diperbarui ${formatDateTime(generatedAt)}`} />
+
+      <section aria-labelledby="attention" className="mb-6">
+        <h2 id="attention" className="mb-2 flex items-center gap-2 text-sm font-semibold">
+          <AlertTriangle className="size-4 text-amber-600" aria-hidden /> Critical Attention
+        </h2>
+        {attention.length === 0 ? (
+          <EmptyState title="Tidak ada yang mendesak" description="Tidak ada tugas terlambat atau perjanjian yang menunggu keputusan." />
+        ) : (
+          <ul className="divide-y rounded-lg border">
+            {attention.map((a) => (
+              <li key={`${a.kind}-${a.ref.id}`}>
+                <Link href={`${ATTENTION_HREF[a.ref.type] ?? "/"}/${a.ref.id}`} className="flex items-center justify-between gap-3 p-3 hover:bg-muted/50">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{a.title}</p>
+                    <p className="text-xs text-muted-foreground">{a.detail}{a.date ? ` · ${formatDate(a.date)}` : ""}</p>
+                  </div>
+                  <Badge variant="secondary" className={cn("shrink-0 font-medium", ATTENTION_LABEL[a.kind].className)}>{ATTENTION_LABEL[a.kind].text}</Badge>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <section aria-label="Angka utama" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Stat label="Klien aktif" value={c.activeClients} hint={`${c.leadClients} lead`} href="/klien?status=aktif" icon={Users} />
+        <Stat label="Produk aktif" value={c.activeProducts} hint={`${c.productsAwaitingClient} menunggu tanggapan klien`} href="/produk" icon={Package} />
+        <Stat label="Proyek berjalan" value={c.activeProjects} hint={`${c.projectsInIntake} masih tahap intake`} href="/proyek" icon={FolderKanban} />
+        <Stat label="Tugas terbuka" value={c.openTasks} href="/tugas" icon={ClipboardList} />
+        <Stat label="Tugas terlambat" value={c.overdueTasks} hint="Dihitung otomatis; aktif setelah Deadline Engine (Fase 3)" href="/tugas?overdue=true" icon={AlertTriangle} tone="danger" />
+        <Stat label="Perjanjian menunggu persetujuan" value={c.agreementsAwaitingApproval} href="/perjanjian?status=review" icon={FileSignature} tone="waiting" />
+        <Stat label="Perjanjian segera berakhir" value={c.agreementsExpiring} hint={`Berakhir ≤ ${expiringWithinDays} hari`} href={`/perjanjian?status=ditandatangani&expiring=${expiringWithinDays}`} icon={CalendarClock} tone="waiting" />
+      </section>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="text-sm">Menyusul bersama modulnya</CardTitle>
+          <CardDescription>Belum ada angkanya karena modulnya belum dibangun (bukan berarti nol).</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-wrap gap-2">
+          {COMING_SOON.map((m) => <Badge key={m} variant="outline">{m}</Badge>)}
+        </CardContent>
+      </Card>
+    </>
+  );
+}
