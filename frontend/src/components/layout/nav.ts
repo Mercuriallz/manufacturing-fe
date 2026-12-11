@@ -11,6 +11,11 @@ export interface NavItem {
    * Aturan bersyarat (scope `assigned`) tidak dihitung, karena lolos `can()` tingkat modul tetapi ditolak backend.
    */
   gate?: "read" | "manage";
+  /**
+   * Menu data induk: hanya tampil bila peran punya aksi selain melihat (buat, ubah, verifikasi, setujui, usulkan, delegasi).
+   * Peran yang hanya boleh membaca tidak melihat menunya. Direktur dikecualikan karena perannya mengawasi.
+   */
+  needsAction?: boolean;
   /** Tampil juga untuk peran ini walau gate gagal (dashboard per peran, BRD §26–28). */
   roles?: string[];
 }
@@ -33,14 +38,14 @@ export const NAV: NavGroup[] = [
   {
     label: "Komersial",
     items: [
-      { label: "Klien", href: "/klien", icon: Building2, subject: "Client" },
-      { label: "Produk", href: "/produk", icon: Package, subject: "Product" },
-      { label: "Proyek", href: "/proyek", icon: FolderKanban, subject: "Project" },
-      { label: "Notifikasi BPOM", href: "/bpom", icon: ShieldCheck, subject: "BpomNotification" },
-      { label: "Purchase Order", href: "/po", icon: ShoppingCart, subject: "PurchaseOrder" },
+      { label: "Klien", href: "/klien", icon: Building2, subject: "Client", needsAction: true },
+      { label: "Produk", href: "/produk", icon: Package, subject: "Product", needsAction: true },
+      { label: "Proyek", href: "/proyek", icon: FolderKanban, subject: "Project", needsAction: true },
+      { label: "Notifikasi BPOM", href: "/bpom", icon: ShieldCheck, subject: "BpomNotification", needsAction: true },
+      { label: "Purchase Order", href: "/po", icon: ShoppingCart, subject: "PurchaseOrder", needsAction: true },
     ],
   },
-  { label: "Legal", items: [{ label: "Perjanjian", href: "/perjanjian", icon: Handshake, subject: "Agreement" }] },
+  { label: "Legal", items: [{ label: "Perjanjian", href: "/perjanjian", icon: Handshake, subject: "Agreement", needsAction: true }] },
   {
     label: "Lainnya",
     items: [

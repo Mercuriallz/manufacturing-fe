@@ -29,9 +29,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // Menu disaring ability. Item ber-`gate: "manage"` (mis. Hari Libur, yang terbaca semua orang sebagai referensi)
   // hanya tampil untuk yang boleh mengubah tanpa batasan scope.
   const full = (a: string, s: string) => ability.rulesFor(a, s).some((r) => !r.conditions && !r.inverted);
+  const ACTIONS = ["create", "update", "approve", "verify", "submit", "delegate"];
+  const canAct = (subject: string) => ACTIONS.some((a) => ability.can(a, subject));
   const visible = NAV.map((g) => ({
     ...g,
-    items: g.items.filter((i) => (i.roles && hasRole(...i.roles)) || (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject))),
+    items: g.items.filter((i) => (i.roles && hasRole(...i.roles)) || (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject) && (!i.needsAction || hasRole("DIR") || canAct(i.subject)))),
   })).filter((g) => g.items.length);
 
   async function onLogout() {
