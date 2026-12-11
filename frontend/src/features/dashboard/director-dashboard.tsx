@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, ClipboardList, FileSignature, FolderKanban, Package, Users } from "lucide-react";
+import { AlertTriangle, CalendarClock, ClipboardList, FileSignature, FolderKanban, Package, ShoppingCart, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
@@ -12,22 +12,23 @@ import { formatDate, formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Stat } from "./dashboard-parts";
 
-const ATTENTION_HREF: Record<string, string> = { tasks: "/tugas", agreements: "/perjanjian" };
+const ATTENTION_HREF: Record<string, string> = { tasks: "/tugas", agreements: "/perjanjian", purchase_orders: "/po" };
 const ATTENTION_LABEL: Record<DashboardDirectorDtoAttentionItem["kind"], { text: string; className: string }> = {
   task_overdue: { text: "Terlambat", className: "bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200" },
   agreement_review: { text: "Perlu keputusan", className: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200" },
   agreement_expiring: { text: "Segera berakhir", className: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200" },
+  po_decision: { text: "Perlu keputusan", className: "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200" },
 };
 
 /** Modul yang angkanya baru tersedia setelah modulnya dibangun (BRD §25); ditampilkan agar tidak dikira nol. */
-const COMING_SOON = ["PO aktif", "Produksi berjalan", "Notifikasi BPOM mendekati tenggat", "Invoice belum lunas", "Total Deposit", "Komplain"];
+const COMING_SOON = ["Produksi berjalan", "Notifikasi BPOM mendekati tenggat", "Invoice belum lunas", "Total Deposit", "Komplain"];
 
 /** Dashboard Direktur (BRD §25): ringkasan seluruh perusahaan + "Critical Attention". Angka dihitung backend. */
 export function DirectorDashboard() {
   const q = useDashboardDirector({ query: { refetchInterval: 60_000 } });
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, attention, expiringWithinDays, generatedAt } = q.data.data;
+  const { counts: c, attention, delayByParty: d, expiringWithinDays, generatedAt } = q.data.data;
 
   return (
     <>
@@ -60,11 +61,27 @@ export function DirectorDashboard() {
         <Stat label="Klien aktif" value={c.activeClients} hint={`${c.leadClients} lead`} href="/klien?status=aktif" icon={Users} />
         <Stat label="Produk aktif" value={c.activeProducts} hint={`${c.productsAwaitingClient} menunggu tanggapan klien`} href="/produk" icon={Package} />
         <Stat label="Proyek berjalan" value={c.activeProjects} hint={`${c.projectsInIntake} masih tahap intake`} href="/proyek" icon={FolderKanban} />
+        <Stat label="PO aktif" value={c.activePurchaseOrders} href="/po?status=aktif" icon={ShoppingCart} />
         <Stat label="Tugas terbuka" value={c.openTasks} href="/tugas" icon={ClipboardList} />
-        <Stat label="Tugas terlambat" value={c.overdueTasks} hint="Dihitung otomatis; aktif setelah Deadline Engine (Fase 3)" href="/tugas?overdue=true" icon={AlertTriangle} tone="danger" />
+        <Stat label="Tugas terlambat" value={c.overdueTasks} hint="Dihitung otomatis dari deadline" href="/tugas?overdue=true" icon={AlertTriangle} tone="danger" />
         <Stat label="Perjanjian menunggu persetujuan" value={c.agreementsAwaitingApproval} href="/perjanjian?status=review" icon={FileSignature} tone="waiting" />
         <Stat label="Perjanjian segera berakhir" value={c.agreementsExpiring} hint={`Berakhir ≤ ${expiringWithinDays} hari`} href={`/perjanjian?status=ditandatangani&expiring=${expiringWithinDays}`} icon={CalendarClock} tone="waiting" />
       </section>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle className="text-sm">Keterlambatan menurut pihak penyebab</CardTitle>
+          <CardDescription>Tugas terlambat atau sedang menunggu, dikelompokkan menurut penyebab yang dicatat PIC (BRD §23).</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+            <div><dt className="text-xs text-muted-foreground">Klien</dt><dd className="text-xl font-semibold">{d.klien}</dd></div>
+            <div><dt className="text-xs text-muted-foreground">Perusahaan</dt><dd className="text-xl font-semibold">{d.perusahaan}</dd></div>
+            <div><dt className="text-xs text-muted-foreground">Eksternal</dt><dd className="text-xl font-semibold">{d.eksternal}</dd></div>
+            <div><dt className="text-xs text-muted-foreground">Belum dicatat penyebabnya</dt><dd className="text-xl font-semibold">{d.tanpaPenyebab}</dd></div>
+          </dl>
+        </CardContent>
+      </Card>
 
       <Card className="mt-6">
         <CardHeader>

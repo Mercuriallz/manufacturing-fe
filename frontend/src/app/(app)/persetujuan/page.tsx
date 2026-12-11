@@ -12,7 +12,7 @@ import type { ApprovalsListScope } from "@/lib/api/generated/model";
 import { formatDateTime } from "@/lib/format";
 import { approvalStatus } from "@/lib/format/status";
 
-const HREF: Record<string, string> = { agreements: "/perjanjian" };
+const HREF: Record<string, string> = { agreements: "/perjanjian", purchase_orders: "/po" };
 const TABS: { value: ApprovalsListScope; label: string; empty: string }[] = [
   { value: "actionable", label: "Menunggu saya", empty: "Tidak ada yang menunggu keputusan Anda." },
   { value: "open", label: "Semua yang menunggu", empty: "Tidak ada permintaan yang sedang menunggu." },

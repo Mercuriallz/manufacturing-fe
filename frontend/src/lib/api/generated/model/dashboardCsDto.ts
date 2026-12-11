@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { DashboardCsDtoAwaitingDocumentsItem } from './dashboardCsDtoAwaitingDocumentsItem';
+import type { DashboardCsDtoAwaitingPoItem } from './dashboardCsDtoAwaitingPoItem';
 import type { DashboardCsDtoAwaitingSampleItem } from './dashboardCsDtoAwaitingSampleItem';
 import type { DashboardCsDtoCounts } from './dashboardCsDtoCounts';
 import type { DashboardCsDtoFollowUpsItem } from './dashboardCsDtoFollowUpsItem';
@@ -14,6 +15,7 @@ export interface DashboardCsDto {
   generatedAt: string;
   counts: DashboardCsDtoCounts;
   followUps: DashboardCsDtoFollowUpsItem[];
+  awaitingPo: DashboardCsDtoAwaitingPoItem[];
   awaitingDocuments: DashboardCsDtoAwaitingDocumentsItem[];
   awaitingSample: DashboardCsDtoAwaitingSampleItem[];
   inBpom: DashboardCsDtoInBpomItem[];

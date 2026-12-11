@@ -12,4 +12,5 @@ export const DashboardDirectorDtoAttentionItemKind = {
   task_overdue: 'task_overdue',
   agreement_review: 'agreement_review',
   agreement_expiring: 'agreement_expiring',
+  po_decision: 'po_decision',
 } as const;

@@ -32,7 +32,7 @@ export function Stat({ label, value, hint, href, icon: Icon, tone }: {
 
 /** Tautan ke halaman detail entitas dari `ref.type` (nama tabel). */
 export const ENTITY_PATH: Record<string, string> = {
-  tasks: "/tugas", agreements: "/perjanjian", products: "/produk", projects: "/proyek", clients: "/klien", bpom_notifications: "/bpom",
+  tasks: "/tugas", agreements: "/perjanjian", products: "/produk", projects: "/proyek", clients: "/klien", bpom_notifications: "/bpom", purchase_orders: "/po",
 };
 
 export interface DashItem {

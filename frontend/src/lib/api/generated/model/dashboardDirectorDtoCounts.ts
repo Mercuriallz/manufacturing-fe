@@ -56,4 +56,9 @@ export type DashboardDirectorDtoCounts = {
      * @maximum 9007199254740991
      */
   agreementsExpiring: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  activePurchaseOrders: number;
 };

@@ -7,6 +7,7 @@
 import type { DashboardLegalDtoCounts } from './dashboardLegalDtoCounts';
 import type { DashboardLegalDtoDeadlinesItem } from './dashboardLegalDtoDeadlinesItem';
 import type { DashboardLegalDtoExpiringItem } from './dashboardLegalDtoExpiringItem';
+import type { DashboardLegalDtoPosToVerifyItem } from './dashboardLegalDtoPosToVerifyItem';
 import type { DashboardLegalDtoUnsignedItem } from './dashboardLegalDtoUnsignedItem';
 
 export interface DashboardLegalDto {
@@ -17,6 +18,7 @@ export interface DashboardLegalDto {
      */
   expiringWithinDays: number;
   counts: DashboardLegalDtoCounts;
+  posToVerify: DashboardLegalDtoPosToVerifyItem[];
   /**
      * @minimum -9007199254740991
      * @maximum 9007199254740991

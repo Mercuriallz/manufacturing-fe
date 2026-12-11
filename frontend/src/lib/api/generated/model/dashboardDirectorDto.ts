@@ -6,6 +6,7 @@
  */
 import type { DashboardDirectorDtoAttentionItem } from './dashboardDirectorDtoAttentionItem';
 import type { DashboardDirectorDtoCounts } from './dashboardDirectorDtoCounts';
+import type { DashboardDirectorDtoDelayByParty } from './dashboardDirectorDtoDelayByParty';
 
 export interface DashboardDirectorDto {
   generatedAt: string;
@@ -15,5 +16,6 @@ export interface DashboardDirectorDto {
      */
   expiringWithinDays: number;
   counts: DashboardDirectorDtoCounts;
+  delayByParty: DashboardDirectorDtoDelayByParty;
   attention: DashboardDirectorDtoAttentionItem[];
 }

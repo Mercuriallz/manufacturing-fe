@@ -46,4 +46,9 @@ export type DashboardCsDtoCounts = {
      * @maximum 9007199254740991
      */
   approvalsWaiting: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  posAwaitingClient: number;
 };

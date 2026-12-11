@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { TasksListEntityType } from './tasksListEntityType';
+import type { TasksListNeedsDelayReason } from './tasksListNeedsDelayReason';
 import type { TasksListOverdue } from './tasksListOverdue';
 import type { TasksListStatus } from './tasksListStatus';
 
@@ -28,4 +29,5 @@ export type TasksListParams = {
   picUserId?: string;
   status?: TasksListStatus;
   overdue?: TasksListOverdue;
+  needsDelayReason?: TasksListNeedsDelayReason;
 };

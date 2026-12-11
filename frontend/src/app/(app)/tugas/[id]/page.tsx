@@ -11,6 +11,7 @@ import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AssignDialog } from "@/features/tasks/assign-dialog";
+import { DelayReasonCard } from "@/features/tasks/delay-reason-card";
 import { useTaskDetail } from "@/features/tasks/hooks";
 import { ENTITY_HREF } from "@/features/tasks/task-form-dialog";
 import { useUserDirectory } from "@/features/users/use-user-directory";
@@ -24,6 +25,7 @@ export default function TaskDetailPage({ params }: { params: Promise<{ id: strin
   const { detail, task, transitions, transitionsLoading, runTransition } = useTaskDetail(id);
   const directory = useUserDirectory();
   const canDelegate = useCan()("delegate", "Task");
+  const canUpdate = useCan()("update", "Task");
   const [assigning, setAssigning] = useState(false);
   if (detail.isPending) return <PageSkeleton />;
   if (detail.isError || !task) return <ErrorState error={detail.error} onRetry={() => detail.refetch()} />;
@@ -35,6 +37,9 @@ export default function TaskDetailPage({ params }: { params: Promise<{ id: strin
         description={[task.isOverdue ? "Terlambat" : null, task.startDate ? `Mulai ${formatDate(task.startDate)}` : null].filter(Boolean).join(" · ")}
         actions={<>{canDelegate && task.status !== "selesai" && task.status !== "batal" && <Button variant="outline" onClick={() => setAssigning(true)}>Ubah PIC</Button>}<TransitionActions data={transitions} isLoading={transitionsLoading} onRun={runTransition} /></>}
       />
+      {task.status !== "selesai" && task.status !== "batal" && (
+        <DelayReasonCard key={`${task.delayReasonId}-${task.delayNote}`} task={task} canEdit={canUpdate} />
+      )}
       <Tabs defaultValue="bukti">
         <TabsList>
           <TabsTrigger value="bukti">Bukti ({task.evidenceCount})</TabsTrigger>
@@ -56,7 +61,7 @@ export default function TaskDetailPage({ params }: { params: Promise<{ id: strin
             <div><dt className="text-xs text-muted-foreground">Tanggal mulai</dt><dd>{task.startDate ? formatDate(task.startDate) : "–"}</dd></div>
             <div><dt className="text-xs text-muted-foreground">Selesai pada</dt><dd>{task.completedAt ? formatDateTime(task.completedAt) : "–"}</dd></div>
             <div><dt className="text-xs text-muted-foreground">Wajib bukti</dt><dd>{task.evidenceRequired ? "Ya" : "Tidak"}</dd></div>
-            <div><dt className="text-xs text-muted-foreground">Alasan keterlambatan</dt><dd>{task.delayNote ?? "–"}</dd></div>
+            <div><dt className="text-xs text-muted-foreground">Catatan penyebab tertunda</dt><dd>{task.delayNote ?? "–"}</dd></div>
             <div>
               <dt className="text-xs text-muted-foreground">Terkait</dt>
               <dd>{ENTITY_HREF[task.entityType] ? <Link className="hover:underline" href={`${ENTITY_HREF[task.entityType]}/${task.entityId}`}>{task.entityType} #{task.entityId}</Link> : `${task.entityType} #${task.entityId}`}</dd>

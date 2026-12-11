@@ -27,6 +27,8 @@ import type {
   AssignTaskDto,
   AvailableTransitionsDto,
   CreateTaskDto,
+  DelayReasonListDto,
+  SetDelayReasonDto,
   TaskDetailDto,
   TaskDto,
   TaskPageDto,
@@ -454,6 +456,86 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getTasksUpdateMutationOptions(options), queryClient);
     }
+    export type tasksSetDelayReasonResponse200 = {
+  data: TaskDto
+  status: 200
+}
+
+export type tasksSetDelayReasonResponseSuccess = (tasksSetDelayReasonResponse200) & {
+  headers: Headers;
+};
+;
+
+export type tasksSetDelayReasonResponse = (tasksSetDelayReasonResponseSuccess)
+
+export const getTasksSetDelayReasonUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/tasks/${id}/delay-reason`
+}
+
+export const tasksSetDelayReason = async (id: string,
+    setDelayReasonDto: SetDelayReasonDto, options?: Parameters<typeof apiFetch>[1]): Promise<tasksSetDelayReasonResponse> => {
+
+  return apiFetch<tasksSetDelayReasonResponse>(getTasksSetDelayReasonUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(setDelayReasonDto)
+  }
+);}
+
+
+
+
+
+export const getTasksSetDelayReasonMutationKey = () => ['tasksSetDelayReason'] as const;
+
+export const getTasksSetDelayReasonMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tasksSetDelayReason>>, TError,TasksSetDelayReasonMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof tasksSetDelayReason>>, TError,TasksSetDelayReasonMutationVariables, TContext> => {
+
+const mutationKey = getTasksSetDelayReasonMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof tasksSetDelayReason>>, TasksSetDelayReasonMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  tasksSetDelayReason(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type TasksSetDelayReasonMutationResult = NonNullable<Awaited<ReturnType<typeof tasksSetDelayReason>>>
+    export type TasksSetDelayReasonMutationBody = SetDelayReasonDto
+    export type TasksSetDelayReasonMutationError = unknown
+    export type TasksSetDelayReasonMutationVariables = {id: string;data: SetDelayReasonDto}
+
+    export const useTasksSetDelayReason = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof tasksSetDelayReason>>, TError,TasksSetDelayReasonMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof tasksSetDelayReason>>,
+        TError,
+        TasksSetDelayReasonMutationVariables,
+        TContext
+      > => {
+      return useMutation(getTasksSetDelayReasonMutationOptions(options), queryClient);
+    }
     export type tasksAssignResponse201 = {
   data: TaskDto
   status: 201
@@ -719,3 +801,108 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getTasksTransitionMutationOptions(options), queryClient);
     }
+    export type delayReasonsListResponse200 = {
+  data: DelayReasonListDto
+  status: 200
+}
+
+export type delayReasonsListResponseSuccess = (delayReasonsListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type delayReasonsListResponse = (delayReasonsListResponseSuccess)
+
+export const getDelayReasonsListUrl = () => {
+
+
+
+
+  return `/api/v1/delay-reasons`
+}
+
+export const delayReasonsList = async ( options?: Parameters<typeof apiFetch>[1]): Promise<delayReasonsListResponse> => {
+
+  return apiFetch<delayReasonsListResponse>(getDelayReasonsListUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDelayReasonsListQueryKey = () => {
+    return [
+    `/api/v1/delay-reasons`
+    ] as const;
+    }
+
+
+export const getDelayReasonsListQueryOptions = <TData = Awaited<ReturnType<typeof delayReasonsList>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof delayReasonsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDelayReasonsListQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof delayReasonsList>>> = ({ signal }) => delayReasonsList({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof delayReasonsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DelayReasonsListQueryResult = NonNullable<Awaited<ReturnType<typeof delayReasonsList>>>
+export type DelayReasonsListQueryError = unknown
+
+
+export function useDelayReasonsList<TData = Awaited<ReturnType<typeof delayReasonsList>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof delayReasonsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof delayReasonsList>>,
+          TError,
+          Awaited<ReturnType<typeof delayReasonsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDelayReasonsList<TData = Awaited<ReturnType<typeof delayReasonsList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof delayReasonsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof delayReasonsList>>,
+          TError,
+          Awaited<ReturnType<typeof delayReasonsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDelayReasonsList<TData = Awaited<ReturnType<typeof delayReasonsList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof delayReasonsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDelayReasonsList<TData = Awaited<ReturnType<typeof delayReasonsList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof delayReasonsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDelayReasonsListQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+

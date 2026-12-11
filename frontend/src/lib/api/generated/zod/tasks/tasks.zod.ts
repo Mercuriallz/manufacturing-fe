@@ -72,7 +72,8 @@ export const TasksListQueryParams = zod.object({
   "entityId": zod.string().regex(tasksListQueryEntityIdRegExp).optional(),
   "picUserId": zod.string().regex(tasksListQueryPicUserIdRegExp).optional(),
   "status": zod.enum(['belum', 'proses', 'menunggu_klien', 'menunggu_internal', 'revisi', 'selesai', 'batal']).optional(),
-  "overdue": zod.enum(['true', 'false']).optional()
+  "overdue": zod.enum(['true', 'false']).optional(),
+  "needsDelayReason": zod.enum(['true', 'false']).optional()
 })
 
 export const tasksListResponseMetaPageMin = -9007199254740991;
@@ -203,6 +204,43 @@ export const TasksUpdateResponse = zod.object({
   "deletedAt": zod.string().nullable()
 })
 
+export const TasksSetDelayReasonParams = zod.object({
+  "id": zod.string()
+})
+
+export const tasksSetDelayReasonBodyDelayReasonIdRegExp = new RegExp('^\\d+$');
+export const tasksSetDelayReasonBodyNoteMax = 1000;
+
+
+
+export const TasksSetDelayReasonBody = zod.object({
+  "delayReasonId": zod.string().regex(tasksSetDelayReasonBodyDelayReasonIdRegExp).nullable(),
+  "note": zod.string().max(tasksSetDelayReasonBodyNoteMax).optional()
+})
+
+export const TasksSetDelayReasonResponse = zod.object({
+  "id": zod.string(),
+  "entityType": zod.string(),
+  "entityId": zod.string(),
+  "activityCode": zod.string().nullable(),
+  "title": zod.string(),
+  "picUserId": zod.string().nullable(),
+  "startDate": zod.string().nullable(),
+  "deadlineId": zod.string().nullable(),
+  "status": zod.enum(['belum', 'proses', 'menunggu_klien', 'menunggu_internal', 'revisi', 'selesai', 'batal']),
+  "isOverdue": zod.boolean(),
+  "evidenceRequired": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "nextTaskId": zod.string().nullable(),
+  "completedAt": zod.string().nullable(),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
 export const TasksAssignParams = zod.object({
   "id": zod.string()
 })
@@ -282,5 +320,14 @@ export const TasksTransitionResponse = zod.object({
   "from": zod.string(),
   "to": zod.string(),
   "entity": zod.unknown()
+})
+
+export const DelayReasonsListResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "party": zod.string(),
+  "requiresNote": zod.boolean()
+}))
 })
 

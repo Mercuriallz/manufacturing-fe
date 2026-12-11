@@ -40,6 +40,21 @@ export const dashboardDirectorResponseCountsAgreementsAwaitingApprovalMax = 9007
 export const dashboardDirectorResponseCountsAgreementsExpiringMin = -9007199254740991;
 export const dashboardDirectorResponseCountsAgreementsExpiringMax = 9007199254740991;
 
+export const dashboardDirectorResponseCountsActivePurchaseOrdersMin = -9007199254740991;
+export const dashboardDirectorResponseCountsActivePurchaseOrdersMax = 9007199254740991;
+
+export const dashboardDirectorResponseDelayByPartyKlienMin = -9007199254740991;
+export const dashboardDirectorResponseDelayByPartyKlienMax = 9007199254740991;
+
+export const dashboardDirectorResponseDelayByPartyPerusahaanMin = -9007199254740991;
+export const dashboardDirectorResponseDelayByPartyPerusahaanMax = 9007199254740991;
+
+export const dashboardDirectorResponseDelayByPartyEksternalMin = -9007199254740991;
+export const dashboardDirectorResponseDelayByPartyEksternalMax = 9007199254740991;
+
+export const dashboardDirectorResponseDelayByPartyTanpaPenyebabMin = -9007199254740991;
+export const dashboardDirectorResponseDelayByPartyTanpaPenyebabMax = 9007199254740991;
+
 
 
 export const DashboardDirectorResponse = zod.object({
@@ -55,10 +70,17 @@ export const DashboardDirectorResponse = zod.object({
   "openTasks": zod.int().min(dashboardDirectorResponseCountsOpenTasksMin).max(dashboardDirectorResponseCountsOpenTasksMax),
   "overdueTasks": zod.int().min(dashboardDirectorResponseCountsOverdueTasksMin).max(dashboardDirectorResponseCountsOverdueTasksMax),
   "agreementsAwaitingApproval": zod.int().min(dashboardDirectorResponseCountsAgreementsAwaitingApprovalMin).max(dashboardDirectorResponseCountsAgreementsAwaitingApprovalMax),
-  "agreementsExpiring": zod.int().min(dashboardDirectorResponseCountsAgreementsExpiringMin).max(dashboardDirectorResponseCountsAgreementsExpiringMax)
+  "agreementsExpiring": zod.int().min(dashboardDirectorResponseCountsAgreementsExpiringMin).max(dashboardDirectorResponseCountsAgreementsExpiringMax),
+  "activePurchaseOrders": zod.int().min(dashboardDirectorResponseCountsActivePurchaseOrdersMin).max(dashboardDirectorResponseCountsActivePurchaseOrdersMax)
+}),
+  "delayByParty": zod.object({
+  "klien": zod.int().min(dashboardDirectorResponseDelayByPartyKlienMin).max(dashboardDirectorResponseDelayByPartyKlienMax),
+  "perusahaan": zod.int().min(dashboardDirectorResponseDelayByPartyPerusahaanMin).max(dashboardDirectorResponseDelayByPartyPerusahaanMax),
+  "eksternal": zod.int().min(dashboardDirectorResponseDelayByPartyEksternalMin).max(dashboardDirectorResponseDelayByPartyEksternalMax),
+  "tanpaPenyebab": zod.int().min(dashboardDirectorResponseDelayByPartyTanpaPenyebabMin).max(dashboardDirectorResponseDelayByPartyTanpaPenyebabMax)
 }),
   "attention": zod.array(zod.object({
-  "kind": zod.enum(['task_overdue', 'agreement_review', 'agreement_expiring']),
+  "kind": zod.enum(['task_overdue', 'agreement_review', 'agreement_expiring', 'po_decision']),
   "title": zod.string(),
   "detail": zod.string().nullable(),
   "date": zod.string().nullable(),
@@ -93,6 +115,9 @@ export const dashboardCsResponseCountsFollowUpsTodayMax = 9007199254740991;
 export const dashboardCsResponseCountsApprovalsWaitingMin = -9007199254740991;
 export const dashboardCsResponseCountsApprovalsWaitingMax = 9007199254740991;
 
+export const dashboardCsResponseCountsPosAwaitingClientMin = -9007199254740991;
+export const dashboardCsResponseCountsPosAwaitingClientMax = 9007199254740991;
+
 
 
 export const DashboardCsResponse = zod.object({
@@ -105,9 +130,21 @@ export const DashboardCsResponse = zod.object({
   "productsInDevelopment": zod.int().min(dashboardCsResponseCountsProductsInDevelopmentMin).max(dashboardCsResponseCountsProductsInDevelopmentMax),
   "myOpenTasks": zod.int().min(dashboardCsResponseCountsMyOpenTasksMin).max(dashboardCsResponseCountsMyOpenTasksMax),
   "followUpsToday": zod.int().min(dashboardCsResponseCountsFollowUpsTodayMin).max(dashboardCsResponseCountsFollowUpsTodayMax),
-  "approvalsWaiting": zod.int().min(dashboardCsResponseCountsApprovalsWaitingMin).max(dashboardCsResponseCountsApprovalsWaitingMax)
+  "approvalsWaiting": zod.int().min(dashboardCsResponseCountsApprovalsWaitingMin).max(dashboardCsResponseCountsApprovalsWaitingMax),
+  "posAwaitingClient": zod.int().min(dashboardCsResponseCountsPosAwaitingClientMin).max(dashboardCsResponseCountsPosAwaitingClientMax)
 }),
   "followUps": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "awaitingPo": zod.array(zod.object({
   "id": zod.string(),
   "title": zod.string(),
   "detail": zod.string().nullish(),
@@ -187,6 +224,9 @@ export const dashboardLegalResponseCountsOverdueDeadlinesMax = 9007199254740991;
 export const dashboardLegalResponseCountsFirstProductionNearMin = -9007199254740991;
 export const dashboardLegalResponseCountsFirstProductionNearMax = 9007199254740991;
 
+export const dashboardLegalResponseCountsPosToVerifyMin = -9007199254740991;
+export const dashboardLegalResponseCountsPosToVerifyMax = 9007199254740991;
+
 export const dashboardLegalResponseDeadlineWarningDaysMin = -9007199254740991;
 export const dashboardLegalResponseDeadlineWarningDaysMax = 9007199254740991;
 
@@ -205,8 +245,20 @@ export const DashboardLegalResponse = zod.object({
   "approvalsWaiting": zod.int().min(dashboardLegalResponseCountsApprovalsWaitingMin).max(dashboardLegalResponseCountsApprovalsWaitingMax),
   "openDeadlines": zod.int().min(dashboardLegalResponseCountsOpenDeadlinesMin).max(dashboardLegalResponseCountsOpenDeadlinesMax),
   "overdueDeadlines": zod.int().min(dashboardLegalResponseCountsOverdueDeadlinesMin).max(dashboardLegalResponseCountsOverdueDeadlinesMax),
-  "firstProductionNear": zod.int().min(dashboardLegalResponseCountsFirstProductionNearMin).max(dashboardLegalResponseCountsFirstProductionNearMax)
+  "firstProductionNear": zod.int().min(dashboardLegalResponseCountsFirstProductionNearMin).max(dashboardLegalResponseCountsFirstProductionNearMax),
+  "posToVerify": zod.int().min(dashboardLegalResponseCountsPosToVerifyMin).max(dashboardLegalResponseCountsPosToVerifyMax)
 }),
+  "posToVerify": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
   "deadlineWarningDays": zod.int().min(dashboardLegalResponseDeadlineWarningDaysMin).max(dashboardLegalResponseDeadlineWarningDaysMax),
   "deadlines": zod.array(zod.object({
   "id": zod.string(),

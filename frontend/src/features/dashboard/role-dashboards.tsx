@@ -16,7 +16,7 @@ export function CsDashboard() {
   const q = useDashboardCs(REFRESH);
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, followUps, awaitingDocuments, awaitingSample, inBpom, waitingModules, generatedAt } = q.data.data;
+  const { counts: c, followUps, awaitingDocuments, awaitingSample, awaitingPo, inBpom, waitingModules, generatedAt } = q.data.data;
   return (
     <>
       <PageHeader title="Dashboard CS" description={`Pekerjaan klien dan tindak lanjut Anda · diperbarui ${formatDateTime(generatedAt)}`} />
@@ -25,6 +25,7 @@ export function CsDashboard() {
         <Stat label="Klien menunggu dokumen" value={c.clientsAwaitingDocuments} href="/proyek" icon={FileText} tone="waiting" />
         <Stat label="Menunggu persetujuan sampel" value={c.productsAwaitingSampleApproval} href="/produk" icon={FlaskConical} tone="waiting" />
         <Stat label="Sampel dalam pengembangan" value={c.productsInDevelopment} href="/produk" icon={PackageSearch} />
+ <Stat label="PO menunggu TTD klien" value={c.posAwaitingClient} href="/po?status=menunggu_ttd_klien" icon={FileSignature} tone="waiting" />
         <Stat label="Produk sedang diproses BPOM" value={c.productsInBpom} href="/bpom" icon={ShieldCheck} />
         <Stat label="Follow-up hari ini" value={c.followUpsToday} href="/tugas" icon={ClipboardList} tone="waiting" />
         <Stat label="Tugas terbuka saya" value={c.myOpenTasks} href="/tugas" icon={ClipboardCheck} />
@@ -34,6 +35,7 @@ export function CsDashboard() {
         <ItemList title="Follow-up hari ini" items={followUps} emptyText="Tidak ada follow-up hari ini" />
         <ItemList title="Proyek menunggu dokumen klien" items={awaitingDocuments} emptyText="Tidak ada yang menunggu dokumen" />
         <ItemList title="Produk menunggu tanggapan sampel" items={awaitingSample} emptyText="Tidak ada sampel yang menunggu" />
+        <ItemList title="PO menunggu tanda tangan klien" items={awaitingPo} emptyText="Tidak ada PO yang menunggu klien" />
         <ItemList title="Produk dalam proses BPOM" items={inBpom} emptyText="Tidak ada produk dalam proses BPOM" />
       </div>
       <WaitingModules items={waitingModules} />
@@ -46,7 +48,7 @@ export function LegalDashboard() {
   const q = useDashboardLegal(REFRESH);
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, expiring, unsigned, expiringWithinDays, deadlines, deadlineWarningDays, waitingModules, generatedAt } = q.data.data;
+  const { counts: c, expiring, unsigned, posToVerify, expiringWithinDays, deadlines, deadlineWarningDays, waitingModules, generatedAt } = q.data.data;
   return (
     <>
       <PageHeader title="Dashboard Legal" description={`Perjanjian dan kewajiban kontraktual · diperbarui ${formatDateTime(generatedAt)}`} />
@@ -56,6 +58,7 @@ export function LegalDashboard() {
         <Stat label="Masih draft" value={c.agreementsDraft} href="/perjanjian?status=draft" icon={FileText} />
         <Stat label="Menunggu persetujuan Direktur" value={c.agreementsInReview} href="/perjanjian?status=review" icon={ClipboardCheck} tone="waiting" />
         <Stat label="Menunggu tanda tangan" value={c.agreementsAwaitingSignature} href="/perjanjian?status=menunggu_ttd" icon={FileSignature} />
+ <Stat label="PO perlu verifikasi Legal" value={c.posToVerify} href="/po?status=verifikasi" icon={ClipboardCheck} tone="waiting" />
         <Stat label="Deadline berjalan" value={c.openDeadlines} href="/deadline" icon={Hourglass} />
         <Stat label="Deadline terlewat" value={c.overdueDeadlines} href="/deadline" icon={AlertTriangle} tone="danger" />
         <Stat label="Produksi pertama mendekati batas" value={c.firstProductionNear} hint={`Jatuh tempo ≤ ${deadlineWarningDays} hari`} href="/deadline" icon={CalendarClock} tone="waiting" />
@@ -64,6 +67,7 @@ export function LegalDashboard() {
       </section>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <ItemList title="Deadline terdekat" items={deadlines} emptyText="Tidak ada deadline yang berjalan" />
+        <ItemList title="PO menunggu verifikasi Legal" items={posToVerify} emptyText="Tidak ada PO yang menunggu verifikasi" />
         <ItemList title="Perjanjian segera berakhir" items={expiring} emptyText="Tidak ada perjanjian yang segera berakhir" />
         <ItemList title="Perjanjian belum ditandatangani" items={unsigned} emptyText="Semua perjanjian sudah ditandatangani" />
       </div>
