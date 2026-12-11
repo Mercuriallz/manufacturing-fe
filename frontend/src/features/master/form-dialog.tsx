@@ -14,8 +14,8 @@ export const opt = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim() |
  * Kerangka dialog form: menangani submit, status menyimpan, dan menampilkan alasan penolakan backend (BlockedReasons).
  * `onSubmit` melempar error bila gagal; dialog baru ditutup bila sukses.
  */
-export function FormDialog({ title, description, submitLabel = "Simpan", onClose, onSubmit, children, disabled }: {
-  title: string; description?: string; submitLabel?: string; onClose: () => void; disabled?: boolean;
+export function FormDialog({ title, description, submitLabel = "Simpan", onClose, onSubmit, children, disabled, wide }: {
+  title: string; wide?: boolean; description?: string; submitLabel?: string; onClose: () => void; disabled?: boolean;
   onSubmit: (fd: FormData) => Promise<void>; children: React.ReactNode;
 }) {
   const [pending, setPending] = useState(false);
@@ -36,7 +36,7 @@ export function FormDialog({ title, description, submitLabel = "Simpan", onClose
   }
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
+      <DialogContent className={wide ? "sm:max-w-2xl" : undefined}>
         <form onSubmit={submit} className="space-y-4">
           <DialogHeader>
             <DialogTitle>{title}</DialogTitle>

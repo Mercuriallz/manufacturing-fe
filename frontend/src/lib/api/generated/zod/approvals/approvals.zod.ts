@@ -159,7 +159,7 @@ export const approvalWorkflowsCreateBodyStepsMax = 10;
 
 
 export const ApprovalWorkflowsCreateBody = zod.object({
-  "transactionType": zod.enum(['agreement', 'po']),
+  "transactionType": zod.enum(['agreement', 'po', 'purchase_request', 'stock_opname']),
   "minValue": zod.string().regex(approvalWorkflowsCreateBodyMinValueRegExp).nullish(),
   "maxValue": zod.string().regex(approvalWorkflowsCreateBodyMaxValueRegExp).nullish(),
   "mode": zod.enum(['salah_satu', 'semua_berurutan']),

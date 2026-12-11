@@ -11,4 +11,6 @@ export type CreateApprovalWorkflowDtoTransactionType = typeof CreateApprovalWork
 export const CreateApprovalWorkflowDtoTransactionType = {
   agreement: 'agreement',
   po: 'po',
+  purchase_request: 'purchase_request',
+  stock_opname: 'stock_opname',
 } as const;

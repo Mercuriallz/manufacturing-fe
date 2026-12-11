@@ -13,6 +13,7 @@ import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
 import { Button } from "@/components/ui/button";
+import { MaterialCheckToggle } from "@/features/inventory/material-check";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PoBilling } from "@/features/finance/po-billing";
 import { PoCreateDialog } from "@/features/po/po-create-dialog";
@@ -138,6 +139,7 @@ export default function PoDetailPage({ params }: { params: Promise<{ id: string 
                         <Button size="icon-sm" variant="ghost" aria-label={`Hapus item ${it.product.name}`} disabled={remove.isPending} onClick={() => removeItem(it.id)}><Trash2 /></Button>
                       </Can>
                     </div>
+                    <MaterialCheckToggle poItemId={it.id} />
                   </li>
                 ))}
               </ul>

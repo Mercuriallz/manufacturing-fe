@@ -21,6 +21,7 @@ import { ProductEditDialog } from "@/features/master/product-edit-dialog";
 import { useDocumentsList } from "@/lib/api/generated/endpoints/documents/documents";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { BomEditor } from "@/features/inventory/material-check";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -130,7 +131,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       />
       <Tabs defaultValue="sampel">
         <TabsList>
-          <TabsTrigger value="sampel">Sampel</TabsTrigger><TabsTrigger value="rincian">Rincian</TabsTrigger>
+          <TabsTrigger value="sampel">Sampel</TabsTrigger><TabsTrigger value="rincian">Rincian</TabsTrigger><TabsTrigger value="bom">BOM</TabsTrigger>
           <TabsTrigger value="bpom">BPOM</TabsTrigger><TabsTrigger value="dokumen">Dokumen</TabsTrigger><TabsTrigger value="tugas">Tugas</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
         <TabsContent value="sampel" className="space-y-4 pt-4">
@@ -163,6 +164,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">Spesifikasi</dt><dd>{p.specification ?? "–"}</dd></div>
           </dl>
         </TabsContent>
+        <TabsContent value="bom" className="pt-4"><BomEditor productId={id} /></TabsContent>
         <TabsContent value="bpom" className="pt-4"><ProductBpom productId={id} productName={p.name} /></TabsContent>
         <TabsContent value="dokumen" className="pt-4">
           <DocumentList entityType="products" entityId={id}

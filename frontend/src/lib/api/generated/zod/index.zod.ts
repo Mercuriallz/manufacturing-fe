@@ -10,6 +10,7 @@ export * from './documents/documents.zod';
 export * from './finance/finance.zod';
 export * from './health/health.zod';
 export * from './holidays/holidays.zod';
+export * from './inventory/inventory.zod';
 export * from './notifications/notifications.zod';
 export * from './production/production.zod';
 export * from './products/products.zod';

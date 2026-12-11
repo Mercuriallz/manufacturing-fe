@@ -25,6 +25,13 @@ import type {
   InvoiceDtoStatus,
   InvoiceDtoInvoiceType,
   PaymentDtoStatus,
+  InventoryLotDtoQualityStatus,
+  PurchaseRequestDtoStatus,
+  StockOpnameDtoStatus,
+  MaterialCheckDtoStatus,
+  StockAlertsDtoAlertsItemType,
+  StockAlertsDtoAlertsItemSeverity,
+  TransactionsListTxnType,
 } from "@/lib/api/generated/model";
 
 /** Warna konsisten di seluruh aplikasi (FE spec §12). Teks selalu tampil, warna bukan satu-satunya penanda. */
@@ -372,4 +379,64 @@ export const qcActionLabel: Record<string, string> = {
   pass: "Nyatakan lulus",
   fail: "Nyatakan tidak lulus",
   recheck: "Periksa ulang",
+};
+
+// ---- Persediaan (F4-c) ----
+export const lotQuality: Record<InventoryLotDtoQualityStatus, StatusMeta> = {
+  karantina: { label: "Karantina", tone: "waiting" },
+  lulus: { label: "Lulus mutu", tone: "success" },
+  ditolak: { label: "Ditolak", tone: "danger" },
+  kedaluwarsa: { label: "Kedaluwarsa", tone: "stopped" },
+};
+export const lotActionLabel: Record<string, string> = {
+  release: "Luluskan mutu",
+  reject: "Tolak lot",
+  mark_expired: "Tandai kedaluwarsa",
+};
+
+export const purchaseRequestStatus: Record<PurchaseRequestDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  diajukan: { label: "Menunggu persetujuan", tone: "waiting" },
+  disetujui: { label: "Disetujui", tone: "progress" },
+  dipesan: { label: "Dipesan ke pemasok", tone: "progress" },
+  diterima: { label: "Diterima", tone: "success" },
+  batal: { label: "Dibatalkan", tone: "stopped" },
+};
+export const purchaseRequestActionLabel: Record<string, string> = {
+  submit: "Ajukan", approve: "Setujui", reject: "Tolak", order: "Tandai dipesan", receive: "Tandai diterima", cancel: "Batalkan",
+};
+
+export const opnameStatus: Record<StockOpnameDtoStatus, StatusMeta> = {
+  draft: { label: "Draft (sedang dihitung)", tone: "neutral" },
+  dihitung: { label: "Menunggu persetujuan", tone: "waiting" },
+  disetujui: { label: "Disetujui", tone: "success" },
+};
+export const opnameActionLabel: Record<string, string> = {
+  complete_count: "Ajukan hasil hitung", approve: "Setujui penyesuaian", reject: "Kembalikan ke draft",
+};
+
+export const materialStatus: Record<(typeof MaterialCheckDtoStatus)[keyof typeof MaterialCheckDtoStatus], StatusMeta> = {
+  siap_digunakan: { label: "Siap digunakan", tone: "success" },
+  tersedia: { label: "Tersedia", tone: "success" },
+  menunggu_penerimaan: { label: "Menunggu penerimaan", tone: "progress" },
+  tidak_cukup: { label: "Tidak cukup", tone: "waiting" },
+  perlu_pembelian: { label: "Perlu pembelian", tone: "danger" },
+  bom_belum_ada: { label: "BOM belum ada", tone: "neutral" },
+};
+
+export const alertType: Record<StockAlertsDtoAlertsItemType, string> = {
+  below_min: "Di bawah minimum",
+  insufficient_for_plan: "Tidak cukup untuk rencana",
+  expiring_soon: "Mendekati kedaluwarsa",
+  expired_with_stock: "Kedaluwarsa masih bersaldo",
+  unused_special_packaging: "Kemasan khusus belum terpakai",
+};
+export const alertSeverity: Record<StockAlertsDtoAlertsItemSeverity, StatusMeta> = {
+  peringatan: { label: "Peringatan", tone: "waiting" },
+  kritis: { label: "Kritis", tone: "danger" },
+};
+
+export const txnTypeLabel: Record<TransactionsListTxnType, string> = {
+  masuk: "Masuk", keluar: "Keluar", pakai: "Pakai produksi", retur: "Retur ke stok", penyesuaian: "Penyesuaian",
+  rusak: "Rusak", kedaluwarsa: "Dibuang kedaluwarsa", pindah: "Pindah lokasi", opname: "Stock opname",
 };
