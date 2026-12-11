@@ -12,4 +12,5 @@ export const TasksListEntityType = {
   clients: 'clients',
   products: 'products',
   projects: 'projects',
+  bpom_notifications: 'bpom_notifications',
 } as const;

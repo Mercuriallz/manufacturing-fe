@@ -18,7 +18,7 @@ export const tasksCreateBodyStartDateRegExp = new RegExp('^(?:(?:\\d\\d[2468][04
 export const tasksCreateBodyEvidenceRequiredDefault = true;
 
 export const TasksCreateBody = zod.object({
-  "entityType": zod.enum(['clients', 'products', 'projects']),
+  "entityType": zod.enum(['clients', 'products', 'projects', 'bpom_notifications']),
   "entityId": zod.string().regex(tasksCreateBodyEntityIdRegExp),
   "title": zod.string().min(tasksCreateBodyTitleMin).max(tasksCreateBodyTitleMax),
   "activityCode": zod.string().max(tasksCreateBodyActivityCodeMax).optional(),
@@ -68,7 +68,7 @@ export const TasksListQueryParams = zod.object({
   "page": zod.int().min(tasksListQueryPageMin).max(tasksListQueryPageMax).default(tasksListQueryPageDefault),
   "pageSize": zod.int().min(tasksListQueryPageSizeMin).max(tasksListQueryPageSizeMax).default(tasksListQueryPageSizeDefault),
   "q": zod.string().max(tasksListQueryQMax).optional(),
-  "entityType": zod.enum(['clients', 'products', 'projects']).optional(),
+  "entityType": zod.enum(['clients', 'products', 'projects', 'bpom_notifications']).optional(),
   "entityId": zod.string().regex(tasksListQueryEntityIdRegExp).optional(),
   "picUserId": zod.string().regex(tasksListQueryPicUserIdRegExp).optional(),
   "status": zod.enum(['belum', 'proses', 'menunggu_klien', 'menunggu_internal', 'revisi', 'selesai', 'batal']).optional(),

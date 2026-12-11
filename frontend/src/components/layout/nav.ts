@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   label: string;
@@ -11,6 +11,8 @@ export interface NavItem {
    * Aturan bersyarat (scope `assigned`) tidak dihitung, karena lolos `can()` tingkat modul tetapi ditolak backend.
    */
   gate?: "read" | "manage";
+  /** Tampil juga untuk peran ini walau gate gagal (dashboard per peran, BRD §26–28). */
+  roles?: string[];
 }
 export interface NavGroup {
   label: string;
@@ -22,8 +24,10 @@ export const NAV: NavGroup[] = [
     label: "Utama",
     items: [
       // Ringkasan seluruh perusahaan: hanya untuk yang boleh mengubah Dashboard tanpa batasan scope (Direktur).
-      { label: "Dashboard", href: "/", icon: LayoutDashboard, subject: "Dashboard", gate: "manage" },
+      { label: "Dashboard", href: "/", icon: LayoutDashboard, subject: "Dashboard", gate: "manage", roles: ["CS", "LEGAL", "OPS"] },
+      { label: "Persetujuan", href: "/persetujuan", icon: ClipboardCheck, subject: "ApprovalRequest" },
       { label: "Tugas Saya", href: "/tugas", icon: CheckSquare, subject: "Task" },
+      { label: "Deadline", href: "/deadline", icon: Hourglass, subject: "Deadline" },
     ],
   },
   {
@@ -32,6 +36,8 @@ export const NAV: NavGroup[] = [
       { label: "Klien", href: "/klien", icon: Building2, subject: "Client" },
       { label: "Produk", href: "/produk", icon: Package, subject: "Product" },
       { label: "Proyek", href: "/proyek", icon: FolderKanban, subject: "Project" },
+      { label: "Notifikasi BPOM", href: "/bpom", icon: ShieldCheck, subject: "BpomNotification" },
+      { label: "Purchase Order", href: "/po", icon: ShoppingCart, subject: "PurchaseOrder" },
     ],
   },
   { label: "Legal", items: [{ label: "Perjanjian", href: "/perjanjian", icon: Handshake, subject: "Agreement" }] },

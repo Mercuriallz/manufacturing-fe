@@ -20,7 +20,10 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
-  DashboardDirectorDto
+  DashboardCsDto,
+  DashboardDirectorDto,
+  DashboardLegalDto,
+  DashboardOpsDto
 } from '../../model';
 
 import { apiFetch } from '../../../fetcher';
@@ -139,6 +142,321 @@ export function useDashboardDirector<TData = Awaited<ReturnType<typeof dashboard
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getDashboardDirectorQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type dashboardCsResponse200 = {
+  data: DashboardCsDto
+  status: 200
+}
+
+export type dashboardCsResponseSuccess = (dashboardCsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type dashboardCsResponse = (dashboardCsResponseSuccess)
+
+export const getDashboardCsUrl = () => {
+
+
+
+
+  return `/api/v1/dashboard/cs`
+}
+
+export const dashboardCs = async ( options?: Parameters<typeof apiFetch>[1]): Promise<dashboardCsResponse> => {
+
+  return apiFetch<dashboardCsResponse>(getDashboardCsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDashboardCsQueryKey = () => {
+    return [
+    `/api/v1/dashboard/cs`
+    ] as const;
+    }
+
+
+export const getDashboardCsQueryOptions = <TData = Awaited<ReturnType<typeof dashboardCs>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardCs>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDashboardCsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof dashboardCs>>> = ({ signal }) => dashboardCs({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof dashboardCs>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DashboardCsQueryResult = NonNullable<Awaited<ReturnType<typeof dashboardCs>>>
+export type DashboardCsQueryError = unknown
+
+
+export function useDashboardCs<TData = Awaited<ReturnType<typeof dashboardCs>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardCs>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dashboardCs>>,
+          TError,
+          Awaited<ReturnType<typeof dashboardCs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardCs<TData = Awaited<ReturnType<typeof dashboardCs>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardCs>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dashboardCs>>,
+          TError,
+          Awaited<ReturnType<typeof dashboardCs>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardCs<TData = Awaited<ReturnType<typeof dashboardCs>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardCs>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardCs<TData = Awaited<ReturnType<typeof dashboardCs>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardCs>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDashboardCsQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type dashboardLegalResponse200 = {
+  data: DashboardLegalDto
+  status: 200
+}
+
+export type dashboardLegalResponseSuccess = (dashboardLegalResponse200) & {
+  headers: Headers;
+};
+;
+
+export type dashboardLegalResponse = (dashboardLegalResponseSuccess)
+
+export const getDashboardLegalUrl = () => {
+
+
+
+
+  return `/api/v1/dashboard/legal`
+}
+
+export const dashboardLegal = async ( options?: Parameters<typeof apiFetch>[1]): Promise<dashboardLegalResponse> => {
+
+  return apiFetch<dashboardLegalResponse>(getDashboardLegalUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDashboardLegalQueryKey = () => {
+    return [
+    `/api/v1/dashboard/legal`
+    ] as const;
+    }
+
+
+export const getDashboardLegalQueryOptions = <TData = Awaited<ReturnType<typeof dashboardLegal>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardLegal>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDashboardLegalQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof dashboardLegal>>> = ({ signal }) => dashboardLegal({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof dashboardLegal>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DashboardLegalQueryResult = NonNullable<Awaited<ReturnType<typeof dashboardLegal>>>
+export type DashboardLegalQueryError = unknown
+
+
+export function useDashboardLegal<TData = Awaited<ReturnType<typeof dashboardLegal>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardLegal>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dashboardLegal>>,
+          TError,
+          Awaited<ReturnType<typeof dashboardLegal>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardLegal<TData = Awaited<ReturnType<typeof dashboardLegal>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardLegal>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dashboardLegal>>,
+          TError,
+          Awaited<ReturnType<typeof dashboardLegal>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardLegal<TData = Awaited<ReturnType<typeof dashboardLegal>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardLegal>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardLegal<TData = Awaited<ReturnType<typeof dashboardLegal>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardLegal>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDashboardLegalQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type dashboardOpsResponse200 = {
+  data: DashboardOpsDto
+  status: 200
+}
+
+export type dashboardOpsResponseSuccess = (dashboardOpsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type dashboardOpsResponse = (dashboardOpsResponseSuccess)
+
+export const getDashboardOpsUrl = () => {
+
+
+
+
+  return `/api/v1/dashboard/ops`
+}
+
+export const dashboardOps = async ( options?: Parameters<typeof apiFetch>[1]): Promise<dashboardOpsResponse> => {
+
+  return apiFetch<dashboardOpsResponse>(getDashboardOpsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDashboardOpsQueryKey = () => {
+    return [
+    `/api/v1/dashboard/ops`
+    ] as const;
+    }
+
+
+export const getDashboardOpsQueryOptions = <TData = Awaited<ReturnType<typeof dashboardOps>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardOps>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDashboardOpsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof dashboardOps>>> = ({ signal }) => dashboardOps({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof dashboardOps>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DashboardOpsQueryResult = NonNullable<Awaited<ReturnType<typeof dashboardOps>>>
+export type DashboardOpsQueryError = unknown
+
+
+export function useDashboardOps<TData = Awaited<ReturnType<typeof dashboardOps>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardOps>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dashboardOps>>,
+          TError,
+          Awaited<ReturnType<typeof dashboardOps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardOps<TData = Awaited<ReturnType<typeof dashboardOps>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardOps>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof dashboardOps>>,
+          TError,
+          Awaited<ReturnType<typeof dashboardOps>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardOps<TData = Awaited<ReturnType<typeof dashboardOps>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardOps>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDashboardOps<TData = Awaited<ReturnType<typeof dashboardOps>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof dashboardOps>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDashboardOpsQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

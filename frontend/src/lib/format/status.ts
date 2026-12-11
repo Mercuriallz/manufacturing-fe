@@ -7,6 +7,14 @@ import type {
   SampleIterationDtoResult,
   TaskDtoStatus,
   DocumentDetailDtoStatus,
+  ApprovalRequestDetailDtoStatus,
+  BpomDtoStatus,
+  DeadlineDtoStatus,
+  PoDetailDtoStatus,
+  PoDetailDtoPoType,
+  PoItemDtoStatus,
+  PoStageDtoStatus,
+  ApprovalRequestDetailDtoRecordsItemDecision,
 } from "@/lib/api/generated/model";
 
 /** Warna konsisten di seluruh aplikasi (FE spec §12). Teks selalu tampil, warna bukan satu-satunya penanda. */
@@ -115,5 +123,85 @@ export const actionLabel: Record<string, string> = {
   submit_review: "Ajukan review",
   mark_signed: "Tandai ditandatangani",
   reopen: "Buka kembali",
+  verify_legal: "Verifikasi Legal",
+  verify_ops: "Verifikasi Ops",
+  verify_ok: "Kirim ke approval",
+  client_signed: "Klien sudah TTD, aktifkan",
+  request_cancel: "Ajukan pembatalan",
+  director_decided: "Putuskan pembatalan",
+  submit: "Ajukan PO",
 };
 export const labelAction = (a: string) => actionLabel[a] ?? a.replace(/_/g, " ");
+
+export const approvalStatus: Record<ApprovalRequestDetailDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  diajukan: { label: "Diajukan", tone: "progress" },
+  menunggu_periksa: { label: "Menunggu pemeriksaan", tone: "waiting" },
+  menunggu_setuju: { label: "Menunggu persetujuan", tone: "waiting" },
+  disetujui: { label: "Disetujui", tone: "success" },
+  ditolak: { label: "Ditolak", tone: "danger" },
+  revisi: { label: "Perlu revisi", tone: "waiting" },
+  batal: { label: "Dibatalkan", tone: "stopped" },
+};
+
+export const approvalDecision: Record<ApprovalRequestDetailDtoRecordsItemDecision, string> = {
+  periksa_ok: "Diperiksa",
+  setuju: "Disetujui",
+  tolak: "Ditolak",
+  revisi: "Diminta revisi",
+};
+
+export const bpomStatus: Record<BpomDtoStatus, StatusMeta> = {
+  persiapan: { label: "Persiapan dokumen", tone: "neutral" },
+  siap: { label: "Siap diajukan", tone: "progress" },
+  diajukan: { label: "Dalam pengajuan", tone: "progress" },
+  perbaikan: { label: "Perlu perbaikan", tone: "waiting" },
+  menunggu_dok: { label: "Menunggu dokumen tambahan", tone: "waiting" },
+  terbit: { label: "Diterbitkan", tone: "success" },
+  tidak_lanjut: { label: "Tidak dilanjutkan", tone: "stopped" },
+  khusus: { label: "Penanganan khusus", tone: "waiting" },
+};
+
+export const deadlineStatus: Record<DeadlineDtoStatus, StatusMeta> = {
+  berjalan: { label: "Berjalan", tone: "progress" },
+  terpenuhi: { label: "Terpenuhi", tone: "success" },
+  terlewat: { label: "Terlewat", tone: "danger" },
+  dibatalkan: { label: "Dibatalkan", tone: "stopped" },
+};
+
+export const poStatus: Record<PoDetailDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  verifikasi: { label: "Verifikasi Legal & Ops", tone: "progress" },
+  menunggu_approval: { label: "Menunggu approval Direktur", tone: "waiting" },
+  menunggu_ttd_klien: { label: "Menunggu TTD klien", tone: "waiting" },
+  aktif: { label: "Aktif", tone: "success" },
+  dalam_pembatalan: { label: "Dalam pembatalan", tone: "danger" },
+  selesai: { label: "Selesai", tone: "success" },
+  batal: { label: "Batal", tone: "stopped" },
+};
+
+export const poType: Record<PoDetailDtoPoType, string> = {
+  sekaligus: "Produksi Sekaligus",
+  induk: "PO Induk",
+  parsial: "Produksi Parsial",
+  bpom: "PO BPOM",
+  desain: "PO Desain",
+  tambahan: "PO Tambahan",
+};
+
+export const poItemStatus: Record<PoItemDtoStatus, StatusMeta> = {
+  menunggu: { label: "Menunggu", tone: "neutral" },
+  siap: { label: "Siap produksi", tone: "progress" },
+  produksi: { label: "Produksi", tone: "progress" },
+  qc: { label: "QC", tone: "progress" },
+  siap_serah: { label: "Siap diserahkan", tone: "waiting" },
+  diserahkan: { label: "Diserahkan", tone: "success" },
+};
+
+export const poStageStatus: Record<PoStageDtoStatus, StatusMeta> = {
+  rencana: { label: "Rencana", tone: "neutral" },
+  po_dibuat: { label: "PO Parsial dibuat", tone: "progress" },
+  selesai: { label: "Selesai", tone: "success" },
+  dibekukan: { label: "Dibekukan", tone: "danger" },
+  batal: { label: "Batal", tone: "stopped" },
+};
