@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { parseAsBoolean, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { ClientFilter } from "@/components/app/client-filter";
@@ -15,6 +16,8 @@ import { invoiceStatus, invoiceType } from "@/lib/format/status";
 const STATUSES = Object.keys(invoiceStatus).filter((s) => s !== "draft" && s !== "terlambat") as InvoicesListStatus[];
 const TYPES = Object.keys(invoiceType) as InvoicesListInvoiceType[];
 const SELECT = "h-9 rounded-md border bg-background px-3 text-sm";
+
+const GRID = "md:grid-cols-[minmax(10rem,1fr)_minmax(0,1.2fr)_7.5rem_7.5rem_6rem_10.5rem_5.5rem]";
 
 export default function InvoicesPage() {
   const [f, setF] = useQueryStates({
@@ -51,20 +54,21 @@ export default function InvoicesPage() {
         <EmptyState title="Tidak ada invoice" />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Invoice", "Klien", "Nilai", "Sisa", "Jatuh tempo", "Status"]} />
           <ul className="space-y-2">
             {rows.map((v) => (
               <li key={v.id}>
-                <Link href={`/keuangan/invoice/${v.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{v.invoiceNo} <span className="text-xs font-normal text-muted-foreground">{invoiceType[v.invoiceType]} · {v.po.poNo}</span></p>
-                    <p className="text-xs text-muted-foreground">
-                      {v.client.legalName} · {formatRupiah(v.amount)} · sisa {formatRupiah(v.outstanding)} · jatuh tempo {formatDate(v.dueDate)}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <StatusBadge meta={invoiceStatus[v.status]} />
-                    {v.isOverdue && <StatusBadge meta={{ label: "Terlambat", tone: "danger" }} />}
-                  </div>
+                <Link href={`/keuangan/invoice/${v.id}`} className={rowClass(GRID)}>
+                <p className="font-medium">{v.invoiceNo} <span className="block whitespace-nowrap text-xs font-normal text-muted-foreground">{invoiceType[v.invoiceType]} · {v.po.poNo}</span></p>
+                <p className="min-w-0 text-sm">{v.client.legalName}</p>
+                <p className="text-xs tabular-nums">{formatRupiah(v.amount)}</p>
+                <p className="text-xs tabular-nums">{formatRupiah(v.outstanding)}</p>
+                <p className="text-sm">{formatDate(v.dueDate)}</p>
+                <StatusCell>
+                  <StatusBadge meta={invoiceStatus[v.status]} />
+                  {v.isOverdue && <StatusBadge meta={{ label: "Terlambat", tone: "danger" }} />}
+                </StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

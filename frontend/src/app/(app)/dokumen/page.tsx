@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { DocumentActions } from "@/components/app/document-actions";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
@@ -52,10 +53,11 @@ export default function DocumentsPage() {
             {rows.map((d) => (
               <li key={d.id} className="flex items-center gap-3 p-3">
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{d.name}</p>
+                  <Link href={`/dokumen/${d.id}`} className="block truncate text-sm font-medium hover:underline">{d.name}</Link>
                   <p className="text-xs text-muted-foreground">{d.docType ?? "Dokumen"} · versi {d.currentVersion} · {d.docDate ? formatDate(d.docDate) : formatDateTime(d.createdAt)}</p>
                 </div>
                 <StatusBadge meta={documentStatus[d.status]} />
+                <Button size="sm" variant="outline" render={<Link href={`/dokumen/${d.id}`} />}>Detail</Button>
                 <DocumentActions id={d.id} version={d.currentVersion} name={d.name} />
               </li>
             ))}

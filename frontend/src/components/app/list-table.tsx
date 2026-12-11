@@ -1,0 +1,28 @@
+import { Eye } from "lucide-react";
+
+/** Bilah judul kolom untuk daftar kartu (hanya tampil di layar lebar). `grid` = kelas `md:grid-cols-[...]` yang sama dengan barisnya. */
+export function ListHeader({ cols, grid }: { cols: string[]; grid: string }) {
+  return (
+    <div className={`mb-2 hidden gap-x-3 rounded-lg border bg-muted/50 px-3 py-2 text-xs font-medium text-muted-foreground md:grid ${grid}`}>
+      {cols.map((c, i) => <span key={i} className={c === "Status" ? "text-center" : undefined}>{c}</span>)}
+      <span className="text-right">Aksi</span>
+    </div>
+  );
+}
+
+/** Kelas baris kartu yang sejajar dengan `ListHeader`. */
+export const rowClass = (grid: string) =>
+  `grid items-center gap-x-3 gap-y-1 rounded-lg border p-3 hover:bg-muted/50 ${grid}`;
+
+/** Sel status: dipusatkan, boleh berisi beberapa badge. */
+export function StatusCell({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-col items-center gap-1">{children}</div>;
+}
+
+export function DetailChip() {
+  return (
+    <span className="inline-flex items-center gap-1 justify-self-end rounded-md border px-2 py-1 text-xs font-medium">
+      <Eye className="size-3.5" aria-hidden />Detail
+    </span>
+  );
+}

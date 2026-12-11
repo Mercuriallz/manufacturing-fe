@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
@@ -20,6 +21,8 @@ import { poStatus, poType } from "@/lib/format/status";
 const STATUSES = Object.keys(poStatus) as PurchaseOrdersListStatus[];
 const TYPES = Object.keys(poType) as PurchaseOrdersListPoType[];
 const SELECT = "h-9 rounded-md border bg-background px-3 text-sm";
+
+const GRID = "md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_9rem_13rem_6.5rem]";
 
 export default function PoListPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), type: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
@@ -55,15 +58,16 @@ export default function PoListPage() {
         <EmptyState title="Belum ada PO" description="Buat PO draft, tambahkan item, lalu ajukan untuk verifikasi." />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["PO", "Klien", "Nilai", "Status"]} />
           <ul className="space-y-2">
             {rows.map((p) => (
               <li key={p.id}>
-                <Link href={`/po/${p.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{p.poNo} <span className="text-xs font-normal text-muted-foreground">{poType[p.poType]}{p.stageNo ? ` · tahap ${p.stageNo}` : ""}</span></p>
-                    <p className="text-xs text-muted-foreground">{p.client.legalName} · {formatRupiah(p.totalValue)}{p.frozen ? " · dibekukan" : ""}</p>
-                  </div>
-                  <StatusBadge meta={poStatus[p.status]} />
+                <Link href={`/po/${p.id}`} className={rowClass(GRID)}>
+                <p className="font-medium">{p.poNo} <span className="block text-xs font-normal text-muted-foreground">{poType[p.poType]}{p.stageNo ? ` · tahap ${p.stageNo}` : ""}{p.frozen ? " · dibekukan" : ""}</span></p>
+                <p className="min-w-0 text-sm">{p.client.legalName}</p>
+                <p className="text-sm tabular-nums">{formatRupiah(p.totalValue)}</p>
+                <StatusCell><StatusBadge meta={poStatus[p.status]} /></StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

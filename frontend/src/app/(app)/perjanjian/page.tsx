@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,8 @@ import { formatDate } from "@/lib/format";
 import { agreementStatus } from "@/lib/format/status";
 
 const STATUSES = Object.keys(agreementStatus) as AgreementsListSignStatus[];
+
+const GRID = "md:grid-cols-[minmax(0,1fr)_12rem_6.5rem]";
 
 export default function AgreementsPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), expiring: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
@@ -50,15 +53,17 @@ export default function AgreementsPage() {
         <EmptyState title="Tidak ada perjanjian" />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Perjanjian", "Status"]} />
           <ul className="space-y-2">
             {rows.map((a) => (
               <li key={a.id}>
-                <Link href={`/perjanjian/${a.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{a.agreementNo}</p>
-                    <p className="text-xs text-muted-foreground">{clientName.get(a.project.clientId) ? `${clientName.get(a.project.clientId)} · ` : ""}{a.startDate ? formatDate(a.startDate) : "–"} s.d. {a.endDate ? formatDate(a.endDate) : "–"}</p>
-                  </div>
-                  <StatusBadge meta={agreementStatus[a.signStatus]} />
+                <Link href={`/perjanjian/${a.id}`} className={rowClass(GRID)}>
+                <div className="min-w-0">
+                  <p className="font-medium">{a.agreementNo}</p>
+                  <p className="text-xs text-muted-foreground">{clientName.get(a.project.clientId) ? `${clientName.get(a.project.clientId)} · ` : ""}{a.startDate ? formatDate(a.startDate) : "–"} s.d. {a.endDate ? formatDate(a.endDate) : "–"}</p>
+                </div>
+                <StatusCell><StatusBadge meta={agreementStatus[a.signStatus]} /></StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

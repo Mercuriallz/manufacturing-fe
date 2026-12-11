@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Plus, Search } from "lucide-react";
+import { Eye, Plus, Search } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,7 +63,7 @@ export default function ClientsPage() {
           {/* Tabel di md ke atas, kartu di ponsel (FE spec §12). */}
           <div className="hidden md:block rounded-lg border">
             <Table>
-              <TableHeader><TableRow><TableHead>Kode</TableHead><TableHead>Nama</TableHead><TableHead>Merek</TableHead><TableHead>Kontak</TableHead><TableHead>Status</TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Kode</TableHead><TableHead>Nama</TableHead><TableHead>Merek</TableHead><TableHead>Kontak</TableHead><TableHead>Status</TableHead><TableHead className="w-24" /></TableRow></TableHeader>
               <TableBody>
                 {rows.map((c) => (
                   <TableRow key={c.id}>
@@ -72,6 +72,7 @@ export default function ClientsPage() {
                     <TableCell>{c.brandName ?? "–"}</TableCell>
                     <TableCell>{c.email ?? c.phone ?? "–"}</TableCell>
                     <TableCell><StatusBadge meta={clientStatus[c.relationshipStatus]} /></TableCell>
+                    <TableCell><Link className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium hover:bg-muted" href={`/klien/${c.id}`}><Eye className="size-3.5" aria-hidden />Detail</Link></TableCell>
                   </TableRow>
                 ))}
               </TableBody>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
@@ -18,6 +19,8 @@ import { formatDate } from "@/lib/format";
 import { bpomStatus } from "@/lib/format/status";
 
 const STATUSES = Object.keys(bpomStatus) as BpomListStatus[];
+
+const GRID = "md:grid-cols-[minmax(0,1fr)_12rem_6.5rem]";
 
 export default function BpomPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
@@ -46,18 +49,20 @@ export default function BpomPage() {
         <EmptyState title="Belum ada pengajuan BPOM" description="Pengajuan dibuat per produk." />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Notifikasi BPOM", "Status"]} />
           <ul className="space-y-2">
             {rows.map((b) => (
               <li key={b.id}>
-                <Link href={`/bpom/${b.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{b.product.name} <span className="text-xs font-normal text-muted-foreground">{b.product.productCode}</span></p>
-                    <p className="text-xs text-muted-foreground">
-                      {clientName.get(b.product.clientId) ? `${clientName.get(b.product.clientId)} · ` : ""}{b.notificationNo ? `No. ${b.notificationNo}` : "Belum bernomor"} · pengajuan {formatDate(b.submittedDate)} · pemberitahuan {formatDate(b.noticeDate)}
-                      {b.isActive ? " · aktif" : ""}
-                    </p>
-                  </div>
-                  <StatusBadge meta={bpomStatus[b.status]} />
+                <Link href={`/bpom/${b.id}`} className={rowClass(GRID)}>
+                <div className="min-w-0">
+                  <p className="font-medium">{b.product.name} <span className="text-xs font-normal text-muted-foreground">{b.product.productCode}</span></p>
+                  <p className="text-xs text-muted-foreground">
+                    {clientName.get(b.product.clientId) ? `${clientName.get(b.product.clientId)} · ` : ""}{b.notificationNo ? `No. ${b.notificationNo}` : "Belum bernomor"} · pengajuan {formatDate(b.submittedDate)} · pemberitahuan {formatDate(b.noticeDate)}
+                    {b.isActive ? " · aktif" : ""}
+                  </p>
+                </div>
+                <StatusCell><StatusBadge meta={bpomStatus[b.status]} /></StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
@@ -19,6 +20,8 @@ import { invoiceRequestStatus, invoiceType } from "@/lib/format/status";
 const STATUSES = Object.keys(invoiceRequestStatus) as InvoiceRequestsListStatus[];
 const TYPES = Object.keys(invoiceType) as InvoiceRequestsListInvoiceType[];
 const SELECT = "h-9 rounded-md border bg-background px-3 text-sm";
+
+const GRID = "md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_9rem_12rem_6.5rem]";
 
 export default function InvoiceRequestsPage() {
   const [f, setF] = useQueryStates({ status: parseAsString.withDefault(""), type: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
@@ -51,18 +54,16 @@ export default function InvoiceRequestsPage() {
         <EmptyState title="Belum ada permintaan invoice" description="Permintaan dibuat dari PO yang sudah aktif." />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Permintaan", "Klien", "Nilai", "Status"]} />
           <ul className="space-y-2">
             {rows.map((r) => (
               <li key={r.id}>
-                <Link href={`/keuangan/permintaan/${r.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{invoiceType[r.invoiceType]} · {r.po.poNo} <span className="text-xs font-normal text-muted-foreground">{formatRupiah(r.amount)}</span></p>
-                    <p className="text-xs text-muted-foreground">
-                      {clientName.get(r.po.clientId) ? `${clientName.get(r.po.clientId)} · ` : ""}
-                      {r.invoice ? `Invoice ${r.invoice.invoiceNo}` : "Belum diterbitkan"}
-                    </p>
-                  </div>
-                  <StatusBadge meta={invoiceRequestStatus[r.status]} />
+                <Link href={`/keuangan/permintaan/${r.id}`} className={rowClass(GRID)}>
+                <p className="font-medium">{invoiceType[r.invoiceType]} · {r.po.poNo} <span className="block text-xs font-normal text-muted-foreground">{r.invoice ? `Invoice ${r.invoice.invoiceNo}` : "Belum diterbitkan"}</span></p>
+                <p className="min-w-0 text-sm">{clientName.get(r.po.clientId) ?? "–"}</p>
+                <p className="text-sm tabular-nums">{formatRupiah(r.amount)}</p>
+                <StatusCell><StatusBadge meta={invoiceRequestStatus[r.status]} /></StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

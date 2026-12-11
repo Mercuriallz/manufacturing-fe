@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
@@ -20,6 +21,8 @@ import { taskStatus } from "@/lib/format/status";
 const STATUSES = Object.keys(taskStatus) as TasksListStatus[];
 
 /** Tugas Saya: backend sudah membatasi daftar sesuai scope (PIC hanya `assigned`). */
+const GRID = "md:grid-cols-[minmax(0,1fr)_12rem_6.5rem]";
+
 export default function TasksPage() {
   // Direktur dan Manager Ops melihat semua tugas (scope `all`); peran lain hanya tugas miliknya.
   const allTasks = useCanUnrestricted()("read", "Task");
@@ -62,21 +65,23 @@ export default function TasksPage() {
         <EmptyState title="Tidak ada tugas" description="Tugas yang ditugaskan kepada Anda akan muncul di sini." />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Tugas", "Status"]} />
           <ul className="space-y-2">
             {rows.map((t) => (
               <li key={t.id}>
-                <Link href={`/tugas/${t.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{t.title}</p>
-                    <p className="text-xs text-muted-foreground">
-                      PIC {directory.nameOf(t.picUserId)} · {t.startDate ? `mulai ${formatDate(t.startDate)}` : "belum dijadwalkan"}
-                      {t.evidenceRequired ? " · wajib bukti" : ""}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    <StatusBadge meta={taskStatus[t.status]} />
-                    {t.isOverdue && <span className="text-xs font-medium text-red-700 dark:text-red-300">Terlambat</span>}
-                  </div>
+                <Link href={`/tugas/${t.id}`} className={rowClass(GRID)}>
+                <div className="min-w-0">
+                  <p className="font-medium">{t.title}</p>
+                  <p className="text-xs text-muted-foreground">
+                    PIC {directory.nameOf(t.picUserId)} · {t.startDate ? `mulai ${formatDate(t.startDate)}` : "belum dijadwalkan"}
+                    {t.evidenceRequired ? " · wajib bukti" : ""}
+                  </p>
+                </div>
+                <StatusCell>
+                  <StatusBadge meta={taskStatus[t.status]} />
+                  {t.isOverdue && <span className="text-xs font-medium text-red-700 dark:text-red-300">Terlambat</span>}
+                </StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

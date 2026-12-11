@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { FileText } from "lucide-react";
 import { useDocumentsList } from "@/lib/api/generated/endpoints/documents/documents";
+import { Button } from "@/components/ui/button";
 import { DocumentActions } from "./document-actions";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { documentStatus } from "@/lib/format/status";
@@ -26,12 +28,13 @@ export function DocumentList({ entityType, entityId, actions }: { entityType: st
             <li key={d.id} className="flex items-center gap-3 p-3">
               <FileText className="size-5 shrink-0 text-muted-foreground" aria-hidden />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium">{d.name}</p>
+                <Link href={`/dokumen/${d.id}`} className="block truncate text-sm font-medium hover:underline">{d.name}</Link>
                 <p className="text-xs text-muted-foreground">
                   {d.docType ?? "Dokumen"} · versi {d.currentVersion} · {d.docDate ? formatDate(d.docDate) : formatDateTime(d.createdAt)}
                 </p>
               </div>
               <StatusBadge meta={documentStatus[d.status]} />
+              <Button size="sm" variant="outline" render={<Link href={`/dokumen/${d.id}`} />}>Detail</Button>
               <DocumentActions id={d.id} version={d.currentVersion} name={d.name} />
             </li>
           ))}

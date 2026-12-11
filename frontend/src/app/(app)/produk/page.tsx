@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { Plus } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,8 @@ import { Can } from "@/lib/auth/session";
 import { sampleStatus } from "@/lib/format/status";
 
 const STATUSES = Object.keys(sampleStatus) as ProductsListSampleStatus[];
+
+const GRID = "md:grid-cols-[minmax(0,1fr)_12rem_6.5rem]";
 
 export default function ProductsPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
@@ -39,15 +42,17 @@ export default function ProductsPage() {
         <EmptyState title="Tidak ada produk" />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Produk", "Status"]} />
           <ul className="space-y-2">
             {rows.map((p) => (
               <li key={p.id}>
-                <Link href={`/produk/${p.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{p.name}</p>
-                    <p className="text-xs text-muted-foreground">{p.productCode}{p.category ? ` · ${p.category}` : ""}{clientName.get(p.clientId) ? ` · ${clientName.get(p.clientId)}` : ""}</p>
-                  </div>
-                  <StatusBadge meta={sampleStatus[p.sampleStatus]} />
+                <Link href={`/produk/${p.id}`} className={rowClass(GRID)}>
+                <div className="min-w-0">
+                  <p className="font-medium">{p.name}</p>
+                  <p className="text-xs text-muted-foreground">{p.productCode}{p.category ? ` · ${p.category}` : ""}{clientName.get(p.clientId) ? ` · ${clientName.get(p.clientId)}` : ""}</p>
+                </div>
+                <StatusCell><StatusBadge meta={sampleStatus[p.sampleStatus]} /></StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}

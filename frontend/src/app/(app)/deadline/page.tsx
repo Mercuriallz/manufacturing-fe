@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
@@ -10,6 +11,8 @@ import { useDeadlinesList } from "@/lib/api/generated/endpoints/deadlines/deadli
 import { formatDate } from "@/lib/format";
 import { deadlineStatus } from "@/lib/format/status";
 import { DEADLINE_ENTITY_LABEL } from "@/features/deadlines/entity-maps";
+
+const GRID = "md:grid-cols-[minmax(0,1fr)_12rem_6.5rem]";
 
 export default function DeadlinesPage() {
   const [f, setF] = useQueryStates({ scope: parseAsString.withDefault("open"), page: parseAsInteger.withDefault(1) });
@@ -29,18 +32,20 @@ export default function DeadlinesPage() {
         <EmptyState title="Tidak ada deadline" description="Deadline muncul saat peristiwa pemicunya tercatat, misalnya Notifikasi BPOM diterbitkan." />
       ) : (
         <>
+          <ListHeader grid={GRID} cols={["Deadline", "Status"]} />
           <ul className="space-y-2">
             {rows.map((d) => (
               <li key={d.id}>
-                <Link href={`/deadline/${d.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
-                  <div className="min-w-0">
-                    <p className="font-medium">{d.rule.name} <span className="text-xs font-normal text-muted-foreground">{d.rule.code}</span></p>
-                    <p className="text-xs text-muted-foreground">
-                      {DEADLINE_ENTITY_LABEL[d.entityType] ?? d.entityType} #{d.entityId} · peristiwa {formatDate(d.eventDate)} · jatuh tempo {formatDate(d.dueDate)}
-                      {d.daysLeft !== null ? (d.daysLeft >= 0 ? ` (${d.daysLeft} hari lagi)` : ` (terlambat ${-d.daysLeft} hari)`) : ""}
-                    </p>
-                  </div>
-                  <StatusBadge meta={deadlineStatus[d.status]} />
+                <Link href={`/deadline/${d.id}`} className={rowClass(GRID)}>
+                <div className="min-w-0">
+                  <p className="font-medium">{d.rule.name} <span className="text-xs font-normal text-muted-foreground">{d.rule.code}</span></p>
+                  <p className="text-xs text-muted-foreground">
+                    {DEADLINE_ENTITY_LABEL[d.entityType] ?? d.entityType} #{d.entityId} · peristiwa {formatDate(d.eventDate)} · jatuh tempo {formatDate(d.dueDate)}
+                    {d.daysLeft !== null ? (d.daysLeft >= 0 ? ` (${d.daysLeft} hari lagi)` : ` (terlambat ${-d.daysLeft} hari)`) : ""}
+                  </p>
+                </div>
+                <StatusCell><StatusBadge meta={deadlineStatus[d.status]} /></StatusCell>
+                  <DetailChip />
                 </Link>
               </li>
             ))}
