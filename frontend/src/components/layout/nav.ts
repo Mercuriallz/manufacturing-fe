@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   label: string;
@@ -44,6 +44,7 @@ export const NAV: NavGroup[] = [
   {
     label: "Lainnya",
     items: [
+      { label: "Laporan", href: "/laporan", icon: BarChart3, subject: "Report" },
       { label: "Dokumen", href: "/dokumen", icon: FileText, subject: "Document" },
       { label: "Pengguna", href: "/pengaturan/pengguna", icon: Users, subject: "User" },
       { label: "Hari Libur", href: "/pengaturan/hari-libur", icon: CalendarDays, subject: "Holiday", gate: "manage" },

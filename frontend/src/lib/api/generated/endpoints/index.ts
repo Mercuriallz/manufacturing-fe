@@ -13,5 +13,6 @@ export * from './notifications/notifications';
 export * from './products/products';
 export * from './projects/projects';
 export * from './purchase-orders/purchase-orders';
+export * from './reports/reports';
 export * from './tasks/tasks';
 export * from './users/users';
