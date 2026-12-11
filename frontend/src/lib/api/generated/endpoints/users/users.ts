@@ -28,6 +28,8 @@ import type {
   SetPermissionsDto,
   SetUserRolesDto,
   UpdateUserDto,
+  UserDirectoryListDto,
+  UsersDirectoryParams,
   UsersListParams
 } from '../../model';
 
@@ -264,7 +266,119 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getUsersCreateMutationOptions(options), queryClient);
     }
-    export type usersGetResponse200 = {
+    export type usersDirectoryResponse200 = {
+  data: UserDirectoryListDto
+  status: 200
+}
+
+export type usersDirectoryResponseSuccess = (usersDirectoryResponse200) & {
+  headers: Headers;
+};
+;
+
+export type usersDirectoryResponse = (usersDirectoryResponseSuccess)
+
+export const getUsersDirectoryUrl = (params?: UsersDirectoryParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/users/directory?${stringifiedParams}` : `/api/v1/users/directory`
+}
+
+export const usersDirectory = async (params?: UsersDirectoryParams, options?: Parameters<typeof apiFetch>[1]): Promise<usersDirectoryResponse> => {
+
+  return apiFetch<usersDirectoryResponse>(getUsersDirectoryUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getUsersDirectoryQueryKey = (params?: UsersDirectoryParams,) => {
+    return [
+    `/api/v1/users/directory`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getUsersDirectoryQueryOptions = <TData = Awaited<ReturnType<typeof usersDirectory>>, TError = unknown>(params?: UsersDirectoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersDirectory>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getUsersDirectoryQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof usersDirectory>>> = ({ signal }) => usersDirectory(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof usersDirectory>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type UsersDirectoryQueryResult = NonNullable<Awaited<ReturnType<typeof usersDirectory>>>
+export type UsersDirectoryQueryError = unknown
+
+
+export function useUsersDirectory<TData = Awaited<ReturnType<typeof usersDirectory>>, TError = unknown>(
+ params: undefined |  UsersDirectoryParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersDirectory>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof usersDirectory>>,
+          TError,
+          Awaited<ReturnType<typeof usersDirectory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useUsersDirectory<TData = Awaited<ReturnType<typeof usersDirectory>>, TError = unknown>(
+ params?: UsersDirectoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersDirectory>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof usersDirectory>>,
+          TError,
+          Awaited<ReturnType<typeof usersDirectory>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useUsersDirectory<TData = Awaited<ReturnType<typeof usersDirectory>>, TError = unknown>(
+ params?: UsersDirectoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersDirectory>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useUsersDirectory<TData = Awaited<ReturnType<typeof usersDirectory>>, TError = unknown>(
+ params?: UsersDirectoryParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersDirectory>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getUsersDirectoryQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type usersGetResponse200 = {
   data: void
   status: 200
 }

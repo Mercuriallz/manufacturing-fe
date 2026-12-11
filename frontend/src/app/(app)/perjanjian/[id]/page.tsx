@@ -1,6 +1,6 @@
 "use client";
 
-import { use } from "react";
+import { use, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { DocumentList } from "@/components/app/document-list";
@@ -10,6 +10,8 @@ import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
 import { EntityApproval } from "@/features/approvals/entity-approval";
+import { Button } from "@/components/ui/button";
+import { AgreementEditDialog, AmendmentDialog, ClauseDialog } from "@/features/master/agreement-dialogs";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAgreementsAvailableTransitions, useAgreementsGet, useAgreementsTransition } from "@/lib/api/generated/endpoints/agreements/agreements";
 import { Can } from "@/lib/auth/session";
@@ -23,6 +25,7 @@ export default function AgreementDetailPage({ params }: { params: Promise<{ id: 
   const detail = useAgreementsGet(id);
   const transitions = useAgreementsAvailableTransitions(id);
   const run = useAgreementsTransition();
+  const [dlg, setDlg] = useState<"edit" | "clause" | "amend" | null>(null);
   if (detail.isPending) return <PageSkeleton />;
   const a = detail.data?.data;
   if (detail.isError || !a) return <ErrorState error={detail.error} onRetry={() => detail.refetch()} />;
@@ -32,8 +35,8 @@ export default function AgreementDetailPage({ params }: { params: Promise<{ id: 
       <PageHeader
         title={<span className="flex flex-wrap items-center gap-2">{a.agreementNo} <StatusBadge meta={agreementStatus[a.signStatus]} /></span>}
         description={`${a.startDate ? formatDate(a.startDate) : "–"} s.d. ${a.endDate ? formatDate(a.endDate) : "–"}`}
-        actions={<TransitionActions data={transitions.data?.data} isLoading={transitions.isPending}
-          onRun={async (action, note) => { const r = await run.mutateAsync({ id, data: { action, note: note || undefined } }); await invalidateResource(qc, "agreements"); return r; }} />}
+        actions={<div className="flex flex-wrap gap-2"><Can I="update" a="Agreement"><Button variant="outline" size="sm" onClick={() => setDlg("edit")}>Ubah data</Button></Can><TransitionActions data={transitions.data?.data} isLoading={transitions.isPending}
+          onRun={async (action, note) => { const r = await run.mutateAsync({ id, data: { action, note: note || undefined } }); await invalidateResource(qc, "agreements"); return r; }} /></div>}
       />
       <EntityApproval entityType="agreements" entityId={id} />
       <Tabs defaultValue="klausul">
@@ -43,6 +46,7 @@ export default function AgreementDetailPage({ params }: { params: Promise<{ id: 
           <TabsTrigger value="dokumen">Dokumen</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
         <TabsContent value="klausul" className="pt-4">
+          <Can I="update" a="Agreement"><div className="mb-3 flex justify-end"><Button size="sm" variant="outline" onClick={() => setDlg("clause")}>Tambah klausul</Button></div></Can>
           {a.agreementClausesByAgreement.length === 0 ? <p className="text-sm text-muted-foreground">Belum ada klausul.</p> : (
             <ul className="divide-y rounded-lg border">
               {a.agreementClausesByAgreement.map((c) => (
@@ -55,6 +59,7 @@ export default function AgreementDetailPage({ params }: { params: Promise<{ id: 
           )}
         </TabsContent>
         <TabsContent value="addendum" className="pt-4">
+          <Can I="update" a="Agreement"><div className="mb-3 flex justify-end"><Button size="sm" variant="outline" onClick={() => setDlg("amend")}>Tambah addendum</Button></div></Can>
           {a.agreementAmendmentsByAgreement.length === 0 ? <p className="text-sm text-muted-foreground">Belum ada addendum.</p> : (
             <ul className="divide-y rounded-lg border">
               {a.agreementAmendmentsByAgreement.map((m) => (
@@ -72,6 +77,9 @@ export default function AgreementDetailPage({ params }: { params: Promise<{ id: 
         </TabsContent>
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="agreements" entityId={id} /></TabsContent>
       </Tabs>
+      {dlg === "edit" && <AgreementEditDialog agreement={a} onClose={() => setDlg(null)} />}
+      {dlg === "clause" && <ClauseDialog agreementId={id} onClose={() => setDlg(null)} />}
+      {dlg === "amend" && <AmendmentDialog agreementId={id} onClose={() => setDlg(null)} />}
     </>
   );
 }

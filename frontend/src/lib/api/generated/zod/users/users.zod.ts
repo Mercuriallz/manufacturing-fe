@@ -52,6 +52,18 @@ export const UsersCreateBody = zod.object({
 
 export const UsersCreateResponse = zod.void()
 
+export const UsersDirectoryQueryParams = zod.object({
+  "role": zod.string().optional()
+})
+
+export const UsersDirectoryResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "roles": zod.array(zod.string())
+}))
+})
+
 export const UsersGetParams = zod.object({
   "id": zod.string()
 })

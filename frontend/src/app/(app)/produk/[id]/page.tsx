@@ -17,6 +17,8 @@ import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
 import { Button } from "@/components/ui/button";
+import { ProductEditDialog } from "@/features/master/product-edit-dialog";
+import { useDocumentsList } from "@/lib/api/generated/endpoints/documents/documents";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -34,6 +36,8 @@ function SampleResponseForm({ productId }: { productId: string }) {
   const qc = useQueryClient();
   const m = useProductsSampleResponse();
   const [result, setResult] = useState<SampleResponseDtoResult>("disetujui");
+  const [docId, setDocId] = useState("");
+  const docs = useDocumentsList({ entityType: "products", entityId: productId, pageSize: 100 });
   const [error, setError] = useState<unknown>(null);
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,6 +46,7 @@ function SampleResponseForm({ productId }: { productId: string }) {
     try {
       await m.mutateAsync({ id: productId, data: {
         result, clientResponseDate: String(fd.get("date")), revisionNotes: String(fd.get("notes") ?? "").trim() || undefined,
+        approvalDocId: result === "disetujui" ? docId || undefined : undefined,
       } });
       await invalidateResource(qc, "products");
       toast.success("Tanggapan klien dicatat");
@@ -56,6 +61,16 @@ function SampleResponseForm({ productId }: { productId: string }) {
           <option value="disetujui">Disetujui</option><option value="revisi">Revisi</option><option value="ditolak">Ditolak</option>
         </select>
       </div>
+      {result === "disetujui" && (
+        <div className="space-y-1.5">
+          <Label htmlFor="ba-doc">Berita Acara Persetujuan Sampel *</Label>
+          <select id="ba-doc" required className="h-9 w-full rounded-md border bg-background px-3 text-sm" value={docId} onChange={(e) => setDocId(e.target.value)}>
+            <option value="">{(docs.data?.data.data ?? []).length ? "Pilih dokumen" : "Belum ada dokumen: unggah dulu di tab Dokumen"}</option>
+            {(docs.data?.data.data ?? []).map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
+          </select>
+          <p className="text-xs text-muted-foreground">Unggah Berita Acara di tab Dokumen produk, lalu pilih di sini.</p>
+        </div>
+      )}
       <div className="space-y-1.5"><Label htmlFor="date">Tanggal tanggapan *</Label><Input id="date" name="date" type="date" required /></div>
       <div className="space-y-1.5"><Label htmlFor="notes">Catatan revisi</Label><Textarea id="notes" name="notes" maxLength={2000} /></div>
       {error != null && <BlockedReasons error={error} />}
@@ -100,6 +115,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
   const transitions = useProductsAvailableTransitions(id);
   const samples = useProductsSamples(id);
   const run = useProductsTransition();
+  const [editing, setEditing] = useState(false);
   if (detail.isPending) return <PageSkeleton />;
   const p = detail.data?.data;
   if (detail.isError || !p) return <ErrorState error={detail.error} onRetry={() => detail.refetch()} />;
@@ -109,8 +125,8 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       <PageHeader
         title={<span className="flex flex-wrap items-center gap-2">{p.name} <StatusBadge meta={sampleStatus[p.sampleStatus]} /></span>}
         description={`${p.productCode}${p.category ? ` · ${p.category}` : ""}`}
-        actions={<TransitionActions data={transitions.data?.data} isLoading={transitions.isPending}
-          onRun={async (action, note) => { const r = await run.mutateAsync({ id, data: { action, note: note || undefined } }); await invalidateResource(qc, "products"); return r; }} />}
+        actions={<div className="flex flex-wrap gap-2"><Can I="update" a="Product"><Button variant="outline" size="sm" onClick={() => setEditing(true)}>Ubah data</Button></Can><TransitionActions data={transitions.data?.data} isLoading={transitions.isPending}
+          onRun={async (action, note) => { const r = await run.mutateAsync({ id, data: { action, note: note || undefined } }); await invalidateResource(qc, "products"); return r; }} /></div>}
       />
       <Tabs defaultValue="sampel">
         <TabsList>
@@ -155,6 +171,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
         <TabsContent value="tugas" className="pt-4"><EntityTasks entity={{ type: "products", id, label: p.name }} /></TabsContent>
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="products" entityId={id} /></TabsContent>
       </Tabs>
+      {editing && <ProductEditDialog product={p} onClose={() => setEditing(false)} />}
     </>
   );
 }

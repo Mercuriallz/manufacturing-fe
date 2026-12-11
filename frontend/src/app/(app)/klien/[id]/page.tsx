@@ -1,6 +1,6 @@
 "use client";
 
-import { use } from "react";
+import { use, useState } from "react";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { DocumentList } from "@/components/app/document-list";
 import { EvidenceUploader } from "@/components/app/evidence-uploader";
@@ -9,6 +9,9 @@ import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
+import { Button } from "@/components/ui/button";
+import { ClientEditDialog, ContactDialog } from "@/features/master/client-dialogs";
+import type { ClientDetailDtoClientContactsByClientItem } from "@/lib/api/generated/model";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useClientDetail } from "@/features/clients/hooks";
 import { Can } from "@/lib/auth/session";
@@ -25,6 +28,8 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
 
 export default function ClientDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const [editing, setEditing] = useState(false);
+  const [contact, setContact] = useState<ClientDetailDtoClientContactsByClientItem | "new" | null>(null);
   const { detail, client, transitions, transitionsLoading, runTransition } = useClientDetail(id);
 
   if (detail.isPending) return <PageSkeleton />;
@@ -35,7 +40,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
       <PageHeader
         title={<span className="flex flex-wrap items-center gap-2">{client.legalName} <StatusBadge meta={clientStatus[client.relationshipStatus]} /></span>}
         description={`${client.clientCode}${client.brandName ? ` · ${client.brandName}` : ""}`}
-        actions={<TransitionActions data={transitions} isLoading={transitionsLoading} onRun={runTransition} />}
+        actions={<div className="flex flex-wrap gap-2"><Can I="update" a="Client"><Button variant="outline" size="sm" onClick={() => setEditing(true)}>Ubah data</Button></Can><TransitionActions data={transitions} isLoading={transitionsLoading} onRun={runTransition} /></div>}
       />
       <Tabs defaultValue="ringkasan">
         <TabsList>
@@ -54,14 +59,18 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
           </dl>
         </TabsContent>
         <TabsContent value="kontak" className="pt-4">
+          <Can I="update" a="Client"><div className="mb-3 flex justify-end"><Button size="sm" variant="outline" onClick={() => setContact("new")}>Tambah kontak</Button></div></Can>
           {client.clientContactsByClient.length === 0 ? (
             <p className="text-sm text-muted-foreground">Belum ada kontak.</p>
           ) : (
             <ul className="divide-y rounded-lg border">
               {client.clientContactsByClient.map((c) => (
-                <li key={c.id} className="p-3 text-sm">
+                <li key={c.id} className="flex items-start justify-between gap-3 p-3 text-sm">
+                  <div>
                   <p className="font-medium">{c.name}{c.isPrimary && <span className="ml-2 text-xs text-muted-foreground">(utama)</span>}</p>
                   <p className="text-xs text-muted-foreground">{[c.position, c.phoneWa, c.email].filter(Boolean).join(" · ") || "–"}</p>
+                  </div>
+                  <Can I="update" a="Client"><Button size="sm" variant="ghost" onClick={() => setContact(c)}>Ubah</Button></Can>
                 </li>
               ))}
             </ul>
@@ -74,6 +83,8 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
         <TabsContent value="tugas" className="pt-4"><EntityTasks entity={{ type: "clients", id, label: client.legalName }} /></TabsContent>
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="clients" entityId={id} /></TabsContent>
       </Tabs>
+      {editing && <ClientEditDialog client={client} onClose={() => setEditing(false)} />}
+      {contact && <ContactDialog clientId={id} contact={contact === "new" ? undefined : contact} onClose={() => setContact(null)} />}
     </>
   );
 }
