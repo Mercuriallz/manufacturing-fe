@@ -11,6 +11,8 @@ import type {
   BpomDtoStatus,
   DeadlineDtoStatus,
   DepositDtoStatus,
+  ReconciliationDtoStatus,
+  ReconciliationDtoReconType,
   PoDetailDtoStatus,
   PoDetailDtoPoType,
   PoItemDtoStatus,
@@ -294,4 +296,27 @@ export const depositActionLabel: Record<string, string> = {
   approve_refund: "Setujui pengembalian",
   reject_refund: "Tolak pengembalian",
   refund: "Tandai sudah dikembalikan",
+};
+
+export const reconciliationStatus: Record<ReconciliationDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  menunggu_approval: { label: "Menunggu approval", tone: "waiting" },
+  disetujui: { label: "Disetujui", tone: "progress" },
+  selesai: { label: "Selesai", tone: "success" },
+};
+
+export const reconciliationType: Record<ReconciliationDtoReconType, string> = {
+  kurang: "Kekurangan produksi",
+  lebih: "Kelebihan produksi",
+  biaya_tambahan: "Biaya tambahan",
+  refund: "Refund",
+  rebate: "Rebate",
+  deposit: "Penyelesaian Deposit",
+};
+
+export const reconciliationActionLabel: Record<string, string> = {
+  submit: "Ajukan ke Direktur",
+  approve: "Setujui",
+  reject: "Tolak, kembali ke draft",
+  settle: "Tandai selesai",
 };

@@ -28,6 +28,7 @@ import type {
   CreateInvoiceDto,
   CreateInvoiceRequestDto,
   CreatePaymentDto,
+  CreateReconciliationDto,
   DepositDto,
   DepositPageDto,
   DepositsListParams,
@@ -40,12 +41,17 @@ import type {
   PaymentDto,
   PaymentPageDto,
   PaymentsListParams,
+  ReconciliationDto,
+  ReconciliationPageDto,
+  ReconciliationsListParams,
   RecordTransferDto,
   SetCommitmentDto,
+  SettleReconciliationDto,
   TransitionDto,
   TransitionResultDto,
   UpdateInvoiceRequestDto,
-  UpdatePaymentDto
+  UpdatePaymentDto,
+  UpdateReconciliationDto
 } from '../../model';
 
 import { apiFetch } from '../../../fetcher';
@@ -2254,4 +2260,645 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getDepositsTransitionMutationOptions(options), queryClient);
+    }
+    export type reconciliationsListResponse200 = {
+  data: ReconciliationPageDto
+  status: 200
+}
+
+export type reconciliationsListResponseSuccess = (reconciliationsListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsListResponse = (reconciliationsListResponseSuccess)
+
+export const getReconciliationsListUrl = (params?: ReconciliationsListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/reconciliations?${stringifiedParams}` : `/api/v1/reconciliations`
+}
+
+export const reconciliationsList = async (params?: ReconciliationsListParams, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsListResponse> => {
+
+  return apiFetch<reconciliationsListResponse>(getReconciliationsListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getReconciliationsListQueryKey = (params?: ReconciliationsListParams,) => {
+    return [
+    `/api/v1/reconciliations`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getReconciliationsListQueryOptions = <TData = Awaited<ReturnType<typeof reconciliationsList>>, TError = unknown>(params?: ReconciliationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getReconciliationsListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof reconciliationsList>>> = ({ signal }) => reconciliationsList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof reconciliationsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ReconciliationsListQueryResult = NonNullable<Awaited<ReturnType<typeof reconciliationsList>>>
+export type ReconciliationsListQueryError = unknown
+
+
+export function useReconciliationsList<TData = Awaited<ReturnType<typeof reconciliationsList>>, TError = unknown>(
+ params: undefined |  ReconciliationsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reconciliationsList>>,
+          TError,
+          Awaited<ReturnType<typeof reconciliationsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsList<TData = Awaited<ReturnType<typeof reconciliationsList>>, TError = unknown>(
+ params?: ReconciliationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reconciliationsList>>,
+          TError,
+          Awaited<ReturnType<typeof reconciliationsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsList<TData = Awaited<ReturnType<typeof reconciliationsList>>, TError = unknown>(
+ params?: ReconciliationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsList<TData = Awaited<ReturnType<typeof reconciliationsList>>, TError = unknown>(
+ params?: ReconciliationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getReconciliationsListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type reconciliationsCreateResponse201 = {
+  data: ReconciliationDto
+  status: 201
+}
+
+export type reconciliationsCreateResponseSuccess = (reconciliationsCreateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsCreateResponse = (reconciliationsCreateResponseSuccess)
+
+export const getReconciliationsCreateUrl = () => {
+
+
+
+
+  return `/api/v1/reconciliations`
+}
+
+export const reconciliationsCreate = async (createReconciliationDto: CreateReconciliationDto, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsCreateResponse> => {
+
+  return apiFetch<reconciliationsCreateResponse>(getReconciliationsCreateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createReconciliationDto)
+  }
+);}
+
+
+
+
+
+export const getReconciliationsCreateMutationKey = () => ['reconciliationsCreate'] as const;
+
+export const getReconciliationsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsCreate>>, TError,ReconciliationsCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reconciliationsCreate>>, TError,ReconciliationsCreateMutationVariables, TContext> => {
+
+const mutationKey = getReconciliationsCreateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reconciliationsCreate>>, ReconciliationsCreateMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  reconciliationsCreate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReconciliationsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof reconciliationsCreate>>>
+    export type ReconciliationsCreateMutationBody = CreateReconciliationDto
+    export type ReconciliationsCreateMutationError = unknown
+    export type ReconciliationsCreateMutationVariables = {data: CreateReconciliationDto}
+
+    export const useReconciliationsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsCreate>>, TError,ReconciliationsCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reconciliationsCreate>>,
+        TError,
+        ReconciliationsCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReconciliationsCreateMutationOptions(options), queryClient);
+    }
+    export type reconciliationsGetResponse200 = {
+  data: ReconciliationDto
+  status: 200
+}
+
+export type reconciliationsGetResponseSuccess = (reconciliationsGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsGetResponse = (reconciliationsGetResponseSuccess)
+
+export const getReconciliationsGetUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/reconciliations/${id}`
+}
+
+export const reconciliationsGet = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsGetResponse> => {
+
+  return apiFetch<reconciliationsGetResponse>(getReconciliationsGetUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getReconciliationsGetQueryKey = (id: string,) => {
+    return [
+    `/api/v1/reconciliations/${id}`
+    ] as const;
+    }
+
+
+export const getReconciliationsGetQueryOptions = <TData = Awaited<ReturnType<typeof reconciliationsGet>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getReconciliationsGetQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof reconciliationsGet>>> = ({ signal }) => reconciliationsGet(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof reconciliationsGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ReconciliationsGetQueryResult = NonNullable<Awaited<ReturnType<typeof reconciliationsGet>>>
+export type ReconciliationsGetQueryError = unknown
+
+
+export function useReconciliationsGet<TData = Awaited<ReturnType<typeof reconciliationsGet>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reconciliationsGet>>,
+          TError,
+          Awaited<ReturnType<typeof reconciliationsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsGet<TData = Awaited<ReturnType<typeof reconciliationsGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reconciliationsGet>>,
+          TError,
+          Awaited<ReturnType<typeof reconciliationsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsGet<TData = Awaited<ReturnType<typeof reconciliationsGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsGet<TData = Awaited<ReturnType<typeof reconciliationsGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getReconciliationsGetQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type reconciliationsUpdateResponse200 = {
+  data: ReconciliationDto
+  status: 200
+}
+
+export type reconciliationsUpdateResponseSuccess = (reconciliationsUpdateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsUpdateResponse = (reconciliationsUpdateResponseSuccess)
+
+export const getReconciliationsUpdateUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/reconciliations/${id}`
+}
+
+export const reconciliationsUpdate = async (id: string,
+    updateReconciliationDto: UpdateReconciliationDto, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsUpdateResponse> => {
+
+  return apiFetch<reconciliationsUpdateResponse>(getReconciliationsUpdateUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateReconciliationDto)
+  }
+);}
+
+
+
+
+
+export const getReconciliationsUpdateMutationKey = () => ['reconciliationsUpdate'] as const;
+
+export const getReconciliationsUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsUpdate>>, TError,ReconciliationsUpdateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reconciliationsUpdate>>, TError,ReconciliationsUpdateMutationVariables, TContext> => {
+
+const mutationKey = getReconciliationsUpdateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reconciliationsUpdate>>, ReconciliationsUpdateMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  reconciliationsUpdate(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReconciliationsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof reconciliationsUpdate>>>
+    export type ReconciliationsUpdateMutationBody = UpdateReconciliationDto
+    export type ReconciliationsUpdateMutationError = unknown
+    export type ReconciliationsUpdateMutationVariables = {id: string;data: UpdateReconciliationDto}
+
+    export const useReconciliationsUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsUpdate>>, TError,ReconciliationsUpdateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reconciliationsUpdate>>,
+        TError,
+        ReconciliationsUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReconciliationsUpdateMutationOptions(options), queryClient);
+    }
+    export type reconciliationsSettlementResponse200 = {
+  data: ReconciliationDto
+  status: 200
+}
+
+export type reconciliationsSettlementResponseSuccess = (reconciliationsSettlementResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsSettlementResponse = (reconciliationsSettlementResponseSuccess)
+
+export const getReconciliationsSettlementUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/reconciliations/${id}/settlement`
+}
+
+export const reconciliationsSettlement = async (id: string,
+    settleReconciliationDto: SettleReconciliationDto, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsSettlementResponse> => {
+
+  return apiFetch<reconciliationsSettlementResponse>(getReconciliationsSettlementUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(settleReconciliationDto)
+  }
+);}
+
+
+
+
+
+export const getReconciliationsSettlementMutationKey = () => ['reconciliationsSettlement'] as const;
+
+export const getReconciliationsSettlementMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsSettlement>>, TError,ReconciliationsSettlementMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reconciliationsSettlement>>, TError,ReconciliationsSettlementMutationVariables, TContext> => {
+
+const mutationKey = getReconciliationsSettlementMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reconciliationsSettlement>>, ReconciliationsSettlementMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  reconciliationsSettlement(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReconciliationsSettlementMutationResult = NonNullable<Awaited<ReturnType<typeof reconciliationsSettlement>>>
+    export type ReconciliationsSettlementMutationBody = SettleReconciliationDto
+    export type ReconciliationsSettlementMutationError = unknown
+    export type ReconciliationsSettlementMutationVariables = {id: string;data: SettleReconciliationDto}
+
+    export const useReconciliationsSettlement = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsSettlement>>, TError,ReconciliationsSettlementMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reconciliationsSettlement>>,
+        TError,
+        ReconciliationsSettlementMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReconciliationsSettlementMutationOptions(options), queryClient);
+    }
+    export type reconciliationsAvailableTransitionsResponse200 = {
+  data: AvailableTransitionsDto
+  status: 200
+}
+
+export type reconciliationsAvailableTransitionsResponseSuccess = (reconciliationsAvailableTransitionsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsAvailableTransitionsResponse = (reconciliationsAvailableTransitionsResponseSuccess)
+
+export const getReconciliationsAvailableTransitionsUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/reconciliations/${id}/available-transitions`
+}
+
+export const reconciliationsAvailableTransitions = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsAvailableTransitionsResponse> => {
+
+  return apiFetch<reconciliationsAvailableTransitionsResponse>(getReconciliationsAvailableTransitionsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getReconciliationsAvailableTransitionsQueryKey = (id: string,) => {
+    return [
+    `/api/v1/reconciliations/${id}/available-transitions`
+    ] as const;
+    }
+
+
+export const getReconciliationsAvailableTransitionsQueryOptions = <TData = Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getReconciliationsAvailableTransitionsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>> = ({ signal }) => reconciliationsAvailableTransitions(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ReconciliationsAvailableTransitionsQueryResult = NonNullable<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>>
+export type ReconciliationsAvailableTransitionsQueryError = unknown
+
+
+export function useReconciliationsAvailableTransitions<TData = Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>,
+          TError,
+          Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsAvailableTransitions<TData = Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>,
+          TError,
+          Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsAvailableTransitions<TData = Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useReconciliationsAvailableTransitions<TData = Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof reconciliationsAvailableTransitions>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getReconciliationsAvailableTransitionsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type reconciliationsTransitionResponse200 = {
+  data: TransitionResultDto
+  status: 200
+}
+
+export type reconciliationsTransitionResponseSuccess = (reconciliationsTransitionResponse200) & {
+  headers: Headers;
+};
+;
+
+export type reconciliationsTransitionResponse = (reconciliationsTransitionResponseSuccess)
+
+export const getReconciliationsTransitionUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/reconciliations/${id}/transitions`
+}
+
+export const reconciliationsTransition = async (id: string,
+    transitionDto: TransitionDto, options?: Parameters<typeof apiFetch>[1]): Promise<reconciliationsTransitionResponse> => {
+
+  return apiFetch<reconciliationsTransitionResponse>(getReconciliationsTransitionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(transitionDto)
+  }
+);}
+
+
+
+
+
+export const getReconciliationsTransitionMutationKey = () => ['reconciliationsTransition'] as const;
+
+export const getReconciliationsTransitionMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsTransition>>, TError,ReconciliationsTransitionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof reconciliationsTransition>>, TError,ReconciliationsTransitionMutationVariables, TContext> => {
+
+const mutationKey = getReconciliationsTransitionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reconciliationsTransition>>, ReconciliationsTransitionMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  reconciliationsTransition(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ReconciliationsTransitionMutationResult = NonNullable<Awaited<ReturnType<typeof reconciliationsTransition>>>
+    export type ReconciliationsTransitionMutationBody = TransitionDto
+    export type ReconciliationsTransitionMutationError = unknown
+    export type ReconciliationsTransitionMutationVariables = {id: string;data: TransitionDto}
+
+    export const useReconciliationsTransition = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reconciliationsTransition>>, TError,ReconciliationsTransitionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof reconciliationsTransition>>,
+        TError,
+        ReconciliationsTransitionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getReconciliationsTransitionMutationOptions(options), queryClient);
     }

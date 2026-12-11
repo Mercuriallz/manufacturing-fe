@@ -14,6 +14,7 @@ const REF_ROUTE: Record<string, string> = {
   invoices: "/keuangan/invoice",
   invoice_requests: "/keuangan/permintaan",
   deposits: "/keuangan/deposit",
+  reconciliations: "/keuangan/rekonsiliasi",
 };
 const refHref = (r?: ApiReason["ref"]) => (r && REF_ROUTE[r.type] ? `${REF_ROUTE[r.type]}/${r.id}` : undefined);
 

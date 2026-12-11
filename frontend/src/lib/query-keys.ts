@@ -29,4 +29,4 @@ export const invalidatePo = (qc: QueryClient) =>
 
 /** Aksi keuangan memengaruhi permintaan, invoice, pembayaran, Deposit, dokumen bukti, dan notifikasi. */
 export const invalidateFinance = (qc: QueryClient) =>
-  prefix(qc, "/api/v1/invoice-requests", "/api/v1/invoices", "/api/v1/payments", "/api/v1/deposits", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
+  prefix(qc, "/api/v1/invoice-requests", "/api/v1/invoices", "/api/v1/payments", "/api/v1/deposits", "/api/v1/reconciliations", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");

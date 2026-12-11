@@ -933,3 +933,420 @@ export const DepositsTransitionResponse = zod.object({
   "entity": zod.unknown()
 })
 
+export const reconciliationsListQueryPageDefault = 1;
+export const reconciliationsListQueryPageMin = 1;
+export const reconciliationsListQueryPageMax = 9007199254740991;
+
+export const reconciliationsListQueryPageSizeDefault = 25;
+export const reconciliationsListQueryPageSizeMin = 1;
+export const reconciliationsListQueryPageSizeMax = 100;
+
+export const reconciliationsListQueryQMax = 200;
+
+export const reconciliationsListQueryPoIdRegExp = new RegExp('^\\d+$');
+export const reconciliationsListQueryDepositIdRegExp = new RegExp('^\\d+$');
+
+
+export const ReconciliationsListQueryParams = zod.object({
+  "page": zod.int().min(reconciliationsListQueryPageMin).max(reconciliationsListQueryPageMax).default(reconciliationsListQueryPageDefault),
+  "pageSize": zod.int().min(reconciliationsListQueryPageSizeMin).max(reconciliationsListQueryPageSizeMax).default(reconciliationsListQueryPageSizeDefault),
+  "q": zod.string().max(reconciliationsListQueryQMax).optional(),
+  "status": zod.enum(['draft', 'menunggu_approval', 'disetujui', 'selesai']).optional(),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']).optional(),
+  "poId": zod.string().regex(reconciliationsListQueryPoIdRegExp).optional(),
+  "depositId": zod.string().regex(reconciliationsListQueryDepositIdRegExp).optional()
+})
+
+export const reconciliationsListResponseDataItemApprovalCurrentStepMin = -9007199254740991;
+export const reconciliationsListResponseDataItemApprovalCurrentStepMax = 9007199254740991;
+
+export const reconciliationsListResponseMetaPageMin = -9007199254740991;
+export const reconciliationsListResponseMetaPageMax = 9007199254740991;
+
+export const reconciliationsListResponseMetaPageSizeMin = -9007199254740991;
+export const reconciliationsListResponseMetaPageSizeMax = 9007199254740991;
+
+export const reconciliationsListResponseMetaTotalMin = -9007199254740991;
+export const reconciliationsListResponseMetaTotalMax = 9007199254740991;
+
+
+
+export const ReconciliationsListResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.string(),
+  "poId": zod.string(),
+  "batchId": zod.string().nullable(),
+  "depositId": zod.string().nullable(),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']),
+  "calculationBasis": zod.string().nullable(),
+  "qtyInitial": zod.string().nullable(),
+  "qtyActual": zod.string().nullable(),
+  "qtyDiff": zod.string().nullable(),
+  "adjustmentValue": zod.string().nullable(),
+  "approvalRequestId": zod.string().nullable(),
+  "settledDate": zod.string().nullable(),
+  "status": zod.enum(['draft', 'menunggu_approval', 'disetujui', 'selesai']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "parentPoId": zod.string().nullable(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "deposit": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "amount": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(reconciliationsListResponseDataItemApprovalCurrentStepMin).max(reconciliationsListResponseDataItemApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})),
+  "meta": zod.object({
+  "page": zod.int().min(reconciliationsListResponseMetaPageMin).max(reconciliationsListResponseMetaPageMax),
+  "pageSize": zod.int().min(reconciliationsListResponseMetaPageSizeMin).max(reconciliationsListResponseMetaPageSizeMax),
+  "total": zod.int().min(reconciliationsListResponseMetaTotalMin).max(reconciliationsListResponseMetaTotalMax)
+})
+})
+
+export const reconciliationsCreateBodyPoIdRegExp = new RegExp('^\\d+$');
+export const reconciliationsCreateBodyBatchIdRegExp = new RegExp('^\\d+$');
+export const reconciliationsCreateBodyDepositIdRegExp = new RegExp('^\\d+$');
+export const reconciliationsCreateBodyCalculationBasisMin = 1;
+export const reconciliationsCreateBodyCalculationBasisMax = 4000;
+
+export const reconciliationsCreateBodyQtyInitialRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const reconciliationsCreateBodyQtyActualRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const reconciliationsCreateBodyAdjustmentValueRegExp = new RegExp('^\\d{1,16}(\\.\\d{1,2})?$');
+
+
+export const ReconciliationsCreateBody = zod.object({
+  "poId": zod.string().regex(reconciliationsCreateBodyPoIdRegExp),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']),
+  "batchId": zod.string().regex(reconciliationsCreateBodyBatchIdRegExp).nullish(),
+  "depositId": zod.string().regex(reconciliationsCreateBodyDepositIdRegExp).nullish(),
+  "calculationBasis": zod.string().min(reconciliationsCreateBodyCalculationBasisMin).max(reconciliationsCreateBodyCalculationBasisMax).optional(),
+  "qtyInitial": zod.string().regex(reconciliationsCreateBodyQtyInitialRegExp).nullish(),
+  "qtyActual": zod.string().regex(reconciliationsCreateBodyQtyActualRegExp).nullish(),
+  "adjustmentValue": zod.string().regex(reconciliationsCreateBodyAdjustmentValueRegExp).nullish()
+})
+
+export const reconciliationsCreateResponseApprovalCurrentStepMin = -9007199254740991;
+export const reconciliationsCreateResponseApprovalCurrentStepMax = 9007199254740991;
+
+
+
+export const ReconciliationsCreateResponse = zod.object({
+  "id": zod.string(),
+  "poId": zod.string(),
+  "batchId": zod.string().nullable(),
+  "depositId": zod.string().nullable(),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']),
+  "calculationBasis": zod.string().nullable(),
+  "qtyInitial": zod.string().nullable(),
+  "qtyActual": zod.string().nullable(),
+  "qtyDiff": zod.string().nullable(),
+  "adjustmentValue": zod.string().nullable(),
+  "approvalRequestId": zod.string().nullable(),
+  "settledDate": zod.string().nullable(),
+  "status": zod.enum(['draft', 'menunggu_approval', 'disetujui', 'selesai']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "parentPoId": zod.string().nullable(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "deposit": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "amount": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(reconciliationsCreateResponseApprovalCurrentStepMin).max(reconciliationsCreateResponseApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const ReconciliationsGetParams = zod.object({
+  "id": zod.string()
+})
+
+export const reconciliationsGetResponseApprovalCurrentStepMin = -9007199254740991;
+export const reconciliationsGetResponseApprovalCurrentStepMax = 9007199254740991;
+
+
+
+export const ReconciliationsGetResponse = zod.object({
+  "id": zod.string(),
+  "poId": zod.string(),
+  "batchId": zod.string().nullable(),
+  "depositId": zod.string().nullable(),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']),
+  "calculationBasis": zod.string().nullable(),
+  "qtyInitial": zod.string().nullable(),
+  "qtyActual": zod.string().nullable(),
+  "qtyDiff": zod.string().nullable(),
+  "adjustmentValue": zod.string().nullable(),
+  "approvalRequestId": zod.string().nullable(),
+  "settledDate": zod.string().nullable(),
+  "status": zod.enum(['draft', 'menunggu_approval', 'disetujui', 'selesai']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "parentPoId": zod.string().nullable(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "deposit": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "amount": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(reconciliationsGetResponseApprovalCurrentStepMin).max(reconciliationsGetResponseApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const ReconciliationsUpdateParams = zod.object({
+  "id": zod.string()
+})
+
+export const reconciliationsUpdateBodyBatchIdRegExp = new RegExp('^\\d+$');
+export const reconciliationsUpdateBodyDepositIdRegExp = new RegExp('^\\d+$');
+export const reconciliationsUpdateBodyCalculationBasisMin = 1;
+export const reconciliationsUpdateBodyCalculationBasisMax = 4000;
+
+export const reconciliationsUpdateBodyQtyInitialRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const reconciliationsUpdateBodyQtyActualRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const reconciliationsUpdateBodyAdjustmentValueRegExp = new RegExp('^\\d{1,16}(\\.\\d{1,2})?$');
+
+
+export const ReconciliationsUpdateBody = zod.object({
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']).optional(),
+  "batchId": zod.string().regex(reconciliationsUpdateBodyBatchIdRegExp).nullish(),
+  "depositId": zod.string().regex(reconciliationsUpdateBodyDepositIdRegExp).nullish(),
+  "calculationBasis": zod.string().min(reconciliationsUpdateBodyCalculationBasisMin).max(reconciliationsUpdateBodyCalculationBasisMax).optional(),
+  "qtyInitial": zod.string().regex(reconciliationsUpdateBodyQtyInitialRegExp).nullish(),
+  "qtyActual": zod.string().regex(reconciliationsUpdateBodyQtyActualRegExp).nullish(),
+  "adjustmentValue": zod.string().regex(reconciliationsUpdateBodyAdjustmentValueRegExp).nullish()
+})
+
+export const reconciliationsUpdateResponseApprovalCurrentStepMin = -9007199254740991;
+export const reconciliationsUpdateResponseApprovalCurrentStepMax = 9007199254740991;
+
+
+
+export const ReconciliationsUpdateResponse = zod.object({
+  "id": zod.string(),
+  "poId": zod.string(),
+  "batchId": zod.string().nullable(),
+  "depositId": zod.string().nullable(),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']),
+  "calculationBasis": zod.string().nullable(),
+  "qtyInitial": zod.string().nullable(),
+  "qtyActual": zod.string().nullable(),
+  "qtyDiff": zod.string().nullable(),
+  "adjustmentValue": zod.string().nullable(),
+  "approvalRequestId": zod.string().nullable(),
+  "settledDate": zod.string().nullable(),
+  "status": zod.enum(['draft', 'menunggu_approval', 'disetujui', 'selesai']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "parentPoId": zod.string().nullable(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "deposit": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "amount": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(reconciliationsUpdateResponseApprovalCurrentStepMin).max(reconciliationsUpdateResponseApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const ReconciliationsSettlementParams = zod.object({
+  "id": zod.string()
+})
+
+export const reconciliationsSettlementBodySettledDateRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$');
+export const reconciliationsSettlementBodyProofDocIdRegExp = new RegExp('^\\d+$');
+
+
+export const ReconciliationsSettlementBody = zod.object({
+  "settledDate": zod.iso.date().regex(reconciliationsSettlementBodySettledDateRegExp),
+  "proofDocId": zod.string().regex(reconciliationsSettlementBodyProofDocIdRegExp).optional()
+})
+
+export const reconciliationsSettlementResponseApprovalCurrentStepMin = -9007199254740991;
+export const reconciliationsSettlementResponseApprovalCurrentStepMax = 9007199254740991;
+
+
+
+export const ReconciliationsSettlementResponse = zod.object({
+  "id": zod.string(),
+  "poId": zod.string(),
+  "batchId": zod.string().nullable(),
+  "depositId": zod.string().nullable(),
+  "reconType": zod.enum(['kurang', 'lebih', 'biaya_tambahan', 'refund', 'rebate', 'deposit']),
+  "calculationBasis": zod.string().nullable(),
+  "qtyInitial": zod.string().nullable(),
+  "qtyActual": zod.string().nullable(),
+  "qtyDiff": zod.string().nullable(),
+  "adjustmentValue": zod.string().nullable(),
+  "approvalRequestId": zod.string().nullable(),
+  "settledDate": zod.string().nullable(),
+  "status": zod.enum(['draft', 'menunggu_approval', 'disetujui', 'selesai']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "parentPoId": zod.string().nullable(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "deposit": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "amount": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(reconciliationsSettlementResponseApprovalCurrentStepMin).max(reconciliationsSettlementResponseApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transactions": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const ReconciliationsAvailableTransitionsParams = zod.object({
+  "id": zod.string()
+})
+
+export const ReconciliationsAvailableTransitionsResponse = zod.object({
+  "status": zod.string(),
+  "transitions": zod.array(zod.object({
+  "action": zod.string(),
+  "to": zod.string(),
+  "allowed": zod.boolean(),
+  "reasons": zod.array(zod.object({
+  "code": zod.string(),
+  "message": zod.string(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+}).optional()
+}))
+}))
+})
+
+export const ReconciliationsTransitionParams = zod.object({
+  "id": zod.string()
+})
+
+export const reconciliationsTransitionBodyActionMin = 1;
+export const reconciliationsTransitionBodyActionMax = 64;
+
+export const reconciliationsTransitionBodyNoteMax = 2000;
+
+
+
+export const ReconciliationsTransitionBody = zod.object({
+  "action": zod.string().min(reconciliationsTransitionBodyActionMin).max(reconciliationsTransitionBodyActionMax),
+  "note": zod.string().max(reconciliationsTransitionBodyNoteMax).optional()
+})
+
+export const ReconciliationsTransitionResponse = zod.object({
+  "id": zod.string(),
+  "from": zod.string(),
+  "to": zod.string(),
+  "entity": zod.unknown()
+})
+
