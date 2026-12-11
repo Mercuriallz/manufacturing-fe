@@ -56,6 +56,7 @@ export const agreementsListQueryPageSizeMax = 100;
 export const agreementsListQueryQMax = 200;
 
 export const agreementsListQueryProjectIdRegExp = new RegExp('^\\d+$');
+export const agreementsListQueryClientIdRegExp = new RegExp('^\\d+$');
 export const agreementsListQueryExpiringWithinDaysMin = 1;
 export const agreementsListQueryExpiringWithinDaysMax = 3650;
 
@@ -66,6 +67,7 @@ export const AgreementsListQueryParams = zod.object({
   "pageSize": zod.int().min(agreementsListQueryPageSizeMin).max(agreementsListQueryPageSizeMax).default(agreementsListQueryPageSizeDefault),
   "q": zod.string().max(agreementsListQueryQMax).optional(),
   "projectId": zod.string().regex(agreementsListQueryProjectIdRegExp).optional(),
+  "clientId": zod.string().regex(agreementsListQueryClientIdRegExp).optional(),
   "signStatus": zod.enum(['draft', 'review', 'menunggu_ttd', 'ditandatangani']).optional(),
   "expiringWithinDays": zod.int().min(agreementsListQueryExpiringWithinDaysMin).max(agreementsListQueryExpiringWithinDaysMax).optional()
 })
@@ -97,7 +99,12 @@ export const AgreementsListResponse = zod.object({
   "createdBy": zod.string().nullable(),
   "updatedAt": zod.string(),
   "updatedBy": zod.string().nullable(),
-  "deletedAt": zod.string().nullable()
+  "deletedAt": zod.string().nullable(),
+  "project": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "clientId": zod.string()
+})
 })),
   "meta": zod.object({
   "page": zod.int().min(agreementsListResponseMetaPageMin).max(agreementsListResponseMetaPageMax),

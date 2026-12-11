@@ -4,6 +4,7 @@
  * Manufacturing Monitoring API
  * OpenAPI spec version: 1.0
  */
+import type { AgreementPageDtoDataItemProject } from './agreementPageDtoDataItemProject';
 import type { AgreementPageDtoDataItemSignStatus } from './agreementPageDtoDataItemSignStatus';
 
 export type AgreementPageDtoDataItem = {
@@ -31,4 +32,5 @@ export type AgreementPageDtoDataItem = {
   updatedBy: string | null;
   /** @nullable */
   deletedAt: string | null;
+  project: AgreementPageDtoDataItemProject;
 };

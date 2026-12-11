@@ -20,6 +20,7 @@ export * from './agreementDto';
 export * from './agreementDtoSignStatus';
 export * from './agreementPageDto';
 export * from './agreementPageDtoDataItem';
+export * from './agreementPageDtoDataItemProject';
 export * from './agreementPageDtoDataItemSignStatus';
 export * from './agreementPageDtoMeta';
 export * from './agreementsListParams';

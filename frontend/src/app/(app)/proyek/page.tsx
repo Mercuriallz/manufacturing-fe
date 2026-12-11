@@ -5,7 +5,7 @@ import { Plus } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ClientFilter } from "@/components/app/client-filter";
+import { ClientFilter, useClientNames } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -19,6 +19,7 @@ const INTAKES = Object.keys(intakeStatus) as ProjectsListIntakeStatus[];
 export default function ProjectsPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), intake: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
   const q = useProjectsList({ page: f.page, clientId: f.clientId || undefined, pageSize: 20, q: f.q || undefined, intakeStatus: (f.intake || undefined) as ProjectsListIntakeStatus | undefined });
+  const clientName = useClientNames();
   const rows = q.data?.data.data ?? [];
   const meta = q.data?.data.meta;
   const pages = meta ? Math.max(1, Math.ceil(meta.total / meta.pageSize)) : 1;
@@ -44,7 +45,7 @@ export default function ProjectsPage() {
                 <Link href={`/proyek/${p.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
                   <div className="min-w-0">
                     <p className="font-medium">{p.name}</p>
-                    <p className="text-xs text-muted-foreground">{p.projectCode}</p>
+                    <p className="text-xs text-muted-foreground">{p.projectCode}{clientName.get(p.clientId) ? ` · ${clientName.get(p.clientId)}` : ""}</p>
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
                     <StatusBadge meta={projectStatus[p.status]} />

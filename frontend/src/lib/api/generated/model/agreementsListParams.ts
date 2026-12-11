@@ -21,6 +21,8 @@ export type AgreementsListParams = {
   q?: string;
   /** @pattern ^\d+$ */
   projectId?: string;
+  /** @pattern ^\d+$ */
+  clientId?: string;
   signStatus?: AgreementsListSignStatus;
   /**
    * @minimum 1

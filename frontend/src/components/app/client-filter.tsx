@@ -12,3 +12,9 @@ export function ClientFilter({ value, onChange }: { value: string; onChange: (cl
     </select>
   );
 }
+
+/** Peta id klien → nama, untuk menampilkan nama klien di daftar yang hanya membawa clientId. Memakai cache yang sama dengan ClientFilter. */
+export function useClientNames() {
+  const clients = useClientsList({ pageSize: 100 });
+  return new Map((clients.data?.data.data ?? []).map((c) => [c.id, c.legalName]));
+}

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ClientFilter } from "@/components/app/client-filter";
+import { ClientFilter, useClientNames } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -23,6 +23,7 @@ export default function BpomPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
   const [creating, setCreating] = useState(false);
   const q = useBpomList({ page: f.page, clientId: f.clientId || undefined, pageSize: 20, q: f.q || undefined, status: (f.status || undefined) as BpomListStatus | undefined });
+  const clientName = useClientNames();
   const rows = q.data?.data.data ?? [];
   const meta = q.data?.data.meta;
   const pages = meta ? Math.max(1, Math.ceil(meta.total / meta.pageSize)) : 1;
@@ -52,7 +53,7 @@ export default function BpomPage() {
                   <div className="min-w-0">
                     <p className="font-medium">{b.product.name} <span className="text-xs font-normal text-muted-foreground">{b.product.productCode}</span></p>
                     <p className="text-xs text-muted-foreground">
-                      {b.notificationNo ? `No. ${b.notificationNo}` : "Belum bernomor"} · pengajuan {formatDate(b.submittedDate)} · pemberitahuan {formatDate(b.noticeDate)}
+                      {clientName.get(b.product.clientId) ? `${clientName.get(b.product.clientId)} · ` : ""}{b.notificationNo ? `No. ${b.notificationNo}` : "Belum bernomor"} · pengajuan {formatDate(b.submittedDate)} · pemberitahuan {formatDate(b.noticeDate)}
                       {b.isActive ? " · aktif" : ""}
                     </p>
                   </div>

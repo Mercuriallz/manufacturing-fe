@@ -5,11 +5,10 @@ import { Plus } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ClientFilter } from "@/components/app/client-filter";
+import { ClientFilter, useClientNames } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
-import { useClientsList } from "@/lib/api/generated/endpoints/clients/clients";
 import { useProductsList } from "@/lib/api/generated/endpoints/products/products";
 import type { ProductsListSampleStatus } from "@/lib/api/generated/model";
 import { Can } from "@/lib/auth/session";
@@ -19,9 +18,7 @@ const STATUSES = Object.keys(sampleStatus) as ProductsListSampleStatus[];
 
 export default function ProductsPage() {
   const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
-  const clients = useClientsList({ pageSize: 100 });
-  const clientList = clients.data?.data.data ?? [];
-  const clientName = new Map(clientList.map((c) => [c.id, c.legalName]));
+  const clientName = useClientNames();
   const q = useProductsList({ page: f.page, clientId: f.clientId || undefined, pageSize: 20, q: f.q || undefined, sampleStatus: (f.status || undefined) as ProductsListSampleStatus | undefined });
   const rows = q.data?.data.data ?? [];
   const meta = q.data?.data.meta;
