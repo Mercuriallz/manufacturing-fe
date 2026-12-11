@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
+import { EntityApproval } from "@/features/approvals/entity-approval";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAgreementsAvailableTransitions, useAgreementsGet, useAgreementsTransition } from "@/lib/api/generated/endpoints/agreements/agreements";
 import { Can } from "@/lib/auth/session";
@@ -34,6 +35,7 @@ export default function AgreementDetailPage({ params }: { params: Promise<{ id: 
         actions={<TransitionActions data={transitions.data?.data} isLoading={transitions.isPending}
           onRun={async (action, note) => { const r = await run.mutateAsync({ id, data: { action, note: note || undefined } }); await invalidateResource(qc, "agreements"); return r; }} />}
       />
+      <EntityApproval entityType="agreements" entityId={id} />
       <Tabs defaultValue="klausul">
         <TabsList>
           <TabsTrigger value="klausul">Klausul ({a.agreementClausesByAgreement.length})</TabsTrigger>

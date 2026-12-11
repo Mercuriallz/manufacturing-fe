@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { Plus } from "lucide-react";
+import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
+import { TaskFormDialog } from "@/features/tasks/task-form-dialog";
+import { useUserDirectory } from "@/features/users/use-user-directory";
 import { useTasksList } from "@/lib/api/generated/endpoints/tasks/tasks";
 import type { TasksListOverdue, TasksListStatus } from "@/lib/api/generated/model";
-import { useCanUnrestricted } from "@/lib/auth/session";
+import { Can, useCanUnrestricted } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format";
 import { taskStatus } from "@/lib/format/status";
 
@@ -19,6 +23,8 @@ const STATUSES = Object.keys(taskStatus) as TasksListStatus[];
 export default function TasksPage() {
   // Direktur dan Manager Ops melihat semua tugas (scope `all`); peran lain hanya tugas miliknya.
   const allTasks = useCanUnrestricted()("read", "Task");
+  const directory = useUserDirectory();
+  const [creating, setCreating] = useState(false);
   const [f, setF] = useQueryStates({
     q: parseAsString.withDefault(""),
     status: parseAsString.withDefault(""),
@@ -36,7 +42,8 @@ export default function TasksPage() {
 
   return (
     <>
-      <PageHeader title={allTasks ? "Semua Tugas" : "Tugas Saya"} description={allTasks ? "Seluruh pekerjaan beserta PIC, status, dan bukti penyelesaiannya." : "Pekerjaan beserta PIC, status, dan bukti penyelesaiannya."} />
+      <PageHeader title={allTasks ? "Semua Tugas" : "Tugas Saya"} description={allTasks ? "Seluruh pekerjaan beserta PIC, status, dan bukti penyelesaiannya." : "Pekerjaan beserta PIC, status, dan bukti penyelesaiannya."}
+        actions={<Can I="create" a="Task"><Button onClick={() => setCreating(true)}><Plus /> Tugas baru</Button></Can>} />
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <Input className="flex-1" placeholder="Cari judul tugas" aria-label="Cari tugas" value={f.q}
           onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />
@@ -62,7 +69,7 @@ export default function TasksPage() {
                   <div className="min-w-0">
                     <p className="font-medium">{t.title}</p>
                     <p className="text-xs text-muted-foreground">
-                      {t.startDate ? `Mulai ${formatDate(t.startDate)}` : "Belum dijadwalkan"}
+                      PIC {directory.nameOf(t.picUserId)} · {t.startDate ? `mulai ${formatDate(t.startDate)}` : "belum dijadwalkan"}
                       {t.evidenceRequired ? " · wajib bukti" : ""}
                     </p>
                   </div>
@@ -83,6 +90,7 @@ export default function TasksPage() {
           </div>
         </>
       )}
+          {creating && <TaskFormDialog onClose={() => setCreating(false)} />}
     </>
   );
 }

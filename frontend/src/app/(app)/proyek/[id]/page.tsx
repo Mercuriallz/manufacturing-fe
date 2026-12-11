@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { DocumentList } from "@/components/app/document-list";
 import { EvidenceUploader } from "@/components/app/evidence-uploader";
+import { EntityTasks } from "@/features/tasks/entity-tasks";
 import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -38,7 +39,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
       <Tabs defaultValue="ringkasan">
         <TabsList>
           <TabsTrigger value="ringkasan">Ringkasan</TabsTrigger><TabsTrigger value="produk">Produk</TabsTrigger>
-          <TabsTrigger value="dokumen">Dokumen</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
+          <TabsTrigger value="dokumen">Dokumen</TabsTrigger><TabsTrigger value="tugas">Tugas</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
         <TabsContent value="ringkasan" className="pt-4">
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
@@ -63,6 +64,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ id: st
           <DocumentList entityType="projects" entityId={id}
             actions={<Can I="create" a="Document"><EvidenceUploader link={{ entityType: "projects", entityId: id }} docType="dokumen_proyek" docCategory="kerja_sama" label="Unggah dokumen" /></Can>} />
         </TabsContent>
+        <TabsContent value="tugas" className="pt-4"><EntityTasks entity={{ type: "projects", id, label: p.name }} /></TabsContent>
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="projects" entityId={id} /></TabsContent>
       </Tabs>
     </>

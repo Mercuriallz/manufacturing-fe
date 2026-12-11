@@ -5,7 +5,7 @@ import { unpackRules } from "@casl/ability/extra";
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuthMe } from "@/lib/api/generated/endpoints/auth/auth";
-import { setUnauthorizedHandler } from "@/lib/api/fetcher";
+import { ApiError, setUnauthorizedHandler } from "@/lib/api/fetcher";
 import type { MeDtoUser } from "@/lib/api/generated/model";
 
 type AppAbility = MongoAbility<[string, string]>;
@@ -25,7 +25,7 @@ const SessionContext = createContext<SessionValue | null>(null);
 export function SessionProvider({ children, fallback }: { children: ReactNode; fallback: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data, isPending } = useAuthMe({ query: { staleTime: 5 * 60_000, retry: false } });
+  const { data, isPending, isError, error, refetch } = useAuthMe({ query: { staleTime: 5 * 60_000, retry: false } });
 
   useEffect(() => {
     setUnauthorizedHandler(() => router.replace(`/login?next=${encodeURIComponent(pathname)}`));
@@ -41,6 +41,19 @@ export function SessionProvider({ children, fallback }: { children: ReactNode; f
     return { user: me.user, ability, hasRole: (...codes) => codes.some((c) => me.user.roles.includes(c)) };
   }, [me]);
 
+  if (isError && !(error instanceof ApiError && error.status === 401)) {
+    return (
+      <div className="space-y-3 p-6" role="alert">
+        <p className="font-medium">Sesi tidak dapat dimuat.</p>
+        <p className="text-sm text-muted-foreground">
+          {error instanceof Error ? error.message : "Terjadi kesalahan jaringan."}
+        </p>
+        <button className="rounded-md border px-3 py-1.5 text-sm" onClick={() => refetch()}>
+          Coba lagi
+        </button>
+      </div>
+    );
+  }
   if (isPending || !value) return <>{fallback}</>;
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }

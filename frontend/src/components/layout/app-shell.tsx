@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useAuthLogout } from "@/lib/api/generated/endpoints/auth/auth";
 import { useSession } from "@/lib/auth/session";
+import { NotificationBell } from "@/features/deadlines/notification-bell";
 import { NAV } from "./nav";
 
 const ROLE_LABEL: Record<string, string> = {
@@ -22,7 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const qc = useQueryClient();
-  const { user, ability } = useSession();
+  const { user, ability, hasRole } = useSession();
   const logout = useAuthLogout();
 
   // Menu disaring ability. Item ber-`gate: "manage"` (mis. Hari Libur, yang terbaca semua orang sebagai referensi)
@@ -30,7 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const full = (a: string, s: string) => ability.rulesFor(a, s).some((r) => !r.conditions && !r.inverted);
   const visible = NAV.map((g) => ({
     ...g,
-    items: g.items.filter((i) => (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject))),
+    items: g.items.filter((i) => (i.roles && hasRole(...i.roles)) || (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject))),
   })).filter((g) => g.items.length);
 
   async function onLogout() {
@@ -80,6 +81,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <SidebarTrigger />
           <Separator orientation="vertical" className="h-5" />
           <span className="text-sm text-muted-foreground">Monitoring Maklon</span>
+          <div className="ml-auto"><NotificationBell /></div>
         </header>
         <main className="flex-1 p-4 md:p-6">{children}</main>
       </SidebarInset>

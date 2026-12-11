@@ -4,6 +4,7 @@ import { use } from "react";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { DocumentList } from "@/components/app/document-list";
 import { EvidenceUploader } from "@/components/app/evidence-uploader";
+import { EntityTasks } from "@/features/tasks/entity-tasks";
 import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -41,7 +42,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
           <TabsTrigger value="ringkasan">Ringkasan</TabsTrigger>
           <TabsTrigger value="kontak">Kontak</TabsTrigger>
           <TabsTrigger value="dokumen">Dokumen</TabsTrigger>
-          <TabsTrigger value="riwayat">Riwayat</TabsTrigger>
+          <TabsTrigger value="tugas">Tugas</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
         <TabsContent value="ringkasan" className="pt-4">
           <dl className="grid gap-4 sm:grid-cols-2">
@@ -70,6 +71,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
           <DocumentList entityType="clients" entityId={id}
             actions={<Can I="create" a="Document"><EvidenceUploader link={{ entityType: "clients", entityId: id }} docType="dokumen_klien" docCategory="klien" label="Unggah dokumen" /></Can>} />
         </TabsContent>
+        <TabsContent value="tugas" className="pt-4"><EntityTasks entity={{ type: "clients", id, label: client.legalName }} /></TabsContent>
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="clients" entityId={id} /></TabsContent>
       </Tabs>
     </>

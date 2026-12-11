@@ -7,6 +7,11 @@ import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { BlockedReasons } from "@/components/app/blocked-reasons";
 import { DocumentList } from "@/components/app/document-list";
 import { EvidenceUploader } from "@/components/app/evidence-uploader";
+import { BpomCreateDialog } from "@/features/bpom/bpom-create-dialog";
+import { useBpomList } from "@/lib/api/generated/endpoints/bpom/bpom";
+import Link from "next/link";
+import { bpomStatus } from "@/lib/format/status";
+import { EntityTasks } from "@/features/tasks/entity-tasks";
 import { PageHeader } from "@/components/app/page-header";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -59,6 +64,35 @@ function SampleResponseForm({ productId }: { productId: string }) {
   );
 }
 
+function ProductBpom({ productId, productName }: { productId: string; productName: string }) {
+  const q = useBpomList({ productId, pageSize: 50 });
+  const [creating, setCreating] = useState(false);
+  const rows = q.data?.data.data ?? [];
+  return (
+    <div className="space-y-3">
+      <Can I="create" a="BpomNotification"><div className="flex justify-end"><Button size="sm" variant="outline" onClick={() => setCreating(true)}>Pengajuan BPOM baru</Button></div></Can>
+      {q.isPending ? <PageSkeleton rows={2} /> : q.isError ? <ErrorState error={q.error} onRetry={() => q.refetch()} /> : rows.length === 0 ? (
+        <EmptyState title="Belum ada pengajuan BPOM" description="Setiap produk punya data BPOM dan riwayatnya sendiri." />
+      ) : (
+        <ul className="space-y-2">
+          {rows.map((b) => (
+            <li key={b.id}>
+              <Link href={`/bpom/${b.id}`} className="flex items-start justify-between gap-3 rounded-lg border p-3 hover:bg-muted/50">
+                <div>
+                  <p className="text-sm font-medium">{b.notificationNo ? `No. ${b.notificationNo}` : "Belum bernomor"}{b.isActive ? " · aktif" : ""}</p>
+                  <p className="text-xs text-muted-foreground">Pengajuan {formatDate(b.submittedDate)} · pemberitahuan {formatDate(b.noticeDate)}</p>
+                </div>
+                <StatusBadge meta={bpomStatus[b.status]} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {creating && <BpomCreateDialog fixedProduct={{ id: productId, name: productName }} onClose={() => setCreating(false)} />}
+    </div>
+  );
+}
+
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const qc = useQueryClient();
@@ -81,7 +115,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
       <Tabs defaultValue="sampel">
         <TabsList>
           <TabsTrigger value="sampel">Sampel</TabsTrigger><TabsTrigger value="rincian">Rincian</TabsTrigger>
-          <TabsTrigger value="dokumen">Dokumen</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
+          <TabsTrigger value="bpom">BPOM</TabsTrigger><TabsTrigger value="dokumen">Dokumen</TabsTrigger><TabsTrigger value="tugas">Tugas</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
         <TabsContent value="sampel" className="space-y-4 pt-4">
           {samples.isPending ? <PageSkeleton rows={2} /> : samples.isError ? <ErrorState error={samples.error} /> : samples.data.data.length === 0 ? (
@@ -113,10 +147,12 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <div className="sm:col-span-2"><dt className="text-xs text-muted-foreground">Spesifikasi</dt><dd>{p.specification ?? "–"}</dd></div>
           </dl>
         </TabsContent>
+        <TabsContent value="bpom" className="pt-4"><ProductBpom productId={id} productName={p.name} /></TabsContent>
         <TabsContent value="dokumen" className="pt-4">
           <DocumentList entityType="products" entityId={id}
             actions={<Can I="create" a="Document"><EvidenceUploader link={{ entityType: "products", entityId: id }} docType="dokumen_produk" docCategory="produk" label="Unggah dokumen" /></Can>} />
         </TabsContent>
+        <TabsContent value="tugas" className="pt-4"><EntityTasks entity={{ type: "products", id, label: p.name }} /></TabsContent>
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="products" entityId={id} /></TabsContent>
       </Tabs>
     </>
