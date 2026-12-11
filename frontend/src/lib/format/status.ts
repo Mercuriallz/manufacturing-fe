@@ -129,7 +129,10 @@ export const actionLabel: Record<string, string> = {
   client_signed: "Klien sudah TTD, aktifkan",
   request_cancel: "Ajukan pembatalan",
   director_decided: "Putuskan pembatalan",
-  submit: "Ajukan PO",
+  submit: "Ajukan",
+  issue: "Terbitkan",
+  resubmit: "Ajukan ulang",
+  mark_special: "Penanganan khusus",
 };
 export const labelAction = (a: string) => actionLabel[a] ?? a.replace(/_/g, " ");
 
