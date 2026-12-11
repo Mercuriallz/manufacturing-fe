@@ -15,6 +15,10 @@ import type {
   PoItemDtoStatus,
   PoStageDtoStatus,
   ApprovalRequestDetailDtoRecordsItemDecision,
+  InvoiceRequestDtoStatus,
+  InvoiceDtoStatus,
+  InvoiceDtoInvoiceType,
+  PaymentDtoStatus,
 } from "@/lib/api/generated/model";
 
 /** Warna konsisten di seluruh aplikasi (FE spec §12). Teks selalu tampil, warna bukan satu-satunya penanda. */
@@ -207,4 +211,50 @@ export const poStageStatus: Record<PoStageDtoStatus, StatusMeta> = {
   selesai: { label: "Selesai", tone: "success" },
   dibekukan: { label: "Dibekukan", tone: "danger" },
   batal: { label: "Batal", tone: "stopped" },
+};
+
+export const invoiceRequestStatus: Record<InvoiceRequestDtoStatus, StatusMeta> = {
+  diajukan: { label: "Menunggu Finance", tone: "waiting" },
+  diperiksa: { label: "Sedang diperiksa", tone: "progress" },
+  dikembalikan: { label: "Dikembalikan ke CS", tone: "danger" },
+  diterbitkan: { label: "Invoice terbit", tone: "success" },
+};
+
+export const invoiceStatus: Record<InvoiceDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  terbit: { label: "Terbit", tone: "progress" },
+  menunggu: { label: "Menunggu pembayaran", tone: "waiting" },
+  sebagian: { label: "Dibayar sebagian", tone: "progress" },
+  lunas: { label: "Lunas", tone: "success" },
+  /** Nilai ada di CHECK database tetapi tidak disimpan: keterlambatan dihitung sistem (`isOverdue`). */
+  terlambat: { label: "Terlambat", tone: "danger" },
+  batal: { label: "Dibatalkan", tone: "stopped" },
+};
+
+export const paymentStatus: Record<PaymentDtoStatus, StatusMeta> = {
+  menunggu_verifikasi: { label: "Menunggu verifikasi", tone: "waiting" },
+  terverifikasi: { label: "Terverifikasi", tone: "success" },
+  ditolak: { label: "Ditolak", tone: "danger" },
+};
+
+export const invoiceType: Record<InvoiceDtoInvoiceType, string> = {
+  deposit: "Deposit",
+  uang_muka: "Uang muka",
+  pelunasan: "Pelunasan",
+  bpom: "Pengurusan BPOM",
+  stabilitas: "Uji stabilitas",
+  desain: "Desain kemasan",
+  kirim: "Biaya pengiriman",
+  reimburse: "Penggantian biaya",
+};
+
+/** Teks tombol aksi pada layar keuangan (menimpa label umum). */
+export const financeActionLabel: Record<string, string> = {
+  start_review: "Mulai periksa",
+  return: "Kembalikan ke CS",
+  resubmit: "Ajukan ulang",
+  send: "Tandai terkirim ke klien",
+  cancel: "Batalkan invoice",
+  verify: "Verifikasi",
+  reject: "Tolak",
 };

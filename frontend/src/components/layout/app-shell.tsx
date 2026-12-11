@@ -33,7 +33,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const canAct = (subject: string) => ACTIONS.some((a) => ability.can(a, subject));
   const visible = NAV.map((g) => ({
     ...g,
-    items: g.items.filter((i) => (i.roles && hasRole(...i.roles)) || (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject) && (!i.needsAction || hasRole("DIR") || canAct(i.subject)))),
+    items: g.items.filter((i) => !(i.hideForRoles && hasRole(...i.hideForRoles)) && ((i.roles && hasRole(...i.roles)) || (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject) && (!i.needsAction || hasRole("DIR") || canAct(i.subject))))),
   })).filter((g) => g.items.length);
 
   async function onLogout() {

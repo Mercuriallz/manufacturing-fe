@@ -43,7 +43,7 @@ interface Props {
   docType: string;
   docCategory: CreateDocumentDtoDocCategory;
   label?: string;
-  onUploaded?: () => void;
+  onUploaded?: (doc: { id: string }) => void;
 }
 
 /** Unggah 2 langkah: minta URL → PUT berkas → daftarkan dokumen bertaut. Di ponsel langsung membuka kamera. */
@@ -62,12 +62,12 @@ export function EvidenceUploader({ link, docType, docCategory, label = "Unggah b
       setProgress(0);
       const { data: u } = await uploadUrl.mutateAsync({ data: { fileName: file.name, mimeType, size: file.size } });
       await putWithProgress(u.uploadUrl, file, u.headers, setProgress);
-      await create.mutateAsync({
+      const created = await create.mutateAsync({
         data: { name: file.name, docType, docCategory, storagePath: u.storagePath, mimeType, links: [link], accessLevel: "internal" },
       });
       await invalidateDocuments(qc);
       toast.success("Berkas terunggah");
-      onUploaded?.();
+      onUploaded?.({ id: created.data.id });
     } catch (e) {
       toast.error(e instanceof ApiError || e instanceof Error ? e.message : "Unggah gagal");
     } finally {

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, SlidersHorizontal, ListChecks, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, SlidersHorizontal, ListChecks, Receipt, FileSpreadsheet, Banknote, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   label: string;
@@ -16,6 +16,8 @@ export interface NavItem {
    * Peran yang hanya boleh membaca tidak melihat menunya. Direktur dikecualikan karena perannya mengawasi.
    */
   needsAction?: boolean;
+  /** Disembunyikan untuk peran ini walau ability membolehkan (kenyamanan menu: CS hanya `view:own` sehingga daftarnya selalu kosong). */
+  hideForRoles?: string[];
   /** Tampil juga untuk peran ini walau gate gagal (dashboard per peran, BRD §26–28). */
   roles?: string[];
 }
@@ -43,6 +45,14 @@ export const NAV: NavGroup[] = [
       { label: "Proyek", href: "/proyek", icon: FolderKanban, subject: "Project", needsAction: true },
       { label: "Notifikasi BPOM", href: "/bpom", icon: ShieldCheck, subject: "BpomNotification", needsAction: true },
       { label: "Purchase Order", href: "/po", icon: ShoppingCart, subject: "PurchaseOrder", needsAction: true },
+    ],
+  },
+  {
+    label: "Keuangan",
+    items: [
+      { label: "Permintaan Invoice", href: "/keuangan/permintaan", icon: Receipt, subject: "InvoiceRequest", needsAction: true },
+      { label: "Invoice", href: "/keuangan/invoice", icon: FileSpreadsheet, subject: "Invoice", needsAction: true, hideForRoles: ["CS"] },
+      { label: "Pembayaran", href: "/keuangan/pembayaran", icon: Banknote, subject: "Payment", needsAction: true, hideForRoles: ["CS"] },
     ],
   },
   { label: "Legal", items: [{ label: "Perjanjian", href: "/perjanjian", icon: Handshake, subject: "Agreement", needsAction: true }] },

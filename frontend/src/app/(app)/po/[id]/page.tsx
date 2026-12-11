@@ -14,6 +14,7 @@ import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PoBilling } from "@/features/finance/po-billing";
 import { PoCreateDialog } from "@/features/po/po-create-dialog";
 import { PoEditDialog } from "@/features/po/po-edit-dialog";
 import { PoItemDialog } from "@/features/po/po-item-dialog";
@@ -23,7 +24,7 @@ import {
   usePurchaseOrdersRemoveItem, usePurchaseOrdersTransition,
 } from "@/lib/api/generated/endpoints/purchase-orders/purchase-orders";
 import type { PoDetailDtoPurchaseOrderItemsByPoItem } from "@/lib/api/generated/model";
-import { Can } from "@/lib/auth/session";
+import { Can, useCan } from "@/lib/auth/session";
 import { formatDate, formatDateTime, formatQty, formatRupiah } from "@/lib/format";
 import { poItemStatus, poStageStatus, poStatus, poType } from "@/lib/format/status";
 import { invalidatePo } from "@/lib/query-keys";
@@ -43,6 +44,8 @@ export default function PoDetailPage({ params }: { params: Promise<{ id: string 
   const [itemDlg, setItemDlg] = useState<{ item?: PoDetailDtoPurchaseOrderItemsByPoItem } | null>(null);
   const [stageDlg, setStageDlg] = useState(false);
   const [partialDlg, setPartialDlg] = useState(false);
+  const can = useCan();
+  const canBill = can("read", "InvoiceRequest");
   const isInduk = detail.data?.data.poType === "induk";
   const commitment = usePurchaseOrdersCommitment(id, { query: { enabled: isInduk } });
   if (detail.isPending) return <PageSkeleton />;
@@ -109,6 +112,7 @@ export default function PoDetailPage({ params }: { params: Promise<{ id: string 
           {hasItems && <TabsTrigger value="item">Item</TabsTrigger>}
           {isInduk && <TabsTrigger value="tahap">Tahap & komitmen</TabsTrigger>}
           {isInduk && <TabsTrigger value="parsial">PO Parsial</TabsTrigger>}
+          {canBill && <TabsTrigger value="tagihan">Tagihan</TabsTrigger>}
           <TabsTrigger value="dokumen">Dokumen</TabsTrigger>
           <TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
@@ -190,6 +194,8 @@ export default function PoDetailPage({ params }: { params: Promise<{ id: string 
             )}
           </TabsContent>
         )}
+
+        {canBill && <TabsContent value="tagihan" className="pt-4"><PoBilling poId={id} active={po.status === "aktif"} /></TabsContent>}
 
         <TabsContent value="dokumen" className="pt-4">
           <DocumentList entityType="purchase_orders" entityId={id}

@@ -26,3 +26,7 @@ export const invalidateDeadlines = (qc: QueryClient) => prefix(qc, "/api/v1/dead
 /** Aksi PO memengaruhi daftar/detail PO, tugas, deadline, approval, dokumen terkait, dan dashboard. */
 export const invalidatePo = (qc: QueryClient) =>
   prefix(qc, "/api/v1/purchase-orders", "/api/v1/approvals", "/api/v1/tasks", "/api/v1/deadlines", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
+
+/** Aksi keuangan memengaruhi permintaan, invoice, pembayaran, Deposit, dokumen bukti, dan notifikasi. */
+export const invalidateFinance = (qc: QueryClient) =>
+  prefix(qc, "/api/v1/invoice-requests", "/api/v1/invoices", "/api/v1/payments", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");

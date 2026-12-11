@@ -7,6 +7,7 @@ export * from './clients/clients';
 export * from './dashboard/dashboard';
 export * from './deadlines/deadlines';
 export * from './documents/documents';
+export * from './finance/finance';
 export * from './health/health';
 export * from './holidays/holidays';
 export * from './notifications/notifications';

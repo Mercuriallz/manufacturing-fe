@@ -7,6 +7,7 @@ export * from './clients/clients.zod';
 export * from './dashboard/dashboard.zod';
 export * from './deadlines/deadlines.zod';
 export * from './documents/documents.zod';
+export * from './finance/finance.zod';
 export * from './health/health.zod';
 export * from './holidays/holidays.zod';
 export * from './notifications/notifications.zod';

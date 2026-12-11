@@ -20,6 +20,8 @@ interface Props {
   isLoading?: boolean;
   /** Menjalankan `POST /:id/transitions`. Melempar ApiError bila ditolak. */
   onRun: (action: string, note?: string) => Promise<unknown>;
+  /** Teks tombol khusus untuk layar ini (mis. `reject` = "Tolak" pada pembayaran). */
+  labels?: Record<string, string>;
 }
 
 /**
@@ -27,7 +29,8 @@ interface Props {
  * Aksi dikonfirmasi lewat AlertDialog dengan catatan opsional; 422 setelah submit ditampilkan dengan BlockedReasons.
  * Tanpa optimistic update: menunggu respons server.
  */
-export function TransitionActions({ data, isLoading, onRun }: Props) {
+export function TransitionActions({ data, isLoading, onRun, labels }: Props) {
+  const label = (a: string) => labels?.[a] ?? labelAction(a);
   const [pending, setPending] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -43,7 +46,7 @@ export function TransitionActions({ data, isLoading, onRun }: Props) {
     setError(null);
     try {
       await onRun(pending, note.trim() || undefined);
-      toast.success(`${labelAction(pending)}: berhasil`);
+      toast.success(`${label(pending)}: berhasil`);
       setPending(null);
       setNote("");
     } catch (e) {
@@ -61,12 +64,12 @@ export function TransitionActions({ data, isLoading, onRun }: Props) {
           t.allowed ? (
             <Button key={t.action} size="sm" variant={t.action === "cancel" || t.action === "reject" ? "outline" : "default"}
               onClick={() => { setError(null); setPending(t.action); }}>
-              {labelAction(t.action)}
+              {label(t.action)}
             </Button>
           ) : (
             <Popover key={t.action}>
               <PopoverTrigger render={<Button size="sm" variant="outline" aria-disabled className="opacity-60" />}>
-                {labelAction(t.action)}
+                {label(t.action)}
               </PopoverTrigger>
               <PopoverContent className="w-80">
                 <p className="mb-2 text-sm font-medium">Belum dapat dilakukan</p>
@@ -80,7 +83,7 @@ export function TransitionActions({ data, isLoading, onRun }: Props) {
       <AlertDialog open={pending !== null} onOpenChange={(o) => !o && !busy && setPending(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>{pending ? labelAction(pending) : ""}?</AlertDialogTitle>
+            <AlertDialogTitle>{pending ? label(pending) : ""}?</AlertDialogTitle>
             <AlertDialogDescription>Perubahan status tercatat di riwayat dan tidak dapat dibatalkan dari layar ini.</AlertDialogDescription>
           </AlertDialogHeader>
           <Textarea placeholder="Catatan (opsional)" value={note} onChange={(e) => setNote(e.target.value)} className="text-base md:text-sm" />
