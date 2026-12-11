@@ -1,2 +1,20 @@
-export const DEADLINE_ENTITY_HREF: Record<string, string> = { clients: "/klien", products: "/produk", projects: "/proyek", agreements: "/perjanjian", bpom_notifications: "/bpom" };
-export const DEADLINE_ENTITY_LABEL: Record<string, string> = { clients: "Klien", products: "Produk", projects: "Proyek", agreements: "Perjanjian", bpom_notifications: "Notifikasi BPOM" };
+/** Rute daftar/detail per `entity_type` backend, dipakai notifikasi dan deadline untuk membuka record terkait. */
+export const DEADLINE_ENTITY_HREF: Record<string, string> = {
+  clients: "/klien", products: "/produk", projects: "/proyek", agreements: "/perjanjian", bpom_notifications: "/bpom",
+  purchase_orders: "/po", tasks: "/tugas", documents: "/dokumen", deposits: "/keuangan/deposit",
+  reconciliations: "/keuangan/rekonsiliasi", invoices: "/keuangan/invoice", invoice_requests: "/keuangan/permintaan",
+};
+/** Entitas tanpa halaman detail: tautan menuju daftarnya saja. */
+const LIST_ONLY: Record<string, string> = { payments: "/keuangan/pembayaran", approval_requests: "/persetujuan" };
+
+export const DEADLINE_ENTITY_LABEL: Record<string, string> = {
+  clients: "Klien", products: "Produk", projects: "Proyek", agreements: "Perjanjian", bpom_notifications: "Notifikasi BPOM",
+  purchase_orders: "Purchase Order", tasks: "Tugas", documents: "Dokumen", deposits: "Deposit", reconciliations: "Rekonsiliasi",
+  invoices: "Invoice", invoice_requests: "Permintaan invoice", payments: "Pembayaran", approval_requests: "Persetujuan",
+};
+
+export function entityHref(type?: string | null, id?: string | null): string | null {
+  if (!type) return null;
+  if (DEADLINE_ENTITY_HREF[type]) return id ? `${DEADLINE_ENTITY_HREF[type]}/${id}` : DEADLINE_ENTITY_HREF[type];
+  return LIST_ONLY[type] ?? null;
+}

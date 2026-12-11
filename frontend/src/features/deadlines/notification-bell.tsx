@@ -8,7 +8,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useNotificationsList, useNotificationsRead, useNotificationsReadAll, useNotificationsUnread } from "@/lib/api/generated/endpoints/notifications/notifications";
 import { formatDateTime } from "@/lib/format";
 import { invalidateDeadlines } from "@/lib/query-keys";
-import { DEADLINE_ENTITY_HREF } from "./entity-maps";
+import { entityHref } from "./entity-maps";
 
 const POLL = { query: { refetchInterval: 60_000 } };
 
@@ -38,7 +38,7 @@ export function NotificationBell() {
         ) : (
           <ul className="max-h-96 divide-y overflow-y-auto">
             {rows.map((n) => {
-              const href = n.deadlineId ? `/deadline/${n.deadlineId}` : n.entityType && DEADLINE_ENTITY_HREF[n.entityType] ? `${DEADLINE_ENTITY_HREF[n.entityType]}/${n.entityId}` : null;
+              const href = n.deadlineId ? `/deadline/${n.deadlineId}` : entityHref(n.entityType, n.entityId);
               const body = (
                 <>
                   <p className={n.readAt ? "text-sm text-muted-foreground" : "text-sm font-medium"}>{n.message}</p>
@@ -54,6 +54,7 @@ export function NotificationBell() {
             })}
           </ul>
         )}
+        <div className="border-t p-1.5 text-center"><Link href="/notifikasi" className="block rounded px-2 py-1 text-sm hover:bg-muted/50">Lihat semua notifikasi</Link></div>
       </PopoverContent>
     </Popover>
   );

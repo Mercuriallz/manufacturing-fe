@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { parseAsBoolean, parseAsInteger, parseAsString, useQueryStates } from "nuqs";
+import { DeadlineChip } from "@/components/app/deadline-chip";
 import { ClientFilter } from "@/components/app/client-filter";
 import { DetailChip, ListHeader, rowClass, StatusCell } from "@/components/app/list-table";
 import { PageHeader } from "@/components/app/page-header";
@@ -56,7 +57,7 @@ export default function DepositsPage() {
                   <p className="min-w-0 text-sm">{d.client.legalName}</p>
                   <p className="text-xs tabular-nums">{formatRupiah(d.amount)}</p>
                   <p className="text-sm">{d.receivedDate ? formatDate(d.receivedDate) : "–"}</p>
-                  <p className="text-sm">{d.refundDueDate ? formatDate(d.refundDueDate) : "–"}</p>
+                  <div className="text-sm">{d.refundDueDate ? formatDate(d.refundDueDate) : "–"}{d.status === "siap_kembali" && d.refundDueDate && <div className="mt-0.5"><DeadlineChip due={d.refundDueDate} /></div>}</div>
                   <StatusCell>
                     <StatusBadge meta={depositStatus[d.status]} />
                     {d.isRefundOverdue && <StatusBadge meta={{ label: "Lewat batas", tone: "danger" }} />}

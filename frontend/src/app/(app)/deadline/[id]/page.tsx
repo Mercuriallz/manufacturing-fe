@@ -17,7 +17,8 @@ import { Can } from "@/lib/auth/session";
 import { formatDate } from "@/lib/format";
 import { deadlineStatus, taskStatus } from "@/lib/format/status";
 import { invalidateDeadlines } from "@/lib/query-keys";
-import { DEADLINE_ENTITY_HREF, DEADLINE_ENTITY_LABEL } from "@/features/deadlines/entity-maps";
+import { DeadlineChip } from "@/components/app/deadline-chip";
+import { DEADLINE_ENTITY_LABEL, entityHref } from "@/features/deadlines/entity-maps";
 
 export default function DeadlineDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -31,7 +32,7 @@ export default function DeadlineDetailPage({ params }: { params: Promise<{ id: s
   const d = detail.data?.data;
   if (detail.isError || !d) return <ErrorState error={detail.error} onRetry={() => detail.refetch()} />;
   const open = d.status === "berjalan" || d.status === "terlewat";
-  const href = DEADLINE_ENTITY_HREF[d.entityType];
+  const href = entityHref(d.entityType, d.entityId);
 
   async function act(fn: () => Promise<unknown>, ok: string) {
     setError(null);
@@ -46,11 +47,11 @@ export default function DeadlineDetailPage({ params }: { params: Promise<{ id: s
   return (
     <>
       <PageHeader
-        title={<span className="flex flex-wrap items-center gap-2">{d.rule.name} <StatusBadge meta={deadlineStatus[d.status]} /></span>}
+        title={<span className="flex flex-wrap items-center gap-2">{d.rule.name} <StatusBadge meta={deadlineStatus[d.status]} />{open && <DeadlineChip due={d.dueDate} daysLeft={d.daysLeft} />}</span>}
         description={`${d.rule.code} · jatuh tempo ${formatDate(d.dueDate)}${d.daysLeft !== null ? (d.daysLeft >= 0 ? ` (${d.daysLeft} hari lagi)` : ` (terlambat ${-d.daysLeft} hari)`) : ""}`}
       />
       <dl className="mb-4 grid grid-cols-2 gap-3 rounded-lg border p-4 sm:grid-cols-4">
-        <div><dt className="text-xs text-muted-foreground">Terkait</dt><dd className="text-sm font-medium">{href ? <Link className="underline-offset-2 hover:underline" href={`${href}/${d.entityId}`}>{DEADLINE_ENTITY_LABEL[d.entityType]} #{d.entityId}</Link> : `${d.entityType} #${d.entityId}`}</dd></div>
+        <div><dt className="text-xs text-muted-foreground">Terkait</dt><dd className="text-sm font-medium">{href ? <Link className="underline-offset-2 hover:underline" href={href}>{DEADLINE_ENTITY_LABEL[d.entityType] ?? d.entityType} #{d.entityId}</Link> : `${d.entityType} #${d.entityId}`}</dd></div>
         <div><dt className="text-xs text-muted-foreground">Tanggal peristiwa</dt><dd className="text-sm font-medium">{formatDate(d.eventDate)}</dd></div>
         <div><dt className="text-xs text-muted-foreground">Jatuh tempo</dt><dd className="text-sm font-medium">{formatDate(d.dueDate)}</dd></div>
         <div><dt className="text-xs text-muted-foreground">Dipenuhi</dt><dd className="text-sm font-medium">{formatDate(d.fulfilledAt)}</dd></div>

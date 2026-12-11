@@ -5,6 +5,7 @@ import { use, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Circle } from "lucide-react";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
+import { DeadlineChip } from "@/components/app/deadline-chip";
 import { DocumentActions } from "@/components/app/document-actions";
 import { DocumentList } from "@/components/app/document-list";
 import { PageHeader } from "@/components/app/page-header";
@@ -93,7 +94,7 @@ export default function DepositDetailPage({ params }: { params: Promise<{ id: st
         <Field label="Invoice Deposit">{d.invoice ? <Link className="underline-offset-2 hover:underline" href={`/keuangan/invoice/${d.invoice.id}`}>{d.invoice.invoiceNo}</Link> : "–"}</Field>
         <Field label="Diterima">{d.receivedDate ? formatDate(d.receivedDate) : "Belum"}</Field>
         <Field label="Komitmen selesai">{d.commitmentCompletedDate ? formatDate(d.commitmentCompletedDate) : "Belum dicatat"}</Field>
-        <Field label="Batas pengembalian (7 HK)">{d.refundDueDate ? formatDate(d.refundDueDate) : "–"}</Field>
+        <Field label="Batas pengembalian (7 HK)">{d.refundDueDate ? formatDate(d.refundDueDate) : "–"}{d.status === "siap_kembali" && d.refundDueDate && <> <DeadlineChip due={d.refundDueDate} /></>}</Field>
         <Field label="Persetujuan">{d.approval ? APPROVAL_LABEL[d.approval.status] ?? d.approval.status : "–"}</Field>
       </dl>
       {s && d.status !== "dikembalikan" && d.status !== "hak_perusahaan" && d.status !== "penyelesaian_lain" && (
