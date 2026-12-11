@@ -308,3 +308,111 @@ export const DocumentsDownloadQueryParams = zod.object({
 
 export const DocumentsDownloadResponse = zod.unknown()
 
+export const SignaturesMeResponse = zod.object({
+  "canSign": zod.boolean(),
+  "imagePng": zod.string().nullable()
+})
+
+export const signaturesSaveMineBodyImagePngMax = 273131;
+
+
+export const signaturesSaveMineBodyImagePngRegExp = new RegExp('^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$');
+
+
+export const SignaturesSaveMineBody = zod.object({
+  "imagePng": zod.string().max(signaturesSaveMineBodyImagePngMax).regex(signaturesSaveMineBodyImagePngRegExp)
+})
+
+export const SignaturesSaveMineResponse = zod.object({
+  "canSign": zod.boolean(),
+  "imagePng": zod.string().nullable()
+})
+
+export const SignaturesListParams = zod.object({
+  "id": zod.string()
+})
+
+export const signaturesListResponseSourceVersionNoMin = -9007199254740991;
+export const signaturesListResponseSourceVersionNoMax = 9007199254740991;
+
+export const signaturesListResponseSignedVersionNoMin = -9007199254740991;
+export const signaturesListResponseSignedVersionNoMax = 9007199254740991;
+
+
+
+export const SignaturesListResponseItem = zod.object({
+  "id": zod.string(),
+  "documentId": zod.string(),
+  "sourceVersionNo": zod.int().min(signaturesListResponseSourceVersionNoMin).max(signaturesListResponseSourceVersionNoMax),
+  "signedVersionNo": zod.int().min(signaturesListResponseSignedVersionNoMin).max(signaturesListResponseSignedVersionNoMax),
+  "signerId": zod.string(),
+  "signerName": zod.string(),
+  "signerRole": zod.string(),
+  "reason": zod.string().nullable(),
+  "signedAt": zod.string(),
+  "verifyToken": zod.string(),
+  "verifyUrl": zod.string()
+})
+export const SignaturesListResponse = zod.array(SignaturesListResponseItem)
+
+export const SignaturesSignParams = zod.object({
+  "id": zod.string()
+})
+
+export const signaturesSignBodyImagePngMax = 273131;
+
+
+export const signaturesSignBodyImagePngRegExp = new RegExp('^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$');
+export const signaturesSignBodyReasonMax = 300;
+
+
+
+export const SignaturesSignBody = zod.object({
+  "imagePng": zod.string().max(signaturesSignBodyImagePngMax).regex(signaturesSignBodyImagePngRegExp).optional(),
+  "reason": zod.string().max(signaturesSignBodyReasonMax).optional()
+})
+
+export const signaturesSignResponseSourceVersionNoMin = -9007199254740991;
+export const signaturesSignResponseSourceVersionNoMax = 9007199254740991;
+
+export const signaturesSignResponseSignedVersionNoMin = -9007199254740991;
+export const signaturesSignResponseSignedVersionNoMax = 9007199254740991;
+
+
+
+export const SignaturesSignResponse = zod.object({
+  "id": zod.string(),
+  "documentId": zod.string(),
+  "sourceVersionNo": zod.int().min(signaturesSignResponseSourceVersionNoMin).max(signaturesSignResponseSourceVersionNoMax),
+  "signedVersionNo": zod.int().min(signaturesSignResponseSignedVersionNoMin).max(signaturesSignResponseSignedVersionNoMax),
+  "signerId": zod.string(),
+  "signerName": zod.string(),
+  "signerRole": zod.string(),
+  "reason": zod.string().nullable(),
+  "signedAt": zod.string(),
+  "verifyToken": zod.string(),
+  "verifyUrl": zod.string()
+})
+
+export const SignaturesVerifyParams = zod.object({
+  "token": zod.string()
+})
+
+export const signaturesVerifyResponseVersionNoMin = -9007199254740991;
+export const signaturesVerifyResponseVersionNoMax = 9007199254740991;
+
+
+
+export const SignaturesVerifyResponse = zod.object({
+  "valid": zod.boolean(),
+  "integrity": zod.enum(['sesuai', 'berubah', 'tidak_dapat_diperiksa']),
+  "documentName": zod.string(),
+  "documentType": zod.string().nullable(),
+  "versionNo": zod.int().min(signaturesVerifyResponseVersionNoMin).max(signaturesVerifyResponseVersionNoMax),
+  "isLatestVersion": zod.boolean(),
+  "signerName": zod.string(),
+  "signerRole": zod.string(),
+  "signedAt": zod.string(),
+  "sha256": zod.string()
+})
+

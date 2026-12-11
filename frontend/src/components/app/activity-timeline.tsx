@@ -25,6 +25,8 @@ const ACTION_LABEL: Record<string, string> = {
   "document.created": "Dokumen diunggah",
   "document.version_added": "Versi dokumen ditambahkan",
   "document.linked": "Dokumen ditautkan",
+  "document.signed": "Dokumen ditandatangani secara elektronik",
+  "signature.image_saved": "Gambar tanda tangan diperbarui",
   "document.downloaded": "Dokumen diunduh",
   "agreement.created": "Perjanjian dibuat",
   "agreement.updated": "Perjanjian diubah",

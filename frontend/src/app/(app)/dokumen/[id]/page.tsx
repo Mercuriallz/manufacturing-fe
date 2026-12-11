@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { use } from "react";
+import { use, useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
+import { PenLine } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SignDialog } from "@/features/documents/sign-dialog";
+import { useSignaturesList, useSignaturesMe } from "@/lib/api/generated/endpoints/documents/documents";
 import { ActivityTimeline } from "@/components/app/activity-timeline";
 import { DocumentActions } from "@/components/app/document-actions";
 import { PageHeader } from "@/components/app/page-header";
@@ -33,21 +38,34 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 export default function DocumentDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const q = useDocumentsGet(id);
+  const sigs = useSignaturesList(id);
+  const me = useSignaturesMe();
+  const [signing, setSigning] = useState(false);
   if (q.isPending) return <PageSkeleton />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
   const d = q.data.data;
+  const latest = d.documentVersionsByDocument[0];
+  const signable = !!me.data?.data.canSign && latest?.mimeType === "application/pdf";
+  const signatures = sigs.data?.data ?? [];
 
   return (
     <>
       <PageHeader
         title={<span className="flex flex-wrap items-center gap-2">{d.name} <StatusBadge meta={documentStatus[d.status]} /></span>}
         description={`${d.docType ?? "Dokumen"} · versi terbaru ${d.currentVersion}`}
-        actions={<DocumentActions id={d.id} version={d.currentVersion} name={d.name} />}
+        actions={
+          <div className="flex items-center gap-2">
+            {signable && <Button size="sm" onClick={() => setSigning(true)}><PenLine /> Tanda tangani</Button>}
+            <DocumentActions id={d.id} version={d.currentVersion} name={d.name} />
+          </div>
+        }
       />
+      {signing && <SignDialog documentId={d.id} savedImage={me.data?.data.imagePng ?? null} onClose={() => setSigning(false)} />}
       <Tabs defaultValue="info">
         <TabsList>
           <TabsTrigger value="info">Informasi</TabsTrigger>
           <TabsTrigger value="versi">Versi ({d.documentVersionsByDocument.length})</TabsTrigger>
+          <TabsTrigger value="ttd">Tanda tangan ({signatures.length})</TabsTrigger>
           <TabsTrigger value="tautan">Tertaut ke ({d.documentLinksByDocument.length})</TabsTrigger>
           <TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
@@ -78,6 +96,26 @@ export default function DocumentDetailPage({ params }: { params: Promise<{ id: s
               </li>
             ))}
           </ul>
+        </TabsContent>
+
+        <TabsContent value="ttd" className="mt-4">
+          {signatures.length === 0 ? (
+            <EmptyState title="Belum ditandatangani" description={signable ? "Gunakan tombol Tanda tangani untuk membubuhkan tanda tangan elektronik." : "Tanda tangan elektronik internal akan tercantum di sini."} />
+          ) : (
+            <ul className="space-y-3">
+              {signatures.map((s) => (
+                <li key={s.id} className="flex items-center gap-4 rounded-lg border p-3">
+                  <QRCodeSVG value={s.verifyUrl} size={84} className="shrink-0 rounded bg-white p-1" aria-label={`Kode QR verifikasi tanda tangan ${s.signerName}`} />
+                  <div className="min-w-0 flex-1 space-y-0.5 text-sm">
+                    <p className="font-medium">{s.signerName} <span className="text-xs font-normal text-muted-foreground">· {s.signerRole}</span></p>
+                    <p className="text-xs text-muted-foreground">{formatDateTime(s.signedAt)} · menghasilkan versi {s.signedVersionNo}{s.reason ? ` · ${s.reason}` : ""}</p>
+                    <Link className="text-xs underline-offset-2 hover:underline" href={`/verifikasi/${s.verifyToken}`} target="_blank">Buka halaman verifikasi</Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-3 text-xs text-muted-foreground">Tanda tangan elektronik internal (bukan tanda tangan elektronik tersertifikasi). Pindai QR untuk memeriksa keaslian dan keutuhan berkas.</p>
         </TabsContent>
 
         <TabsContent value="tautan" className="mt-4">

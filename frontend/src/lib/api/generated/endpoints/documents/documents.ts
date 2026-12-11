@@ -29,8 +29,13 @@ import type {
   CreateVersionDto,
   DocumentDetailDto,
   DocumentPageDto,
+  DocumentSignatureDto,
   DocumentsDownloadParams,
   DocumentsListParams,
+  MySignatureDto,
+  SaveSignatureDto,
+  SignDocumentDto,
+  SignatureVerificationDto,
   UploadUrlDto,
   UploadUrlResponseDto
 } from '../../model';
@@ -729,6 +734,480 @@ export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documents
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
   const queryOptions = getDocumentsDownloadQueryOptions(id,v,params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type signaturesMeResponse200 = {
+  data: MySignatureDto
+  status: 200
+}
+
+export type signaturesMeResponseSuccess = (signaturesMeResponse200) & {
+  headers: Headers;
+};
+;
+
+export type signaturesMeResponse = (signaturesMeResponseSuccess)
+
+export const getSignaturesMeUrl = () => {
+
+
+
+
+  return `/api/v1/signatures/me`
+}
+
+export const signaturesMe = async ( options?: Parameters<typeof apiFetch>[1]): Promise<signaturesMeResponse> => {
+
+  return apiFetch<signaturesMeResponse>(getSignaturesMeUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getSignaturesMeQueryKey = () => {
+    return [
+    `/api/v1/signatures/me`
+    ] as const;
+    }
+
+
+export const getSignaturesMeQueryOptions = <TData = Awaited<ReturnType<typeof signaturesMe>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesMe>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSignaturesMeQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof signaturesMe>>> = ({ signal }) => signaturesMe({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof signaturesMe>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SignaturesMeQueryResult = NonNullable<Awaited<ReturnType<typeof signaturesMe>>>
+export type SignaturesMeQueryError = unknown
+
+
+export function useSignaturesMe<TData = Awaited<ReturnType<typeof signaturesMe>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesMe>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof signaturesMe>>,
+          TError,
+          Awaited<ReturnType<typeof signaturesMe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesMe<TData = Awaited<ReturnType<typeof signaturesMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesMe>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof signaturesMe>>,
+          TError,
+          Awaited<ReturnType<typeof signaturesMe>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesMe<TData = Awaited<ReturnType<typeof signaturesMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesMe>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesMe<TData = Awaited<ReturnType<typeof signaturesMe>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesMe>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSignaturesMeQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type signaturesSaveMineResponse200 = {
+  data: MySignatureDto
+  status: 200
+}
+
+export type signaturesSaveMineResponseSuccess = (signaturesSaveMineResponse200) & {
+  headers: Headers;
+};
+;
+
+export type signaturesSaveMineResponse = (signaturesSaveMineResponseSuccess)
+
+export const getSignaturesSaveMineUrl = () => {
+
+
+
+
+  return `/api/v1/signatures/me`
+}
+
+export const signaturesSaveMine = async (saveSignatureDto: SaveSignatureDto, options?: Parameters<typeof apiFetch>[1]): Promise<signaturesSaveMineResponse> => {
+
+  return apiFetch<signaturesSaveMineResponse>(getSignaturesSaveMineUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(saveSignatureDto)
+  }
+);}
+
+
+
+
+
+export const getSignaturesSaveMineMutationKey = () => ['signaturesSaveMine'] as const;
+
+export const getSignaturesSaveMineMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signaturesSaveMine>>, TError,SignaturesSaveMineMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof signaturesSaveMine>>, TError,SignaturesSaveMineMutationVariables, TContext> => {
+
+const mutationKey = getSignaturesSaveMineMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof signaturesSaveMine>>, SignaturesSaveMineMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  signaturesSaveMine(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SignaturesSaveMineMutationResult = NonNullable<Awaited<ReturnType<typeof signaturesSaveMine>>>
+    export type SignaturesSaveMineMutationBody = SaveSignatureDto
+    export type SignaturesSaveMineMutationError = unknown
+    export type SignaturesSaveMineMutationVariables = {data: SaveSignatureDto}
+
+    export const useSignaturesSaveMine = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signaturesSaveMine>>, TError,SignaturesSaveMineMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof signaturesSaveMine>>,
+        TError,
+        SignaturesSaveMineMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSignaturesSaveMineMutationOptions(options), queryClient);
+    }
+    export type signaturesListResponse200 = {
+  data: DocumentSignatureDto[]
+  status: 200
+}
+
+export type signaturesListResponseSuccess = (signaturesListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type signaturesListResponse = (signaturesListResponseSuccess)
+
+export const getSignaturesListUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/documents/${id}/signatures`
+}
+
+export const signaturesList = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<signaturesListResponse> => {
+
+  return apiFetch<signaturesListResponse>(getSignaturesListUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getSignaturesListQueryKey = (id: string,) => {
+    return [
+    `/api/v1/documents/${id}/signatures`
+    ] as const;
+    }
+
+
+export const getSignaturesListQueryOptions = <TData = Awaited<ReturnType<typeof signaturesList>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSignaturesListQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof signaturesList>>> = ({ signal }) => signaturesList(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof signaturesList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SignaturesListQueryResult = NonNullable<Awaited<ReturnType<typeof signaturesList>>>
+export type SignaturesListQueryError = unknown
+
+
+export function useSignaturesList<TData = Awaited<ReturnType<typeof signaturesList>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof signaturesList>>,
+          TError,
+          Awaited<ReturnType<typeof signaturesList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesList<TData = Awaited<ReturnType<typeof signaturesList>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof signaturesList>>,
+          TError,
+          Awaited<ReturnType<typeof signaturesList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesList<TData = Awaited<ReturnType<typeof signaturesList>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesList<TData = Awaited<ReturnType<typeof signaturesList>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSignaturesListQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type signaturesSignResponse201 = {
+  data: DocumentSignatureDto
+  status: 201
+}
+
+export type signaturesSignResponseSuccess = (signaturesSignResponse201) & {
+  headers: Headers;
+};
+;
+
+export type signaturesSignResponse = (signaturesSignResponseSuccess)
+
+export const getSignaturesSignUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/documents/${id}/signatures`
+}
+
+export const signaturesSign = async (id: string,
+    signDocumentDto: SignDocumentDto, options?: Parameters<typeof apiFetch>[1]): Promise<signaturesSignResponse> => {
+
+  return apiFetch<signaturesSignResponse>(getSignaturesSignUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(signDocumentDto)
+  }
+);}
+
+
+
+
+
+export const getSignaturesSignMutationKey = () => ['signaturesSign'] as const;
+
+export const getSignaturesSignMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signaturesSign>>, TError,SignaturesSignMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof signaturesSign>>, TError,SignaturesSignMutationVariables, TContext> => {
+
+const mutationKey = getSignaturesSignMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof signaturesSign>>, SignaturesSignMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  signaturesSign(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SignaturesSignMutationResult = NonNullable<Awaited<ReturnType<typeof signaturesSign>>>
+    export type SignaturesSignMutationBody = SignDocumentDto
+    export type SignaturesSignMutationError = unknown
+    export type SignaturesSignMutationVariables = {id: string;data: SignDocumentDto}
+
+    export const useSignaturesSign = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof signaturesSign>>, TError,SignaturesSignMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof signaturesSign>>,
+        TError,
+        SignaturesSignMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSignaturesSignMutationOptions(options), queryClient);
+    }
+    export type signaturesVerifyResponse200 = {
+  data: SignatureVerificationDto
+  status: 200
+}
+
+export type signaturesVerifyResponseSuccess = (signaturesVerifyResponse200) & {
+  headers: Headers;
+};
+;
+
+export type signaturesVerifyResponse = (signaturesVerifyResponseSuccess)
+
+export const getSignaturesVerifyUrl = (token: string,) => {
+
+
+
+
+  return `/api/v1/verify/signatures/${token}`
+}
+
+export const signaturesVerify = async (token: string, options?: Parameters<typeof apiFetch>[1]): Promise<signaturesVerifyResponse> => {
+
+  return apiFetch<signaturesVerifyResponse>(getSignaturesVerifyUrl(token),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getSignaturesVerifyQueryKey = (token: string,) => {
+    return [
+    `/api/v1/verify/signatures/${token}`
+    ] as const;
+    }
+
+
+export const getSignaturesVerifyQueryOptions = <TData = Awaited<ReturnType<typeof signaturesVerify>>, TError = unknown>(token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesVerify>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getSignaturesVerifyQueryKey(token);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof signaturesVerify>>> = ({ signal }) => signaturesVerify(token, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: token !== null && token !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof signaturesVerify>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type SignaturesVerifyQueryResult = NonNullable<Awaited<ReturnType<typeof signaturesVerify>>>
+export type SignaturesVerifyQueryError = unknown
+
+
+export function useSignaturesVerify<TData = Awaited<ReturnType<typeof signaturesVerify>>, TError = unknown>(
+ token: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesVerify>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof signaturesVerify>>,
+          TError,
+          Awaited<ReturnType<typeof signaturesVerify>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesVerify<TData = Awaited<ReturnType<typeof signaturesVerify>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesVerify>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof signaturesVerify>>,
+          TError,
+          Awaited<ReturnType<typeof signaturesVerify>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesVerify<TData = Awaited<ReturnType<typeof signaturesVerify>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesVerify>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useSignaturesVerify<TData = Awaited<ReturnType<typeof signaturesVerify>>, TError = unknown>(
+ token: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof signaturesVerify>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getSignaturesVerifyQueryOptions(token,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 

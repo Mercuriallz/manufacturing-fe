@@ -16,7 +16,7 @@ const prefix = (qc: QueryClient, ...paths: string[]) =>
 export const invalidateResource = (qc: QueryClient, resource: string) =>
   prefix(qc, `/api/v1/${resource}`, "/api/v1/activity-logs", "/api/v1/approvals", "/api/v1/dashboard");
 export const invalidateTasks = (qc: QueryClient) => prefix(qc, "/api/v1/tasks", "/api/v1/activity-logs", "/api/v1/dashboard");
-export const invalidateDocuments = (qc: QueryClient) => prefix(qc, "/api/v1/documents", "/api/v1/tasks");
+export const invalidateDocuments = (qc: QueryClient) => prefix(qc, "/api/v1/documents", "/api/v1/signatures", "/api/v1/activity-logs", "/api/v1/tasks");
 export const invalidateUsers = (qc: QueryClient) => prefix(qc, "/api/v1/users", "/api/v1/roles", "/api/v1/activity-logs");
 export const invalidateHolidays = (qc: QueryClient) => prefix(qc, "/api/v1/holidays", "/api/v1/activity-logs");
 /** Aksi BPOM memengaruhi produk (pengajuan aktif), tugas tindak lanjut, dan deadline produksi pertama. */

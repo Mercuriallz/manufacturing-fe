@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const SESSION_COOKIE = "sid";
-const PUBLIC_PATHS = ["/login"];
+/** `/verifikasi/:token` adalah tujuan QR pada dokumen bertanda tangan: dibuka tanpa login. */
+const PUBLIC_PATHS = ["/login", "/verifikasi"];
 
 /**
  * Pemeriksaan keberadaan cookie sesi saja (FE spec §3). Validasi sebenarnya tetap di backend: cookie palsu atau
