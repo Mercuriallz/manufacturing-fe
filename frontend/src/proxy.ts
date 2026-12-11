@@ -17,9 +17,8 @@ export function proxy(request: NextRequest) {
     url.searchParams.set("next", pathname + search);
     return NextResponse.redirect(url);
   }
-  if (hasSession && pathname === "/login") {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
+  // Sengaja tidak mengalihkan /login → / bila cookie ada: cookie bisa basi (backend 401), dan pengalihan itu
+  // membuat loop dengan handler 401 di SessionProvider. Setelah login berhasil, form mengarahkan sendiri.
   return NextResponse.next();
 }
 
