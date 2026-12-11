@@ -1,6 +1,6 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { DocumentActions } from "@/components/app/document-actions";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -56,8 +56,7 @@ export default function DocumentsPage() {
                   <p className="text-xs text-muted-foreground">{d.docType ?? "Dokumen"} · versi {d.currentVersion} · {d.docDate ? formatDate(d.docDate) : formatDateTime(d.createdAt)}</p>
                 </div>
                 <StatusBadge meta={documentStatus[d.status]} />
-                <Button size="icon-sm" variant="ghost" aria-label={`Unduh ${d.name}`}
-                  render={<a href={`/api/v1/documents/${d.id}/versions/${d.currentVersion}/download`} target="_blank" rel="noreferrer" />}><Download /></Button>
+                <DocumentActions id={d.id} version={d.currentVersion} name={d.name} />
               </li>
             ))}
           </ul>

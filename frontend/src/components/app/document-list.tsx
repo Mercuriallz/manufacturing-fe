@@ -1,8 +1,8 @@
 "use client";
 
-import { Download, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useDocumentsList } from "@/lib/api/generated/endpoints/documents/documents";
-import { Button } from "@/components/ui/button";
+import { DocumentActions } from "./document-actions";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { documentStatus } from "@/lib/format/status";
 import { StatusBadge } from "./status-badge";
@@ -32,10 +32,7 @@ export function DocumentList({ entityType, entityId, actions }: { entityType: st
                 </p>
               </div>
               <StatusBadge meta={documentStatus[d.status]} />
-              <Button size="icon-sm" variant="ghost" aria-label={`Unduh ${d.name}`}
-                render={<a href={`/api/v1/documents/${d.id}/versions/${d.currentVersion}/download`} target="_blank" rel="noreferrer" />}>
-                <Download />
-              </Button>
+              <DocumentActions id={d.id} version={d.currentVersion} name={d.name} />
             </li>
           ))}
         </ul>
