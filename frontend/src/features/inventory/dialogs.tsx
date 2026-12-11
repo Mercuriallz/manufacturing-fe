@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { FormDialog, SELECT, opt } from "@/features/master/form-dialog";
 import {
-  useAllocationsCreate, useLocationsCreate, useLocationsList, useLotsReceive, usePackagingItemsCreate,
+  useAllocationsCreate, useMaterialCheckTargets, useLocationsCreate, useLocationsList, useLotsReceive, usePackagingItemsCreate,
   usePurchaseRequestsCreate, useRawMaterialsCreate, useRawMaterialsList, usePackagingItemsList,
   useStockOpnamesCreate, useSuppliersCreate, useSuppliersList, useTransactionsCreate,
 } from "@/lib/api/generated/endpoints/inventory/inventory";
@@ -215,15 +215,41 @@ export function TransactionDialog({ lot, onClose }: { lot: InventoryLotDto; onCl
 export function AllocationDialog({ lot, onClose }: { lot: InventoryLotDto; onClose: () => void }) {
   const qc = useQueryClient();
   const create = useAllocationsCreate();
+  const targets = useMaterialCheckTargets({ inventoryBatchId: lot.id });
+  const items = targets.data?.data.items ?? [];
+  const [poItemId, setPoItemId] = useState("");
+  const [qty, setQty] = useState("");
+  const pick = (id: string) => {
+    setPoItemId(id);
+    const t = items.find((i) => i.poItemId === id);
+    if (!t) return;
+    // Isi awal: sisa kebutuhan, dibatasi stok tersedia lot. Boleh diubah.
+    const rem = Number(t.remaining);
+    const avail = Number(lot.qtyAvailable);
+    setQty(String(Math.max(0, Math.min(rem, avail))));
+  };
   return (
     <FormDialog title="Alokasikan ke PO" description={`Tersedia ${lot.qtyAvailable} ${lot.item.uom}. Alokasi mengurangi stok tersedia, bukan stok fisik.`} submitLabel="Alokasikan" onClose={onClose}
-      onSubmit={async (fd) => {
-        await create.mutateAsync({ data: { inventoryBatchId: lot.id, poItemId: String(fd.get("poItemId")).trim(), qty: String(fd.get("qty")).trim() } });
+      onSubmit={async () => {
+        await create.mutateAsync({ data: { inventoryBatchId: lot.id, poItemId, qty: qty.trim() } });
         await invalidateInventory(qc);
         toast.success("Alokasi dibuat.");
       }}>
-      <div className="space-y-1.5"><Label htmlFor="al-item">ID item PO</Label><Input id="al-item" name="poItemId" required inputMode="numeric" pattern="^\d+$" title="ID item PO (angka). Tersedia juga di tab Item pada halaman PO." /></div>
-      <div className="space-y-1.5"><Label htmlFor="al-qty">Qty</Label><Input id="al-qty" name="qty" required inputMode="decimal" pattern={QTY} title={QTY_TITLE} /></div>
+      <div className="space-y-1.5">
+        <Label htmlFor="al-item">Item PO</Label>
+        <select id="al-item" className={SELECT} required value={poItemId} onChange={(e) => pick(e.target.value)}>
+          <option value="">{targets.isLoading ? "Memuat…" : "Pilih item PO"}</option>
+          {items.map((i) => (
+            <option key={i.poItemId} value={i.poItemId}>
+              {i.po.poNo} · {i.product.name} · butuh {i.required} {lot.item.uom}, sisa {i.remaining}
+            </option>
+          ))}
+        </select>
+        {!targets.isLoading && items.length === 0 && (
+          <p className="text-xs text-muted-foreground">Belum ada PO aktif yang BOM produknya memuat {lot.item.name}. Isi BOM produk dan pastikan PO berstatus aktif.</p>
+        )}
+      </div>
+      <div className="space-y-1.5"><Label htmlFor="al-qty">Qty</Label><Input id="al-qty" name="qty" required value={qty} onChange={(e) => setQty(e.target.value.replace(",", "."))} inputMode="decimal" pattern={QTY} title={QTY_TITLE} /></div>
     </FormDialog>
   );
 }

@@ -1099,6 +1099,33 @@ export const ProductBomReplaceResponse = zod.object({
 }))
 })
 
+export const materialCheckTargetsQueryInventoryBatchIdRegExp = new RegExp('^\\d+$');
+
+
+export const MaterialCheckTargetsQueryParams = zod.object({
+  "inventoryBatchId": zod.string().regex(materialCheckTargetsQueryInventoryBatchIdRegExp)
+})
+
+export const MaterialCheckTargetsResponse = zod.object({
+  "items": zod.array(zod.object({
+  "poItemId": zod.string(),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "productCode": zod.string(),
+  "name": zod.string()
+}),
+  "qtyOrdered": zod.string(),
+  "uom": zod.string(),
+  "required": zod.string(),
+  "allocated": zod.string(),
+  "remaining": zod.string()
+}))
+})
+
 export const MaterialCheckCheckParams = zod.object({
   "id": zod.string()
 })

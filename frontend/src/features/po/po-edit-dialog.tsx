@@ -19,6 +19,8 @@ export function PoEditDialog({ po, onClose }: { po: PoDetailDto; onClose: () => 
   const qc = useQueryClient();
   const update = usePurchaseOrdersUpdate();
   const valueOnly = po.poType === "bpom" || po.poType === "desain";
+  /** Setelah disetujui, backend hanya menerima tanggal TTD klien (PO_LOCKED); kolom lain dikunci dan tidak dikirim. */
+  const locked = po.status === "menunggu_ttd_klien";
   const [terms, setTerms] = useState(po.paymentTerms ?? "");
   const [deposit, setDeposit] = useState(po.depositPct ?? "");
   const [dp, setDp] = useState(po.dpPct ?? "");
@@ -32,7 +34,7 @@ export function PoEditDialog({ po, onClose }: { po: PoDetailDto; onClose: () => 
     try {
       await update.mutateAsync({
         id: po.id,
-        data: {
+        data: locked ? { clientSignedDate: signed || null } : {
           paymentTerms: terms.trim() || null,
           depositPct: po.poType === "induk" ? decimalOrUndefined(deposit) ?? null : undefined,
           dpPct: po.poType === "sekaligus" || po.poType === "parsial" ? decimalOrUndefined(dp) ?? null : undefined,
@@ -54,12 +56,12 @@ export function PoEditDialog({ po, onClose }: { po: PoDetailDto; onClose: () => 
         <form onSubmit={onSubmit} className="space-y-4">
           <DialogHeader>
             <DialogTitle>Ubah {po.poNo}</DialogTitle>
-            <DialogDescription>Status PO berubah lewat tombol aksi, bukan dari form ini.</DialogDescription>
+            <DialogDescription>{locked ? "PO sudah disetujui: hanya tanggal TTD klien yang dapat diisi." : "Status PO berubah lewat tombol aksi, bukan dari form ini."}</DialogDescription>
           </DialogHeader>
-          {valueOnly && <div className="space-y-1.5"><Label htmlFor="e-total">Nilai total (Rp)</Label><DecimalInput id="e-total" value={total} onChange={setTotal} /></div>}
-          {po.poType === "induk" && <div className="space-y-1.5"><Label htmlFor="e-dep">Deposit (%)</Label><DecimalInput id="e-dep" value={deposit} onChange={setDeposit} /></div>}
-          {(po.poType === "sekaligus" || po.poType === "parsial") && <div className="space-y-1.5"><Label htmlFor="e-dp">Uang muka / DP (%)</Label><DecimalInput id="e-dp" value={dp} onChange={setDp} /></div>}
-          <div className="space-y-1.5"><Label htmlFor="e-terms">Termin pembayaran</Label><Textarea id="e-terms" rows={2} value={terms} onChange={(e) => setTerms(e.target.value)} /></div>
+          {!locked && valueOnly && <div className="space-y-1.5"><Label htmlFor="e-total">Nilai total (Rp)</Label><DecimalInput id="e-total" value={total} onChange={setTotal} /></div>}
+          {!locked && po.poType === "induk" && <div className="space-y-1.5"><Label htmlFor="e-dep">Deposit (%)</Label><DecimalInput id="e-dep" value={deposit} onChange={setDeposit} /></div>}
+          {!locked && (po.poType === "sekaligus" || po.poType === "parsial") && <div className="space-y-1.5"><Label htmlFor="e-dp">Uang muka / DP (%)</Label><DecimalInput id="e-dp" value={dp} onChange={setDp} /></div>}
+          {!locked && <div className="space-y-1.5"><Label htmlFor="e-terms">Termin pembayaran</Label><Textarea id="e-terms" rows={2} value={terms} onChange={(e) => setTerms(e.target.value)} /></div>}
           <div className="space-y-1.5">
             <Label htmlFor="e-signed">Tanggal TTD klien</Label>
             <Input id="e-signed" type="date" value={signed} onChange={(e) => setSigned(e.target.value)} />

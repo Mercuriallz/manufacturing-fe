@@ -1,11 +1,12 @@
 import { Eye } from "lucide-react";
 
 /** Bilah judul kolom untuk daftar kartu (hanya tampil di layar lebar). `grid` = kelas `md:grid-cols-[...]` yang sama dengan barisnya. */
-export function ListHeader({ cols, grid }: { cols: string[]; grid: string }) {
+/** `actions={false}` untuk daftar yang barisnya tidak punya kolom aksi (grid tidak menyediakan kolom ekstra). */
+export function ListHeader({ cols, grid, actions = true }: { cols: string[]; grid: string; actions?: boolean }) {
   return (
     <div className={`mb-2 hidden gap-x-3 rounded-lg border bg-muted/50 px-3 py-2 text-xs font-medium text-muted-foreground md:grid ${grid}`}>
       {cols.map((c, i) => <span key={i} className={c === "Status" ? "text-center" : undefined}>{c}</span>)}
-      <span className="text-right">Aksi</span>
+      {actions && <span className="text-right">Aksi</span>}
     </div>
   );
 }

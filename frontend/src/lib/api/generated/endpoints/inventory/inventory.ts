@@ -24,6 +24,7 @@ import type {
 } from '@tanstack/react-query';
 
 import type {
+  AllocationTargetsDto,
   AllocationsListParams,
   AvailableTransitionsDto,
   CreateAllocationDto,
@@ -42,6 +43,7 @@ import type {
   LocationsListParams,
   LotsListParams,
   MaterialCheckDto,
+  MaterialCheckTargetsParams,
   PackagingItemDto,
   PackagingItemPageDto,
   PackagingItemsListParams,
@@ -2853,7 +2855,119 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getProductBomReplaceMutationOptions(options), queryClient);
     }
-    export type materialCheckCheckResponse200 = {
+    export type materialCheckTargetsResponse200 = {
+  data: AllocationTargetsDto
+  status: 200
+}
+
+export type materialCheckTargetsResponseSuccess = (materialCheckTargetsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type materialCheckTargetsResponse = (materialCheckTargetsResponseSuccess)
+
+export const getMaterialCheckTargetsUrl = (params: MaterialCheckTargetsParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/purchase-order-items/allocation-targets?${stringifiedParams}` : `/api/v1/purchase-order-items/allocation-targets`
+}
+
+export const materialCheckTargets = async (params: MaterialCheckTargetsParams, options?: Parameters<typeof apiFetch>[1]): Promise<materialCheckTargetsResponse> => {
+
+  return apiFetch<materialCheckTargetsResponse>(getMaterialCheckTargetsUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getMaterialCheckTargetsQueryKey = (params?: MaterialCheckTargetsParams,) => {
+    return [
+    `/api/v1/purchase-order-items/allocation-targets`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getMaterialCheckTargetsQueryOptions = <TData = Awaited<ReturnType<typeof materialCheckTargets>>, TError = unknown>(params: MaterialCheckTargetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof materialCheckTargets>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMaterialCheckTargetsQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof materialCheckTargets>>> = ({ signal }) => materialCheckTargets(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof materialCheckTargets>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MaterialCheckTargetsQueryResult = NonNullable<Awaited<ReturnType<typeof materialCheckTargets>>>
+export type MaterialCheckTargetsQueryError = unknown
+
+
+export function useMaterialCheckTargets<TData = Awaited<ReturnType<typeof materialCheckTargets>>, TError = unknown>(
+ params: MaterialCheckTargetsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof materialCheckTargets>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof materialCheckTargets>>,
+          TError,
+          Awaited<ReturnType<typeof materialCheckTargets>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMaterialCheckTargets<TData = Awaited<ReturnType<typeof materialCheckTargets>>, TError = unknown>(
+ params: MaterialCheckTargetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof materialCheckTargets>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof materialCheckTargets>>,
+          TError,
+          Awaited<ReturnType<typeof materialCheckTargets>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMaterialCheckTargets<TData = Awaited<ReturnType<typeof materialCheckTargets>>, TError = unknown>(
+ params: MaterialCheckTargetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof materialCheckTargets>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMaterialCheckTargets<TData = Awaited<ReturnType<typeof materialCheckTargets>>, TError = unknown>(
+ params: MaterialCheckTargetsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof materialCheckTargets>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMaterialCheckTargetsQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type materialCheckCheckResponse200 = {
   data: MaterialCheckDto
   status: 200
 }

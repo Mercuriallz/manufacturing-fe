@@ -1,29 +1,26 @@
 "use client";
 
 import { useMemo } from "react";
-import { useUsersList } from "@/lib/api/generated/endpoints/users/users";
-import { useCan, useSession } from "@/lib/auth/session";
-import type { UserRow } from "./user-dialog";
+import { useUsersDirectory } from "@/lib/api/generated/endpoints/users/users";
+import { useSession } from "@/lib/auth/session";
 
 /**
- * Daftar pengguna untuk memilih/menampilkan PIC. `/users` hanya terbuka bagi yang berhak (Direktur: semua; Manager Ops:
- * hanya akun PIC Teknis), jadi peran lain mendapat daftar kosong dan hanya bisa memilih dirinya sendiri; nama PIC
- * yang tidak ada di daftar ditampilkan sebagai "Pengguna #id".
+ * Daftar akun aktif untuk memilih/menampilkan PIC. Memakai `/users/directory` (id, nama, peran; tanpa email/telepon)
+ * yang terbuka bagi semua peran pemegang izin Task, bukan `/users` yang hanya untuk Direktur dan Manager Operasional.
+ * Dengan begitu CS atau Legal tetap bisa menunjuk PIC Teknis. Nama PIC yang tidak ada di daftar tampil sebagai "Pengguna #id".
  */
 export function useUserDirectory() {
-  const can = useCan();
   const { user: me } = useSession();
-  const enabled = can("read", "User");
-  const q = useUsersList({ pageSize: 100, isActive: "true" }, { query: { enabled } });
+  const q = useUsersDirectory({});
   return useMemo(() => {
-    const rows = ((q.data?.data as unknown as { data: UserRow[] } | undefined)?.data ?? []).filter((u) => u.isActive);
+    const rows = q.data?.data.data ?? [];
     const known = new Map(rows.map((u) => [u.id, u.name]));
     known.set(me.id, `${me.name} (saya)`);
     const options = [{ id: me.id, name: `${me.name} (saya)` }, ...rows.filter((u) => u.id !== me.id).map((u) => ({ id: u.id, name: u.name }))];
     return {
       options,
-      isLoading: enabled && q.isPending,
+      isLoading: q.isPending,
       nameOf: (id?: string | null) => (id ? (known.get(id) ?? `Pengguna #${id}`) : "–"),
     };
-  }, [q.data, q.isPending, enabled, me.id, me.name]);
+  }, [q.data, q.isPending, me.id, me.name]);
 }

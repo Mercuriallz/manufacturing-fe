@@ -55,7 +55,7 @@ function Items({ kind }: { kind: "raw_material" | "packaging" }) {
   if (!rows.length) return <EmptyState title="Belum ada item" description="Tambahkan master bahan baku atau kemasan lebih dulu." />;
   return (
     <>
-      <ListHeader grid={ITEM_GRID} cols={["Kode", "Nama", "Fisik", "Teralokasi", "Tersedia", "Minimum"]} />
+      <ListHeader grid={ITEM_GRID} actions={false} cols={["Kode", "Nama", "Fisik", "Teralokasi", "Tersedia", "Minimum"]} />
       <ul className="space-y-2">
         {rows.map((r) => {
           const uom = "uom" in r ? (r.uom as string) : "pcs";
