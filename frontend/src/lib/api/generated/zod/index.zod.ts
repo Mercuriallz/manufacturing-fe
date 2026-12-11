@@ -11,6 +11,7 @@ export * from './finance/finance.zod';
 export * from './health/health.zod';
 export * from './holidays/holidays.zod';
 export * from './notifications/notifications.zod';
+export * from './production/production.zod';
 export * from './products/products.zod';
 export * from './projects/projects.zod';
 export * from './purchase-orders/purchase-orders.zod';

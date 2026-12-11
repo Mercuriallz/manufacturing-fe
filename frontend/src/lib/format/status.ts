@@ -12,6 +12,7 @@ import type {
   DeadlineDtoStatus,
   DepositDtoStatus,
   ReconciliationDtoStatus,
+  ProductionRecordDtoStatus,
   ReconciliationDtoReconType,
   PoDetailDtoStatus,
   PoDetailDtoPoType,
@@ -319,4 +320,20 @@ export const reconciliationActionLabel: Record<string, string> = {
   approve: "Setujui",
   reject: "Tolak, kembali ke draft",
   settle: "Tandai selesai",
+};
+
+export const productionStatus: Record<ProductionRecordDtoStatus, StatusMeta> = {
+  menunggu: { label: "Menunggu kesiapan", tone: "waiting" },
+  siap: { label: "Siap produksi", tone: "success" },
+  produksi: { label: "Dalam produksi", tone: "progress" },
+  tertunda: { label: "Tertunda", tone: "danger" },
+  selesai: { label: "Selesai produksi", tone: "success" },
+  menunggu_qc: { label: "Menunggu QC", tone: "waiting" },
+  lulus: { label: "Lulus QC", tone: "success" },
+  gagal: { label: "Tidak lulus QC", tone: "danger" },
+};
+
+export const productionActionLabel: Record<string, string> = {
+  mark_ready: "Tandai Siap Produksi",
+  revert: "Kembalikan ke menunggu kesiapan",
 };

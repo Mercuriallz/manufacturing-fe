@@ -2,14 +2,14 @@
 export const DEADLINE_ENTITY_HREF: Record<string, string> = {
   clients: "/klien", products: "/produk", projects: "/proyek", agreements: "/perjanjian", bpom_notifications: "/bpom",
   purchase_orders: "/po", tasks: "/tugas", documents: "/dokumen", deposits: "/keuangan/deposit",
-  reconciliations: "/keuangan/rekonsiliasi", invoices: "/keuangan/invoice", invoice_requests: "/keuangan/permintaan",
+  reconciliations: "/keuangan/rekonsiliasi", production_records: "/produksi", invoices: "/keuangan/invoice", invoice_requests: "/keuangan/permintaan",
 };
 /** Entitas tanpa halaman detail: tautan menuju daftarnya saja. */
 const LIST_ONLY: Record<string, string> = { payments: "/keuangan/pembayaran", approval_requests: "/persetujuan" };
 
 export const DEADLINE_ENTITY_LABEL: Record<string, string> = {
   clients: "Klien", products: "Produk", projects: "Proyek", agreements: "Perjanjian", bpom_notifications: "Notifikasi BPOM",
-  purchase_orders: "Purchase Order", tasks: "Tugas", documents: "Dokumen", deposits: "Deposit", reconciliations: "Rekonsiliasi",
+  purchase_orders: "Purchase Order", tasks: "Tugas", documents: "Dokumen", deposits: "Deposit", reconciliations: "Rekonsiliasi", production_records: "Kesiapan produksi",
   invoices: "Invoice", invoice_requests: "Permintaan invoice", payments: "Pembayaran", approval_requests: "Persetujuan",
 };
 

@@ -11,6 +11,7 @@ export * from './finance/finance';
 export * from './health/health';
 export * from './holidays/holidays';
 export * from './notifications/notifications';
+export * from './production/production';
 export * from './products/products';
 export * from './projects/projects';
 export * from './purchase-orders/purchase-orders';
