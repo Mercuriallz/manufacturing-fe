@@ -33,4 +33,4 @@ export const invalidateFinance = (qc: QueryClient) =>
 
 /** Kesiapan produksi memengaruhi catatan produksi, item PO, deadline 30 HK, dokumen bukti, dan riwayat. */
 export const invalidateProduction = (qc: QueryClient) =>
-  prefix(qc, "/api/v1/production-records", "/api/v1/purchase-orders", "/api/v1/deadlines", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
+  prefix(qc, "/api/v1/production-records", "/api/v1/production-batches", "/api/v1/qc-records", "/api/v1/retained-samples", "/api/v1/reconciliations", "/api/v1/purchase-orders", "/api/v1/deadlines", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");

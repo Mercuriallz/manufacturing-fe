@@ -15,6 +15,7 @@ export * from './production/production.zod';
 export * from './products/products.zod';
 export * from './projects/projects.zod';
 export * from './purchase-orders/purchase-orders.zod';
+export * from './qc/qc.zod';
 export * from './reports/reports.zod';
 export * from './tasks/tasks.zod';
 export * from './users/users.zod';

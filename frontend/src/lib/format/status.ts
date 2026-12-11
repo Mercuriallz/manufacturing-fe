@@ -13,6 +13,8 @@ import type {
   DepositDtoStatus,
   ReconciliationDtoStatus,
   ProductionRecordDtoStatus,
+  ProductionBatchDtoStatus,
+  QcRecordDtoStatus,
   ReconciliationDtoReconType,
   PoDetailDtoStatus,
   PoDetailDtoPoType,
@@ -336,4 +338,38 @@ export const productionStatus: Record<ProductionRecordDtoStatus, StatusMeta> = {
 export const productionActionLabel: Record<string, string> = {
   mark_ready: "Tandai Siap Produksi",
   revert: "Kembalikan ke menunggu kesiapan",
+  finish_production: "Nyatakan produksi selesai",
+};
+
+export const batchStatus: Record<ProductionBatchDtoStatus, StatusMeta> = {
+  menunggu: { label: "Belum dimulai", tone: "waiting" },
+  produksi: { label: "Dalam produksi", tone: "progress" },
+  tertunda: { label: "Tertunda", tone: "danger" },
+  selesai: { label: "Selesai produksi", tone: "success" },
+  menunggu_qc: { label: "Menunggu QC", tone: "waiting" },
+  lulus: { label: "Lulus QC", tone: "success" },
+  gagal: { label: "Tidak lulus QC", tone: "danger" },
+};
+
+export const batchActionLabel: Record<string, string> = {
+  start: "Mulai produksi",
+  delay: "Tandai tertunda",
+  resume: "Lanjutkan produksi",
+  finish: "Selesai diproduksi",
+  submit_qc: "Ajukan ke QC",
+};
+
+export const qcStatus: Record<QcRecordDtoStatus, StatusMeta> = {
+  menunggu: { label: "Menunggu pemeriksaan", tone: "waiting" },
+  pemeriksaan: { label: "Dalam pemeriksaan", tone: "progress" },
+  lulus: { label: "Lulus", tone: "success" },
+  tidak_lulus: { label: "Tidak lulus", tone: "danger" },
+  ulang: { label: "Diperiksa ulang", tone: "neutral" },
+};
+
+export const qcActionLabel: Record<string, string> = {
+  start: "Mulai pemeriksaan",
+  pass: "Nyatakan lulus",
+  fail: "Nyatakan tidak lulus",
+  recheck: "Periksa ulang",
 };

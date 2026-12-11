@@ -15,6 +15,7 @@ export * from './production/production';
 export * from './products/products';
 export * from './projects/projects';
 export * from './purchase-orders/purchase-orders';
+export * from './qc/qc';
 export * from './reports/reports';
 export * from './tasks/tasks';
 export * from './users/users';

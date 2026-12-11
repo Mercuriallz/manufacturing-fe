@@ -4,12 +4,14 @@
  * Manufacturing Monitoring API
  * OpenAPI spec version: 1.0
  */
+import type { ProductionRecordDtoBatchesItem } from './productionRecordDtoBatchesItem';
 import type { ProductionRecordDtoChecksItem } from './productionRecordDtoChecksItem';
 import type { ProductionRecordDtoClient } from './productionRecordDtoClient';
 import type { ProductionRecordDtoDeadline } from './productionRecordDtoDeadline';
 import type { ProductionRecordDtoPo } from './productionRecordDtoPo';
 import type { ProductionRecordDtoPoItem } from './productionRecordDtoPoItem';
 import type { ProductionRecordDtoProduct } from './productionRecordDtoProduct';
+import type { ProductionRecordDtoQuantities } from './productionRecordDtoQuantities';
 import type { ProductionRecordDtoReadiness } from './productionRecordDtoReadiness';
 import type { ProductionRecordDtoStatus } from './productionRecordDtoStatus';
 import type { ProductionRecordDtoSummary } from './productionRecordDtoSummary';
@@ -35,6 +37,8 @@ export interface ProductionRecordDto {
   product: ProductionRecordDtoProduct;
   checks: ProductionRecordDtoChecksItem[];
   summary: ProductionRecordDtoSummary;
+  batches: ProductionRecordDtoBatchesItem[];
+  quantities: ProductionRecordDtoQuantities;
   /** @nullable */
   packagingIssue: string | null;
   /** @nullable */

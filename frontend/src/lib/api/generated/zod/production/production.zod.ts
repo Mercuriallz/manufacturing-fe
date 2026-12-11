@@ -102,6 +102,24 @@ export const ProductionListResponse = zod.object({
   "required": zod.int().min(productionListResponseDataItemSummaryRequiredMin).max(productionListResponseDataItemSummaryRequiredMax),
   "met": zod.int().min(productionListResponseDataItemSummaryMetMin).max(productionListResponseDataItemSummaryMetMax)
 }),
+  "batches": zod.array(zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "productionDate": zod.string().nullable()
+})),
+  "quantities": zod.object({
+  "ordered": zod.string(),
+  "planned": zod.string(),
+  "actual": zod.string(),
+  "shortage": zod.string(),
+  "excess": zod.string(),
+  "tolerancePct": zod.string(),
+  "outsideTolerance": zod.boolean(),
+  "excessApproved": zod.boolean()
+}),
   "packagingIssue": zod.string().nullable(),
   "deadline": zod.object({
   "ruleCode": zod.string(),
@@ -191,6 +209,24 @@ export const ProductionCreateResponseItem = zod.object({
   "required": zod.int().min(productionCreateResponseSummaryRequiredMin).max(productionCreateResponseSummaryRequiredMax),
   "met": zod.int().min(productionCreateResponseSummaryMetMin).max(productionCreateResponseSummaryMetMax)
 }),
+  "batches": zod.array(zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "productionDate": zod.string().nullable()
+})),
+  "quantities": zod.object({
+  "ordered": zod.string(),
+  "planned": zod.string(),
+  "actual": zod.string(),
+  "shortage": zod.string(),
+  "excess": zod.string(),
+  "tolerancePct": zod.string(),
+  "outsideTolerance": zod.boolean(),
+  "excessApproved": zod.boolean()
+}),
   "packagingIssue": zod.string().nullable(),
   "deadline": zod.object({
   "ruleCode": zod.string(),
@@ -270,6 +306,24 @@ export const ProductionGetResponse = zod.object({
   "required": zod.int().min(productionGetResponseSummaryRequiredMin).max(productionGetResponseSummaryRequiredMax),
   "met": zod.int().min(productionGetResponseSummaryMetMin).max(productionGetResponseSummaryMetMax)
 }),
+  "batches": zod.array(zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "productionDate": zod.string().nullable()
+})),
+  "quantities": zod.object({
+  "ordered": zod.string(),
+  "planned": zod.string(),
+  "actual": zod.string(),
+  "shortage": zod.string(),
+  "excess": zod.string(),
+  "tolerancePct": zod.string(),
+  "outsideTolerance": zod.boolean(),
+  "excessApproved": zod.boolean()
+}),
   "packagingIssue": zod.string().nullable(),
   "deadline": zod.object({
   "ruleCode": zod.string(),
@@ -347,6 +401,24 @@ export const ProductionRefreshResponse = zod.object({
   "summary": zod.object({
   "required": zod.int().min(productionRefreshResponseSummaryRequiredMin).max(productionRefreshResponseSummaryRequiredMax),
   "met": zod.int().min(productionRefreshResponseSummaryMetMin).max(productionRefreshResponseSummaryMetMax)
+}),
+  "batches": zod.array(zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "productionDate": zod.string().nullable()
+})),
+  "quantities": zod.object({
+  "ordered": zod.string(),
+  "planned": zod.string(),
+  "actual": zod.string(),
+  "shortage": zod.string(),
+  "excess": zod.string(),
+  "tolerancePct": zod.string(),
+  "outsideTolerance": zod.boolean(),
+  "excessApproved": zod.boolean()
 }),
   "packagingIssue": zod.string().nullable(),
   "deadline": zod.object({
@@ -437,6 +509,24 @@ export const ProductionSetReadinessResponse = zod.object({
   "required": zod.int().min(productionSetReadinessResponseSummaryRequiredMin).max(productionSetReadinessResponseSummaryRequiredMax),
   "met": zod.int().min(productionSetReadinessResponseSummaryMetMin).max(productionSetReadinessResponseSummaryMetMax)
 }),
+  "batches": zod.array(zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "productionDate": zod.string().nullable()
+})),
+  "quantities": zod.object({
+  "ordered": zod.string(),
+  "planned": zod.string(),
+  "actual": zod.string(),
+  "shortage": zod.string(),
+  "excess": zod.string(),
+  "tolerancePct": zod.string(),
+  "outsideTolerance": zod.boolean(),
+  "excessApproved": zod.boolean()
+}),
   "packagingIssue": zod.string().nullable(),
   "deadline": zod.object({
   "ruleCode": zod.string(),
@@ -489,6 +579,507 @@ export const ProductionTransitionBody = zod.object({
 })
 
 export const ProductionTransitionResponse = zod.object({
+  "id": zod.string(),
+  "from": zod.string(),
+  "to": zod.string(),
+  "entity": zod.unknown()
+})
+
+export const batchesListQueryPageDefault = 1;
+export const batchesListQueryPageMin = 1;
+export const batchesListQueryPageMax = 9007199254740991;
+
+export const batchesListQueryPageSizeDefault = 25;
+export const batchesListQueryPageSizeMin = 1;
+export const batchesListQueryPageSizeMax = 100;
+
+export const batchesListQueryQMax = 200;
+
+export const batchesListQueryProductionRecordIdRegExp = new RegExp('^\\d+$');
+export const batchesListQueryPoIdRegExp = new RegExp('^\\d+$');
+export const batchesListQueryProductIdRegExp = new RegExp('^\\d+$');
+export const batchesListQueryClientIdRegExp = new RegExp('^\\d+$');
+
+
+export const BatchesListQueryParams = zod.object({
+  "page": zod.int().min(batchesListQueryPageMin).max(batchesListQueryPageMax).default(batchesListQueryPageDefault),
+  "pageSize": zod.int().min(batchesListQueryPageSizeMin).max(batchesListQueryPageSizeMax).default(batchesListQueryPageSizeDefault),
+  "q": zod.string().max(batchesListQueryQMax).optional(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']).optional(),
+  "productionRecordId": zod.string().regex(batchesListQueryProductionRecordIdRegExp).optional(),
+  "poId": zod.string().regex(batchesListQueryPoIdRegExp).optional(),
+  "productId": zod.string().regex(batchesListQueryProductIdRegExp).optional(),
+  "clientId": zod.string().regex(batchesListQueryClientIdRegExp).optional()
+})
+
+export const batchesListResponseDataItemQcRecordsItemAttemptNoMin = -9007199254740991;
+export const batchesListResponseDataItemQcRecordsItemAttemptNoMax = 9007199254740991;
+
+export const batchesListResponseMetaPageMin = -9007199254740991;
+export const batchesListResponseMetaPageMax = 9007199254740991;
+
+export const batchesListResponseMetaPageSizeMin = -9007199254740991;
+export const batchesListResponseMetaPageSizeMax = 9007199254740991;
+
+export const batchesListResponseMetaTotalMin = -9007199254740991;
+export const batchesListResponseMetaTotalMax = 9007199254740991;
+
+
+
+export const BatchesListResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "productionRecordId": zod.string(),
+  "productId": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "productionDate": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "deviationNotes": zod.string().nullable(),
+  "excessClientApproved": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "delayReason": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "requiresNote": zod.boolean()
+}).nullable(),
+  "recordStatus": zod.enum(['menunggu', 'siap', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "productCode": zod.string()
+}),
+  "qcRecords": zod.array(zod.object({
+  "id": zod.string(),
+  "attemptNo": zod.int().min(batchesListResponseDataItemQcRecordsItemAttemptNoMin).max(batchesListResponseDataItemQcRecordsItemAttemptNoMax),
+  "status": zod.enum(['menunggu', 'pemeriksaan', 'lulus', 'tidak_lulus', 'ulang']),
+  "qcDate": zod.string().nullable(),
+  "result": zod.string().nullable(),
+  "resultDocId": zod.string().nullable()
+})),
+  "retainedSamples": zod.array(zod.object({
+  "id": zod.string(),
+  "qty": zod.string(),
+  "retainUntil": zod.string().nullable(),
+  "locationId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})),
+  "meta": zod.object({
+  "page": zod.int().min(batchesListResponseMetaPageMin).max(batchesListResponseMetaPageMax),
+  "pageSize": zod.int().min(batchesListResponseMetaPageSizeMin).max(batchesListResponseMetaPageSizeMax),
+  "total": zod.int().min(batchesListResponseMetaTotalMin).max(batchesListResponseMetaTotalMax)
+})
+})
+
+export const batchesCreateBodyProductionRecordIdRegExp = new RegExp('^\\d+$');
+export const batchesCreateBodyBatchNoMin = 1;
+export const batchesCreateBodyBatchNoMax = 64;
+
+export const batchesCreateBodyQtyPlannedRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const batchesCreateBodyProductionDateRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$');
+
+
+export const BatchesCreateBody = zod.object({
+  "productionRecordId": zod.string().regex(batchesCreateBodyProductionRecordIdRegExp),
+  "batchNo": zod.string().min(batchesCreateBodyBatchNoMin).max(batchesCreateBodyBatchNoMax),
+  "qtyPlanned": zod.string().regex(batchesCreateBodyQtyPlannedRegExp),
+  "productionDate": zod.iso.date().regex(batchesCreateBodyProductionDateRegExp).optional()
+})
+
+export const batchesCreateResponseQcRecordsItemAttemptNoMin = -9007199254740991;
+export const batchesCreateResponseQcRecordsItemAttemptNoMax = 9007199254740991;
+
+
+
+export const BatchesCreateResponse = zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "productionRecordId": zod.string(),
+  "productId": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "productionDate": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "deviationNotes": zod.string().nullable(),
+  "excessClientApproved": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "delayReason": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "requiresNote": zod.boolean()
+}).nullable(),
+  "recordStatus": zod.enum(['menunggu', 'siap', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "productCode": zod.string()
+}),
+  "qcRecords": zod.array(zod.object({
+  "id": zod.string(),
+  "attemptNo": zod.int().min(batchesCreateResponseQcRecordsItemAttemptNoMin).max(batchesCreateResponseQcRecordsItemAttemptNoMax),
+  "status": zod.enum(['menunggu', 'pemeriksaan', 'lulus', 'tidak_lulus', 'ulang']),
+  "qcDate": zod.string().nullable(),
+  "result": zod.string().nullable(),
+  "resultDocId": zod.string().nullable()
+})),
+  "retainedSamples": zod.array(zod.object({
+  "id": zod.string(),
+  "qty": zod.string(),
+  "retainUntil": zod.string().nullable(),
+  "locationId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const BatchesGetParams = zod.object({
+  "id": zod.string()
+})
+
+export const batchesGetResponseQcRecordsItemAttemptNoMin = -9007199254740991;
+export const batchesGetResponseQcRecordsItemAttemptNoMax = 9007199254740991;
+
+
+
+export const BatchesGetResponse = zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "productionRecordId": zod.string(),
+  "productId": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "productionDate": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "deviationNotes": zod.string().nullable(),
+  "excessClientApproved": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "delayReason": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "requiresNote": zod.boolean()
+}).nullable(),
+  "recordStatus": zod.enum(['menunggu', 'siap', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "productCode": zod.string()
+}),
+  "qcRecords": zod.array(zod.object({
+  "id": zod.string(),
+  "attemptNo": zod.int().min(batchesGetResponseQcRecordsItemAttemptNoMin).max(batchesGetResponseQcRecordsItemAttemptNoMax),
+  "status": zod.enum(['menunggu', 'pemeriksaan', 'lulus', 'tidak_lulus', 'ulang']),
+  "qcDate": zod.string().nullable(),
+  "result": zod.string().nullable(),
+  "resultDocId": zod.string().nullable()
+})),
+  "retainedSamples": zod.array(zod.object({
+  "id": zod.string(),
+  "qty": zod.string(),
+  "retainUntil": zod.string().nullable(),
+  "locationId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const BatchesUpdateParams = zod.object({
+  "id": zod.string()
+})
+
+export const batchesUpdateBodyBatchNoMin = 1;
+export const batchesUpdateBodyBatchNoMax = 64;
+
+export const batchesUpdateBodyQtyPlannedRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const batchesUpdateBodyProductionDateRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$');
+export const batchesUpdateBodyQtyActualRegExp = new RegExp('^\\d{1,15}(\\.\\d{1,3})?$');
+export const batchesUpdateBodyDeviationNotesMax = 2000;
+
+
+
+export const BatchesUpdateBody = zod.object({
+  "batchNo": zod.string().min(batchesUpdateBodyBatchNoMin).max(batchesUpdateBodyBatchNoMax).optional(),
+  "qtyPlanned": zod.string().regex(batchesUpdateBodyQtyPlannedRegExp).optional(),
+  "productionDate": zod.iso.date().regex(batchesUpdateBodyProductionDateRegExp).nullish(),
+  "qtyActual": zod.string().regex(batchesUpdateBodyQtyActualRegExp).optional(),
+  "deviationNotes": zod.string().max(batchesUpdateBodyDeviationNotesMax).nullish()
+})
+
+export const batchesUpdateResponseQcRecordsItemAttemptNoMin = -9007199254740991;
+export const batchesUpdateResponseQcRecordsItemAttemptNoMax = 9007199254740991;
+
+
+
+export const BatchesUpdateResponse = zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "productionRecordId": zod.string(),
+  "productId": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "productionDate": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "deviationNotes": zod.string().nullable(),
+  "excessClientApproved": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "delayReason": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "requiresNote": zod.boolean()
+}).nullable(),
+  "recordStatus": zod.enum(['menunggu', 'siap', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "productCode": zod.string()
+}),
+  "qcRecords": zod.array(zod.object({
+  "id": zod.string(),
+  "attemptNo": zod.int().min(batchesUpdateResponseQcRecordsItemAttemptNoMin).max(batchesUpdateResponseQcRecordsItemAttemptNoMax),
+  "status": zod.enum(['menunggu', 'pemeriksaan', 'lulus', 'tidak_lulus', 'ulang']),
+  "qcDate": zod.string().nullable(),
+  "result": zod.string().nullable(),
+  "resultDocId": zod.string().nullable()
+})),
+  "retainedSamples": zod.array(zod.object({
+  "id": zod.string(),
+  "qty": zod.string(),
+  "retainUntil": zod.string().nullable(),
+  "locationId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const BatchesSetDelayReasonParams = zod.object({
+  "id": zod.string()
+})
+
+export const batchesSetDelayReasonBodyDelayReasonIdRegExp = new RegExp('^\\d+$');
+export const batchesSetDelayReasonBodyNoteMax = 2000;
+
+
+
+export const BatchesSetDelayReasonBody = zod.object({
+  "delayReasonId": zod.string().regex(batchesSetDelayReasonBodyDelayReasonIdRegExp).nullable(),
+  "note": zod.string().max(batchesSetDelayReasonBodyNoteMax).optional()
+})
+
+export const batchesSetDelayReasonResponseQcRecordsItemAttemptNoMin = -9007199254740991;
+export const batchesSetDelayReasonResponseQcRecordsItemAttemptNoMax = 9007199254740991;
+
+
+
+export const BatchesSetDelayReasonResponse = zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "productionRecordId": zod.string(),
+  "productId": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "productionDate": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "deviationNotes": zod.string().nullable(),
+  "excessClientApproved": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "delayReason": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "requiresNote": zod.boolean()
+}).nullable(),
+  "recordStatus": zod.enum(['menunggu', 'siap', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "productCode": zod.string()
+}),
+  "qcRecords": zod.array(zod.object({
+  "id": zod.string(),
+  "attemptNo": zod.int().min(batchesSetDelayReasonResponseQcRecordsItemAttemptNoMin).max(batchesSetDelayReasonResponseQcRecordsItemAttemptNoMax),
+  "status": zod.enum(['menunggu', 'pemeriksaan', 'lulus', 'tidak_lulus', 'ulang']),
+  "qcDate": zod.string().nullable(),
+  "result": zod.string().nullable(),
+  "resultDocId": zod.string().nullable()
+})),
+  "retainedSamples": zod.array(zod.object({
+  "id": zod.string(),
+  "qty": zod.string(),
+  "retainUntil": zod.string().nullable(),
+  "locationId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const BatchesApproveExcessParams = zod.object({
+  "id": zod.string()
+})
+
+export const batchesApproveExcessBodyEvidenceDocIdRegExp = new RegExp('^\\d+$');
+
+
+export const BatchesApproveExcessBody = zod.object({
+  "evidenceDocId": zod.string().regex(batchesApproveExcessBodyEvidenceDocIdRegExp)
+})
+
+export const batchesApproveExcessResponseQcRecordsItemAttemptNoMin = -9007199254740991;
+export const batchesApproveExcessResponseQcRecordsItemAttemptNoMax = 9007199254740991;
+
+
+
+export const BatchesApproveExcessResponse = zod.object({
+  "id": zod.string(),
+  "batchNo": zod.string(),
+  "productionRecordId": zod.string(),
+  "productId": zod.string(),
+  "qtyPlanned": zod.string(),
+  "qtyActual": zod.string().nullable(),
+  "productionDate": zod.string().nullable(),
+  "status": zod.enum(['menunggu', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "deviationNotes": zod.string().nullable(),
+  "excessClientApproved": zod.boolean(),
+  "delayReasonId": zod.string().nullable(),
+  "delayNote": zod.string().nullable(),
+  "delayReason": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "requiresNote": zod.boolean()
+}).nullable(),
+  "recordStatus": zod.enum(['menunggu', 'siap', 'produksi', 'tertunda', 'selesai', 'menunggu_qc', 'lulus', 'gagal']),
+  "po": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "product": zod.object({
+  "id": zod.string(),
+  "name": zod.string(),
+  "productCode": zod.string()
+}),
+  "qcRecords": zod.array(zod.object({
+  "id": zod.string(),
+  "attemptNo": zod.int().min(batchesApproveExcessResponseQcRecordsItemAttemptNoMin).max(batchesApproveExcessResponseQcRecordsItemAttemptNoMax),
+  "status": zod.enum(['menunggu', 'pemeriksaan', 'lulus', 'tidak_lulus', 'ulang']),
+  "qcDate": zod.string().nullable(),
+  "result": zod.string().nullable(),
+  "resultDocId": zod.string().nullable()
+})),
+  "retainedSamples": zod.array(zod.object({
+  "id": zod.string(),
+  "qty": zod.string(),
+  "retainUntil": zod.string().nullable(),
+  "locationId": zod.string().nullable()
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const BatchesAvailableTransitionsParams = zod.object({
+  "id": zod.string()
+})
+
+export const BatchesAvailableTransitionsResponse = zod.object({
+  "status": zod.string(),
+  "transitions": zod.array(zod.object({
+  "action": zod.string(),
+  "to": zod.string(),
+  "allowed": zod.boolean(),
+  "reasons": zod.array(zod.object({
+  "code": zod.string(),
+  "message": zod.string(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+}).optional()
+}))
+}))
+})
+
+export const BatchesTransitionParams = zod.object({
+  "id": zod.string()
+})
+
+export const batchesTransitionBodyActionMin = 1;
+export const batchesTransitionBodyActionMax = 64;
+
+export const batchesTransitionBodyNoteMax = 2000;
+
+
+
+export const BatchesTransitionBody = zod.object({
+  "action": zod.string().min(batchesTransitionBodyActionMin).max(batchesTransitionBodyActionMax),
+  "note": zod.string().max(batchesTransitionBodyNoteMax).optional()
+})
+
+export const BatchesTransitionResponse = zod.object({
   "id": zod.string(),
   "from": zod.string(),
   "to": zod.string(),

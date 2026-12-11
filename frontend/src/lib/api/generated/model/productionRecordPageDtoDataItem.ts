@@ -4,12 +4,14 @@
  * Manufacturing Monitoring API
  * OpenAPI spec version: 1.0
  */
+import type { ProductionRecordPageDtoDataItemBatchesItem } from './productionRecordPageDtoDataItemBatchesItem';
 import type { ProductionRecordPageDtoDataItemChecksItem } from './productionRecordPageDtoDataItemChecksItem';
 import type { ProductionRecordPageDtoDataItemClient } from './productionRecordPageDtoDataItemClient';
 import type { ProductionRecordPageDtoDataItemDeadline } from './productionRecordPageDtoDataItemDeadline';
 import type { ProductionRecordPageDtoDataItemPo } from './productionRecordPageDtoDataItemPo';
 import type { ProductionRecordPageDtoDataItemPoItem } from './productionRecordPageDtoDataItemPoItem';
 import type { ProductionRecordPageDtoDataItemProduct } from './productionRecordPageDtoDataItemProduct';
+import type { ProductionRecordPageDtoDataItemQuantities } from './productionRecordPageDtoDataItemQuantities';
 import type { ProductionRecordPageDtoDataItemReadiness } from './productionRecordPageDtoDataItemReadiness';
 import type { ProductionRecordPageDtoDataItemStatus } from './productionRecordPageDtoDataItemStatus';
 import type { ProductionRecordPageDtoDataItemSummary } from './productionRecordPageDtoDataItemSummary';
@@ -35,6 +37,8 @@ export type ProductionRecordPageDtoDataItem = {
   product: ProductionRecordPageDtoDataItemProduct;
   checks: ProductionRecordPageDtoDataItemChecksItem[];
   summary: ProductionRecordPageDtoDataItemSummary;
+  batches: ProductionRecordPageDtoDataItemBatchesItem[];
+  quantities: ProductionRecordPageDtoDataItemQuantities;
   /** @nullable */
   packagingIssue: string | null;
   /** @nullable */

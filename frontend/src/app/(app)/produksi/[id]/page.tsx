@@ -17,14 +17,16 @@ import { TransitionActions } from "@/components/app/transition-actions";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { CreateBatchDialog } from "@/features/production/batch-dialogs";
 import { ReadinessCheckDialog } from "@/features/production/readiness-dialogs";
 import {
   useProductionAvailableTransitions, useProductionGet, useProductionRefresh, useProductionSetReadiness, useProductionTransition,
 } from "@/lib/api/generated/endpoints/production/production";
 import type { ProductionRecordDtoChecksItem } from "@/lib/api/generated/model";
 import { Can } from "@/lib/auth/session";
+import { useRouter } from "next/navigation";
 import { formatDate, formatQty } from "@/lib/format";
-import { poType, productionActionLabel, productionStatus } from "@/lib/format/status";
+import { batchStatus, poType, productionActionLabel, productionStatus } from "@/lib/format/status";
 import { invalidateProduction } from "@/lib/query-keys";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -41,6 +43,8 @@ export default function ProductionDetailPage({ params }: { params: Promise<{ id:
   const setReadiness = useProductionSetReadiness();
   const [dialog, setDialog] = useState<ProductionRecordDtoChecksItem | null>(null);
   const [error, setError] = useState<unknown>(null);
+  const [newBatch, setNewBatch] = useState(false);
+  const router = useRouter();
   if (detail.isPending) return <PageSkeleton />;
   const r = detail.data?.data;
   if (detail.isError || !r) return <ErrorState error={detail.error} onRetry={() => detail.refetch()} />;
@@ -71,6 +75,7 @@ export default function ProductionDetailPage({ params }: { params: Promise<{ id:
           </div>
         }
       />
+      {newBatch && <CreateBatchDialog recordId={id} onClose={() => setNewBatch(false)} onCreated={(bid) => router.push(`/produksi/batch/${bid}`)} />}
       {dialog && <ReadinessCheckDialog recordId={id} check={dialog} onClose={() => setDialog(null)} />}
       <dl className="mb-4 grid grid-cols-2 gap-3 rounded-lg border p-4 md:grid-cols-4">
         <Field label="PO"><Link className="underline-offset-2 hover:underline" href={`/po/${r.po.id}`}>{r.po.poNo}</Link> <span className="text-xs font-normal text-muted-foreground">{poType[r.po.poType as keyof typeof poType] ?? r.po.poType}</span></Field>
@@ -90,6 +95,7 @@ export default function ProductionDetailPage({ params }: { params: Promise<{ id:
       <Tabs defaultValue="checklist">
         <TabsList>
           <TabsTrigger value="checklist">Checklist ({r.summary.met}/{r.summary.required})</TabsTrigger>
+          <TabsTrigger value="batch">Batch ({r.batches.length})</TabsTrigger>
           <TabsTrigger value="dokumen">Dokumen</TabsTrigger>
           <TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
@@ -114,6 +120,27 @@ export default function ProductionDetailPage({ params }: { params: Promise<{ id:
                       : <Button size="sm" variant="outline" onClick={() => { setError(null); setDialog(c); }}>Catat terpenuhi</Button>}
                   </Can>
                 )}
+              </li>
+            ))}
+          </ul>
+        </TabsContent>
+        <TabsContent value="batch" className="space-y-3 pt-4">
+          <dl className="grid grid-cols-2 gap-3 rounded-lg border p-4 md:grid-cols-4">
+            <Field label="Qty PO">{formatQty(r.quantities.ordered, r.poItem.uom)}</Field>
+            <Field label="Qty direncanakan">{formatQty(r.quantities.planned, r.poItem.uom)}</Field>
+            <Field label="Qty aktual (selesai)">{formatQty(r.quantities.actual, r.poItem.uom)}</Field>
+            <Field label="Selisih">{r.quantities.shortage !== "0" ? `Kurang ${r.quantities.shortage}` : r.quantities.excess !== "0" ? `Lebih ${r.quantities.excess}` : "Sesuai"}</Field>
+          </dl>
+          {(r.status === "siap" || r.status === "produksi") && (
+            <Can I="create" a="ProductionBatch"><Button size="sm" onClick={() => setNewBatch(true)}>Tambah Batch</Button></Can>
+          )}
+          {r.batches.length === 0 && <p className="text-sm text-muted-foreground">Belum ada Batch. Batch dapat dibuat setelah item siap produksi.</p>}
+          <ul className="space-y-2">
+            {r.batches.map((b) => (
+              <li key={b.id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3">
+                <Link className="font-medium underline-offset-2 hover:underline" href={`/produksi/batch/${b.id}`}>{b.batchNo}</Link>
+                <StatusBadge meta={batchStatus[b.status]} />
+                <span className="text-xs text-muted-foreground">Rencana {formatQty(b.qtyPlanned, r.poItem.uom)}{b.qtyActual ? ` · aktual ${formatQty(b.qtyActual, r.poItem.uom)}` : ""}{b.productionDate ? ` · ${formatDate(b.productionDate)}` : ""}</span>
               </li>
             ))}
           </ul>
