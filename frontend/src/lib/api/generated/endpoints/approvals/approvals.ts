@@ -5,16 +5,20 @@
  * OpenAPI spec version: 1.0
  */
 import {
+  useMutation,
   useQuery
 } from '@tanstack/react-query';
 import type {
   DataTag,
   DefinedInitialDataOptions,
   DefinedUseQueryResult,
+  MutationFunction,
   QueryClient,
   QueryFunction,
   QueryKey,
   UndefinedInitialDataOptions,
+  UseMutationOptions,
+  UseMutationResult,
   UseQueryOptions,
   UseQueryResult
 } from '@tanstack/react-query';
@@ -22,7 +26,11 @@ import type {
 import type {
   ApprovalRequestDetailDto,
   ApprovalRequestPageDto,
-  ApprovalsListParams
+  ApprovalWorkflowDto,
+  ApprovalWorkflowListDto,
+  ApprovalsListParams,
+  CreateApprovalWorkflowDto,
+  UpdateApprovalWorkflowDto
 } from '../../model';
 
 import { apiFetch } from '../../../fetcher';
@@ -30,6 +38,26 @@ import { apiFetch } from '../../../fetcher';
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
+
+const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
+  const seen = new Set<string>();
+  const layers: [string, string | readonly string[]][][] = [];
+  for (const source of sources.reverse()) {
+    if (!source) continue;
+    const entries = source instanceof Headers
+      ? source.entries()
+      : Symbol.iterator in source
+        ? Array.from(source as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string])
+        : Object.entries<string | number | boolean | bigint | readonly string[] | undefined>(source);
+    const layer: [string, string | readonly string[]][] = [];
+    for (const [name, value] of entries) {
+      if (value !== undefined && !seen.has(name.toLowerCase())) layer.push([name, typeof value === 'object' ? value : String(value)]);
+    }
+    for (const [name] of layer) seen.add(name.toLowerCase());
+    layers.push(layer);
+  }
+  return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
+};
 
 
 const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
@@ -264,3 +292,267 @@ export function useApprovalsGet<TData = Awaited<ReturnType<typeof approvalsGet>>
 
 
 
+export type approvalWorkflowsListResponse200 = {
+  data: ApprovalWorkflowListDto
+  status: 200
+}
+
+export type approvalWorkflowsListResponseSuccess = (approvalWorkflowsListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type approvalWorkflowsListResponse = (approvalWorkflowsListResponseSuccess)
+
+export const getApprovalWorkflowsListUrl = () => {
+
+
+
+
+  return `/api/v1/approval-workflows`
+}
+
+export const approvalWorkflowsList = async ( options?: Parameters<typeof apiFetch>[1]): Promise<approvalWorkflowsListResponse> => {
+
+  return apiFetch<approvalWorkflowsListResponse>(getApprovalWorkflowsListUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getApprovalWorkflowsListQueryKey = () => {
+    return [
+    `/api/v1/approval-workflows`
+    ] as const;
+    }
+
+
+export const getApprovalWorkflowsListQueryOptions = <TData = Awaited<ReturnType<typeof approvalWorkflowsList>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof approvalWorkflowsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getApprovalWorkflowsListQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof approvalWorkflowsList>>> = ({ signal }) => approvalWorkflowsList({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof approvalWorkflowsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ApprovalWorkflowsListQueryResult = NonNullable<Awaited<ReturnType<typeof approvalWorkflowsList>>>
+export type ApprovalWorkflowsListQueryError = unknown
+
+
+export function useApprovalWorkflowsList<TData = Awaited<ReturnType<typeof approvalWorkflowsList>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof approvalWorkflowsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof approvalWorkflowsList>>,
+          TError,
+          Awaited<ReturnType<typeof approvalWorkflowsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useApprovalWorkflowsList<TData = Awaited<ReturnType<typeof approvalWorkflowsList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof approvalWorkflowsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof approvalWorkflowsList>>,
+          TError,
+          Awaited<ReturnType<typeof approvalWorkflowsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useApprovalWorkflowsList<TData = Awaited<ReturnType<typeof approvalWorkflowsList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof approvalWorkflowsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useApprovalWorkflowsList<TData = Awaited<ReturnType<typeof approvalWorkflowsList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof approvalWorkflowsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getApprovalWorkflowsListQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type approvalWorkflowsCreateResponse201 = {
+  data: ApprovalWorkflowDto
+  status: 201
+}
+
+export type approvalWorkflowsCreateResponseSuccess = (approvalWorkflowsCreateResponse201) & {
+  headers: Headers;
+};
+;
+
+export type approvalWorkflowsCreateResponse = (approvalWorkflowsCreateResponseSuccess)
+
+export const getApprovalWorkflowsCreateUrl = () => {
+
+
+
+
+  return `/api/v1/approval-workflows`
+}
+
+export const approvalWorkflowsCreate = async (createApprovalWorkflowDto: CreateApprovalWorkflowDto, options?: Parameters<typeof apiFetch>[1]): Promise<approvalWorkflowsCreateResponse> => {
+
+  return apiFetch<approvalWorkflowsCreateResponse>(getApprovalWorkflowsCreateUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(createApprovalWorkflowDto)
+  }
+);}
+
+
+
+
+
+export const getApprovalWorkflowsCreateMutationKey = () => ['approvalWorkflowsCreate'] as const;
+
+export const getApprovalWorkflowsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approvalWorkflowsCreate>>, TError,ApprovalWorkflowsCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof approvalWorkflowsCreate>>, TError,ApprovalWorkflowsCreateMutationVariables, TContext> => {
+
+const mutationKey = getApprovalWorkflowsCreateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof approvalWorkflowsCreate>>, ApprovalWorkflowsCreateMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  approvalWorkflowsCreate(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ApprovalWorkflowsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof approvalWorkflowsCreate>>>
+    export type ApprovalWorkflowsCreateMutationBody = CreateApprovalWorkflowDto
+    export type ApprovalWorkflowsCreateMutationError = unknown
+    export type ApprovalWorkflowsCreateMutationVariables = {data: CreateApprovalWorkflowDto}
+
+    export const useApprovalWorkflowsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approvalWorkflowsCreate>>, TError,ApprovalWorkflowsCreateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof approvalWorkflowsCreate>>,
+        TError,
+        ApprovalWorkflowsCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getApprovalWorkflowsCreateMutationOptions(options), queryClient);
+    }
+    export type approvalWorkflowsUpdateResponse200 = {
+  data: ApprovalWorkflowDto
+  status: 200
+}
+
+export type approvalWorkflowsUpdateResponseSuccess = (approvalWorkflowsUpdateResponse200) & {
+  headers: Headers;
+};
+;
+
+export type approvalWorkflowsUpdateResponse = (approvalWorkflowsUpdateResponseSuccess)
+
+export const getApprovalWorkflowsUpdateUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/approval-workflows/${id}`
+}
+
+export const approvalWorkflowsUpdate = async (id: string,
+    updateApprovalWorkflowDto: UpdateApprovalWorkflowDto, options?: Parameters<typeof apiFetch>[1]): Promise<approvalWorkflowsUpdateResponse> => {
+
+  return apiFetch<approvalWorkflowsUpdateResponse>(getApprovalWorkflowsUpdateUrl(id),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateApprovalWorkflowDto)
+  }
+);}
+
+
+
+
+
+export const getApprovalWorkflowsUpdateMutationKey = () => ['approvalWorkflowsUpdate'] as const;
+
+export const getApprovalWorkflowsUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approvalWorkflowsUpdate>>, TError,ApprovalWorkflowsUpdateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof approvalWorkflowsUpdate>>, TError,ApprovalWorkflowsUpdateMutationVariables, TContext> => {
+
+const mutationKey = getApprovalWorkflowsUpdateMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof approvalWorkflowsUpdate>>, ApprovalWorkflowsUpdateMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  approvalWorkflowsUpdate(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ApprovalWorkflowsUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof approvalWorkflowsUpdate>>>
+    export type ApprovalWorkflowsUpdateMutationBody = UpdateApprovalWorkflowDto
+    export type ApprovalWorkflowsUpdateMutationError = unknown
+    export type ApprovalWorkflowsUpdateMutationVariables = {id: string;data: UpdateApprovalWorkflowDto}
+
+    export const useApprovalWorkflowsUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approvalWorkflowsUpdate>>, TError,ApprovalWorkflowsUpdateMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof approvalWorkflowsUpdate>>,
+        TError,
+        ApprovalWorkflowsUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getApprovalWorkflowsUpdateMutationOptions(options), queryClient);
+    }

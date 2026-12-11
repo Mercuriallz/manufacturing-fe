@@ -124,3 +124,109 @@ export const ApprovalsGetResponse = zod.object({
 }))
 })
 
+export const ApprovalWorkflowsListResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.string(),
+  "transactionType": zod.string(),
+  "minValue": zod.string().nullable(),
+  "maxValue": zod.string().nullable(),
+  "mode": zod.enum(['salah_satu', 'semua_berurutan']),
+  "isActive": zod.boolean(),
+  "steps": zod.array(zod.object({
+  "id": zod.string(),
+  "stepNo": zod.number(),
+  "stepKind": zod.enum(['periksa', 'setujui']),
+  "roleId": zod.string(),
+  "roleCode": zod.string(),
+  "roleName": zod.string()
+})),
+  "requestCount": zod.number()
+})),
+  "roles": zod.array(zod.object({
+  "id": zod.string(),
+  "code": zod.string(),
+  "name": zod.string()
+}))
+})
+
+export const approvalWorkflowsCreateBodyMinValueRegExp = new RegExp('^\\d{1,16}(\\.\\d{1,2})?$');
+export const approvalWorkflowsCreateBodyMaxValueRegExp = new RegExp('^\\d{1,16}(\\.\\d{1,2})?$');
+export const approvalWorkflowsCreateBodyIsActiveDefault = true;
+export const approvalWorkflowsCreateBodyStepsItemRoleIdRegExp = new RegExp('^\\d+$');
+export const approvalWorkflowsCreateBodyStepsMin = 1;
+export const approvalWorkflowsCreateBodyStepsMax = 10;
+
+
+
+export const ApprovalWorkflowsCreateBody = zod.object({
+  "transactionType": zod.enum(['agreement', 'po']),
+  "minValue": zod.string().regex(approvalWorkflowsCreateBodyMinValueRegExp).nullish(),
+  "maxValue": zod.string().regex(approvalWorkflowsCreateBodyMaxValueRegExp).nullish(),
+  "mode": zod.enum(['salah_satu', 'semua_berurutan']),
+  "isActive": zod.boolean().default(approvalWorkflowsCreateBodyIsActiveDefault),
+  "steps": zod.array(zod.object({
+  "stepKind": zod.enum(['periksa', 'setujui']),
+  "roleId": zod.string().regex(approvalWorkflowsCreateBodyStepsItemRoleIdRegExp)
+})).min(approvalWorkflowsCreateBodyStepsMin).max(approvalWorkflowsCreateBodyStepsMax)
+})
+
+export const ApprovalWorkflowsCreateResponse = zod.object({
+  "id": zod.string(),
+  "transactionType": zod.string(),
+  "minValue": zod.string().nullable(),
+  "maxValue": zod.string().nullable(),
+  "mode": zod.enum(['salah_satu', 'semua_berurutan']),
+  "isActive": zod.boolean(),
+  "steps": zod.array(zod.object({
+  "id": zod.string(),
+  "stepNo": zod.number(),
+  "stepKind": zod.enum(['periksa', 'setujui']),
+  "roleId": zod.string(),
+  "roleCode": zod.string(),
+  "roleName": zod.string()
+})),
+  "requestCount": zod.number()
+})
+
+export const ApprovalWorkflowsUpdateParams = zod.object({
+  "id": zod.string()
+})
+
+export const approvalWorkflowsUpdateBodyMinValueRegExp = new RegExp('^\\d{1,16}(\\.\\d{1,2})?$');
+export const approvalWorkflowsUpdateBodyMaxValueRegExp = new RegExp('^\\d{1,16}(\\.\\d{1,2})?$');
+export const approvalWorkflowsUpdateBodyIsActiveDefault = true;
+export const approvalWorkflowsUpdateBodyStepsItemRoleIdRegExp = new RegExp('^\\d+$');
+export const approvalWorkflowsUpdateBodyStepsMin = 1;
+export const approvalWorkflowsUpdateBodyStepsMax = 10;
+
+
+
+export const ApprovalWorkflowsUpdateBody = zod.object({
+  "minValue": zod.string().regex(approvalWorkflowsUpdateBodyMinValueRegExp).nullish(),
+  "maxValue": zod.string().regex(approvalWorkflowsUpdateBodyMaxValueRegExp).nullish(),
+  "mode": zod.enum(['salah_satu', 'semua_berurutan']),
+  "isActive": zod.boolean().default(approvalWorkflowsUpdateBodyIsActiveDefault),
+  "steps": zod.array(zod.object({
+  "stepKind": zod.enum(['periksa', 'setujui']),
+  "roleId": zod.string().regex(approvalWorkflowsUpdateBodyStepsItemRoleIdRegExp)
+})).min(approvalWorkflowsUpdateBodyStepsMin).max(approvalWorkflowsUpdateBodyStepsMax)
+})
+
+export const ApprovalWorkflowsUpdateResponse = zod.object({
+  "id": zod.string(),
+  "transactionType": zod.string(),
+  "minValue": zod.string().nullable(),
+  "maxValue": zod.string().nullable(),
+  "mode": zod.enum(['salah_satu', 'semua_berurutan']),
+  "isActive": zod.boolean(),
+  "steps": zod.array(zod.object({
+  "id": zod.string(),
+  "stepNo": zod.number(),
+  "stepKind": zod.enum(['periksa', 'setujui']),
+  "roleId": zod.string(),
+  "roleCode": zod.string(),
+  "roleName": zod.string()
+})),
+  "requestCount": zod.number()
+})
+
