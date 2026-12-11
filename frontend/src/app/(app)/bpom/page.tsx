@@ -6,6 +6,7 @@ import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ClientFilter } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -19,9 +20,9 @@ import { bpomStatus } from "@/lib/format/status";
 const STATUSES = Object.keys(bpomStatus) as BpomListStatus[];
 
 export default function BpomPage() {
-  const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
+  const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
   const [creating, setCreating] = useState(false);
-  const q = useBpomList({ page: f.page, pageSize: 20, q: f.q || undefined, status: (f.status || undefined) as BpomListStatus | undefined });
+  const q = useBpomList({ page: f.page, clientId: f.clientId || undefined, pageSize: 20, q: f.q || undefined, status: (f.status || undefined) as BpomListStatus | undefined });
   const rows = q.data?.data.data ?? [];
   const meta = q.data?.data.meta;
   const pages = meta ? Math.max(1, Math.ceil(meta.total / meta.pageSize)) : 1;
@@ -34,6 +35,7 @@ export default function BpomPage() {
       />
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <Input className="flex-1" placeholder="Cari produk atau nomor notifikasi" aria-label="Cari BPOM" value={f.q} onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />
+        <ClientFilter value={f.clientId} onChange={(v) => setF({ clientId: v || null, page: 1 })} />
         <select aria-label="Filter status" className="h-9 rounded-md border bg-background px-3 text-sm" value={f.status} onChange={(e) => setF({ status: e.target.value || null, page: 1 })}>
           <option value="">Semua status</option>
           {STATUSES.map((s) => <option key={s} value={s}>{bpomStatus[s].label}</option>)}

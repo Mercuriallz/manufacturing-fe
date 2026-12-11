@@ -422,6 +422,15 @@
             "schema": {
               "type": "number"
             }
+          },
+          {
+            "name": "inline",
+            "required": false,
+            "in": "query",
+            "description": "1 = tampilkan di browser (PDF/gambar); selain itu diunduh",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -2518,6 +2527,15 @@
           },
           {
             "name": "productId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "pattern": "^\\d+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "clientId",
             "required": false,
             "in": "query",
             "schema": {

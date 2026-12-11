@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ClientFilter } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -31,10 +32,7 @@ export default function ProductsPage() {
         actions={<Can I="create" a="Product"><Button render={<Link href="/produk/baru" />}><Plus /> Produk baru</Button></Can>} />
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <Input className="flex-1" placeholder="Cari nama atau kode produk" aria-label="Cari produk" value={f.q} onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />
-        <select aria-label="Filter klien" className="h-9 rounded-md border bg-background px-3 text-sm sm:max-w-64" value={f.clientId} onChange={(e) => setF({ clientId: e.target.value || null, page: 1 })}>
-          <option value="">Semua klien</option>
-          {clientList.map((c) => <option key={c.id} value={c.id}>{c.legalName}</option>)}
-        </select>
+        <ClientFilter value={f.clientId} onChange={(v) => setF({ clientId: v || null, page: 1 })} />
         <select aria-label="Filter status sampel" className="h-9 rounded-md border bg-background px-3 text-sm" value={f.status} onChange={(e) => setF({ status: e.target.value || null, page: 1 })}>
           <option value="">Semua status sampel</option>
           {STATUSES.map((s) => <option key={s} value={s}>{sampleStatus[s].label}</option>)}

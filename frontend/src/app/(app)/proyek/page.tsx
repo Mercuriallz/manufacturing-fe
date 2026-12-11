@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ClientFilter } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -16,8 +17,8 @@ import { intakeStatus, projectStatus } from "@/lib/format/status";
 const INTAKES = Object.keys(intakeStatus) as ProjectsListIntakeStatus[];
 
 export default function ProjectsPage() {
-  const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), intake: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
-  const q = useProjectsList({ page: f.page, pageSize: 20, q: f.q || undefined, intakeStatus: (f.intake || undefined) as ProjectsListIntakeStatus | undefined });
+  const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), intake: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
+  const q = useProjectsList({ page: f.page, clientId: f.clientId || undefined, pageSize: 20, q: f.q || undefined, intakeStatus: (f.intake || undefined) as ProjectsListIntakeStatus | undefined });
   const rows = q.data?.data.data ?? [];
   const meta = q.data?.data.meta;
   const pages = meta ? Math.max(1, Math.ceil(meta.total / meta.pageSize)) : 1;
@@ -27,6 +28,7 @@ export default function ProjectsPage() {
         actions={<Can I="create" a="Project"><Button render={<Link href="/proyek/baru" />}><Plus /> Proyek baru</Button></Can>} />
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <Input className="flex-1" placeholder="Cari nama atau kode proyek" aria-label="Cari proyek" value={f.q} onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />
+        <ClientFilter value={f.clientId} onChange={(v) => setF({ clientId: v || null, page: 1 })} />
         <select aria-label="Filter intake" className="h-9 rounded-md border bg-background px-3 text-sm" value={f.intake} onChange={(e) => setF({ intake: e.target.value || null, page: 1 })}>
           <option value="">Semua intake</option>
           {INTAKES.map((s) => <option key={s} value={s}>{intakeStatus[s].label}</option>)}

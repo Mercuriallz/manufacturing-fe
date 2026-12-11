@@ -203,6 +203,7 @@ export * from './documentPageDto';
 export * from './documentPageDtoDataItem';
 export * from './documentPageDtoDataItemStatus';
 export * from './documentPageDtoMeta';
+export * from './documentsDownloadParams';
 export * from './documentsListDocCategory';
 export * from './documentsListParams';
 export * from './documentsListStatus';

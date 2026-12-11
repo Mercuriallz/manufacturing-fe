@@ -6,6 +6,7 @@ import { useState } from "react";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ClientFilter } from "@/components/app/client-filter";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { StatusBadge } from "@/components/app/status-badge";
@@ -21,10 +22,10 @@ const TYPES = Object.keys(poType) as PurchaseOrdersListPoType[];
 const SELECT = "h-9 rounded-md border bg-background px-3 text-sm";
 
 export default function PoListPage() {
-  const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), type: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
+  const [f, setF] = useQueryStates({ q: parseAsString.withDefault(""), status: parseAsString.withDefault(""), type: parseAsString.withDefault(""), clientId: parseAsString.withDefault(""), page: parseAsInteger.withDefault(1) });
   const [creating, setCreating] = useState(false);
   const q = usePurchaseOrdersList({
-    page: f.page, pageSize: 20, q: f.q || undefined,
+    page: f.page, pageSize: 20, clientId: f.clientId || undefined, q: f.q || undefined,
     status: (f.status || undefined) as PurchaseOrdersListStatus | undefined,
     poType: (f.type || undefined) as PurchaseOrdersListPoType | undefined,
   });
@@ -40,6 +41,7 @@ export default function PoListPage() {
       />
       <div className="mb-4 flex flex-col gap-2 sm:flex-row">
         <Input className="flex-1" placeholder="Cari nomor PO" aria-label="Cari PO" value={f.q} onChange={(e) => setF({ q: e.target.value || null, page: 1 })} />
+        <ClientFilter value={f.clientId} onChange={(v) => setF({ clientId: v || null, page: 1 })} />
         <select aria-label="Filter jenis" className={SELECT} value={f.type} onChange={(e) => setF({ type: e.target.value || null, page: 1 })}>
           <option value="">Semua jenis</option>
           {TYPES.map((t) => <option key={t} value={t}>{poType[t]}</option>)}

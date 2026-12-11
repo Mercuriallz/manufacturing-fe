@@ -23,6 +23,8 @@ export type BpomListParams = {
   q?: string;
   /** @pattern ^\d+$ */
   productId?: string;
+  /** @pattern ^\d+$ */
+  clientId?: string;
   status?: BpomListStatus;
   /** @pattern ^\d+$ */
   picUserId?: string;

@@ -302,5 +302,9 @@ export const DocumentsDownloadParams = zod.object({
   "v": zod.number()
 })
 
+export const DocumentsDownloadQueryParams = zod.object({
+  "inline": zod.string().optional().describe('1 = tampilkan di browser (PDF/gambar); selain itu diunduh')
+})
+
 export const DocumentsDownloadResponse = zod.unknown()
 

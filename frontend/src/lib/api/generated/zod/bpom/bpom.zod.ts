@@ -60,6 +60,7 @@ export const bpomListQueryPageSizeMax = 100;
 export const bpomListQueryQMax = 200;
 
 export const bpomListQueryProductIdRegExp = new RegExp('^\\d+$');
+export const bpomListQueryClientIdRegExp = new RegExp('^\\d+$');
 export const bpomListQueryPicUserIdRegExp = new RegExp('^\\d+$');
 
 
@@ -68,6 +69,7 @@ export const BpomListQueryParams = zod.object({
   "pageSize": zod.int().min(bpomListQueryPageSizeMin).max(bpomListQueryPageSizeMax).default(bpomListQueryPageSizeDefault),
   "q": zod.string().max(bpomListQueryQMax).optional(),
   "productId": zod.string().regex(bpomListQueryProductIdRegExp).optional(),
+  "clientId": zod.string().regex(bpomListQueryClientIdRegExp).optional(),
   "status": zod.enum(['persiapan', 'siap', 'diajukan', 'perbaikan', 'menunggu_dok', 'terbit', 'tidak_lanjut', 'khusus']).optional(),
   "picUserId": zod.string().regex(bpomListQueryPicUserIdRegExp).optional(),
   "active": zod.enum(['true', 'false']).optional(),

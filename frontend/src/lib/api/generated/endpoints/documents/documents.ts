@@ -29,6 +29,7 @@ import type {
   CreateVersionDto,
   DocumentDetailDto,
   DocumentPageDto,
+  DocumentsDownloadParams,
   DocumentsListParams,
   UploadUrlDto,
   UploadUrlResponseDto
@@ -624,18 +625,27 @@ export type documentsDownloadResponseSuccess = (documentsDownloadResponse200) & 
 export type documentsDownloadResponse = (documentsDownloadResponseSuccess)
 
 export const getDocumentsDownloadUrl = (id: string,
-    v: number,) => {
+    v: number,
+    params?: DocumentsDownloadParams,) => {
+  const normalizedParams = new URLSearchParams();
 
+  Object.entries(params || {}).forEach(([key, value]) => {
 
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
 
+  const stringifiedParams = normalizedParams.toString();
 
-  return `/api/v1/documents/${id}/versions/${v}/download`
+  return stringifiedParams.length > 0 ? `/api/v1/documents/${id}/versions/${v}/download?${stringifiedParams}` : `/api/v1/documents/${id}/versions/${v}/download`
 }
 
 export const documentsDownload = async (id: string,
-    v: number, options?: Parameters<typeof apiFetch>[1]): Promise<documentsDownloadResponse> => {
+    v: number,
+    params?: DocumentsDownloadParams, options?: Parameters<typeof apiFetch>[1]): Promise<documentsDownloadResponse> => {
 
-  return apiFetch<documentsDownloadResponse>(getDocumentsDownloadUrl(id,v),
+  return apiFetch<documentsDownloadResponse>(getDocumentsDownloadUrl(id,v,params),
   {
     ...options,
     method: 'GET'
@@ -649,24 +659,26 @@ export const documentsDownload = async (id: string,
 
 
 export const getDocumentsDownloadQueryKey = (id: string,
-    v: number,) => {
+    v: number,
+    params?: DocumentsDownloadParams,) => {
     return [
-    `/api/v1/documents/${id}/versions/${v}/download`
+    `/api/v1/documents/${id}/versions/${v}/download`, ...(params ? [params] : [])
     ] as const;
     }
 
 
 export const getDocumentsDownloadQueryOptions = <TData = Awaited<ReturnType<typeof documentsDownload>>, TError = unknown>(id: string,
-    v: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+    v: number,
+    params?: DocumentsDownloadParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
 ) => {
 
 const {query: queryOptions, request: requestOptions} = options ?? {};
 
-  const queryKey =  queryOptions?.queryKey ?? getDocumentsDownloadQueryKey(id,v);
+  const queryKey =  queryOptions?.queryKey ?? getDocumentsDownloadQueryKey(id,v,params);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof documentsDownload>>> = ({ signal }) => documentsDownload(id,v, { signal, ...requestOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof documentsDownload>>> = ({ signal }) => documentsDownload(id,v,params, { signal, ...requestOptions });
 
 
 
@@ -681,7 +693,8 @@ export type DocumentsDownloadQueryError = unknown
 
 export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documentsDownload>>, TError = unknown>(
  id: string,
-    v: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>> & Pick<
+    v: number,
+    params: undefined |  DocumentsDownloadParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof documentsDownload>>,
           TError,
@@ -692,7 +705,8 @@ export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documents
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documentsDownload>>, TError = unknown>(
  id: string,
-    v: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>> & Pick<
+    v: number,
+    params?: DocumentsDownloadParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof documentsDownload>>,
           TError,
@@ -703,16 +717,18 @@ export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documents
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documentsDownload>>, TError = unknown>(
  id: string,
-    v: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+    v: number,
+    params?: DocumentsDownloadParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useDocumentsDownload<TData = Awaited<ReturnType<typeof documentsDownload>>, TError = unknown>(
  id: string,
-    v: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+    v: number,
+    params?: DocumentsDownloadParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof documentsDownload>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
-  const queryOptions = getDocumentsDownloadQueryOptions(id,v,options)
+  const queryOptions = getDocumentsDownloadQueryOptions(id,v,params,options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
 
