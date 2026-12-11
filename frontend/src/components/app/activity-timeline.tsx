@@ -30,6 +30,8 @@ const ACTION_LABEL: Record<string, string> = {
   "agreement.updated": "Perjanjian diubah",
   "agreement.clause_added": "Klausul ditambahkan",
   "agreement.amended": "Addendum ditambahkan",
+  "deposit.commitment_completed": "Penyelesaian komitmen dicatat",
+  "deposit.refund_transfer_recorded": "Transfer pengembalian dicatat",
   "user.created": "Pengguna dibuat",
   "user.roles_changed": "Peran pengguna diubah",
   "role.permissions_changed": "Hak akses peran diubah",

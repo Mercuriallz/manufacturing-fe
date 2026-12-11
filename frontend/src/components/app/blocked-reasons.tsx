@@ -10,6 +10,10 @@ const REF_ROUTE: Record<string, string> = {
   projects: "/proyek",
   agreements: "/perjanjian",
   tasks: "/tugas",
+  purchase_orders: "/po",
+  invoices: "/keuangan/invoice",
+  invoice_requests: "/keuangan/permintaan",
+  deposits: "/keuangan/deposit",
 };
 const refHref = (r?: ApiReason["ref"]) => (r && REF_ROUTE[r.type] ? `${REF_ROUTE[r.type]}/${r.id}` : undefined);
 
@@ -36,6 +40,14 @@ export function ReasonList({ reasons }: { reasons: ApiReason[] }) {
 
 /** Alasan 422 (`reasons[]`) dari aturan bisnis. Pesan sudah berbahasa Indonesia dari backend. */
 export function BlockedReasons({ error }: { error: unknown }) {
+  // Kesalahan biasa (mis. validasi isian di dialog) tetap ditampilkan, bukan hilang diam-diam.
+  if (error instanceof Error && !(error instanceof ApiError))
+    return (
+      <Alert variant="destructive" role="alert">
+        <ShieldAlert />
+        <AlertTitle>{error.message}</AlertTitle>
+      </Alert>
+    );
   if (!(error instanceof ApiError)) return null;
   return (
     <Alert variant="destructive" role="alert">

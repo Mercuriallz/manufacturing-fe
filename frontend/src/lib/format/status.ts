@@ -10,6 +10,7 @@ import type {
   ApprovalRequestDetailDtoStatus,
   BpomDtoStatus,
   DeadlineDtoStatus,
+  DepositDtoStatus,
   PoDetailDtoStatus,
   PoDetailDtoPoType,
   PoItemDtoStatus,
@@ -104,6 +105,16 @@ export const entityTypeLabel: Record<string, string> = {
 
 /** Nama aksi transisi untuk tombol (kode aksi dari backend → teks Indonesia). Aksi tak dikenal ditampilkan apa adanya. */
 export const actionLabel: Record<string, string> = {
+  hold: "Tahan Deposit",
+  legal_check: "Pemeriksaan Legal selesai",
+  reject_check: "Pemeriksaan tidak lolos",
+  decide_forfeit: "Putuskan: hak perusahaan",
+  decide_other: "Putuskan: penyelesaian lain",
+  decide_refund: "Putuskan: dikembalikan",
+  reject_decision: "Keputusan ditolak",
+  approve_refund: "Pengembalian disetujui",
+  reject_refund: "Pengembalian ditolak",
+  refund: "Ditandai dikembalikan",
   activate: "Aktifkan",
   deactivate: "Nonaktifkan",
   terminate: "Akhiri hubungan",
@@ -257,4 +268,30 @@ export const financeActionLabel: Record<string, string> = {
   cancel: "Batalkan invoice",
   verify: "Verifikasi",
   reject: "Tolak",
+};
+
+export const depositStatus: Record<DepositDtoStatus, StatusMeta> = {
+  ditagih: { label: "Ditagih", tone: "waiting" },
+  diterima: { label: "Diterima", tone: "progress" },
+  ditahan: { label: "Ditahan", tone: "progress" },
+  dalam_pemeriksaan: { label: "Dalam pemeriksaan", tone: "waiting" },
+  siap_kembali: { label: "Siap dikembalikan", tone: "waiting" },
+  dikembalikan: { label: "Dikembalikan", tone: "success" },
+  hak_perusahaan: { label: "Hak perusahaan", tone: "stopped" },
+  penyelesaian_lain: { label: "Penyelesaian lain", tone: "neutral" },
+};
+
+export const depositActionLabel: Record<string, string> = {
+  hold: "Tahan Deposit",
+  mark_ready: "Tandai siap dikembalikan",
+  start_review: "Mulai pemeriksaan (PO batal)",
+  legal_check: "Pemeriksaan Legal selesai",
+  reject_check: "Kembalikan: pemeriksaan tidak lolos",
+  decide_forfeit: "Putuskan: hak perusahaan",
+  decide_other: "Putuskan: penyelesaian lain",
+  decide_refund: "Putuskan: dikembalikan",
+  reject_decision: "Tolak, kembali ditahan",
+  approve_refund: "Setujui pengembalian",
+  reject_refund: "Tolak pengembalian",
+  refund: "Tandai sudah dikembalikan",
 };

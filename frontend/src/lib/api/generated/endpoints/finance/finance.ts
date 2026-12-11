@@ -28,6 +28,9 @@ import type {
   CreateInvoiceDto,
   CreateInvoiceRequestDto,
   CreatePaymentDto,
+  DepositDto,
+  DepositPageDto,
+  DepositsListParams,
   InvoiceDto,
   InvoicePageDto,
   InvoiceRequestDto,
@@ -37,6 +40,8 @@ import type {
   PaymentDto,
   PaymentPageDto,
   PaymentsListParams,
+  RecordTransferDto,
+  SetCommitmentDto,
   TransitionDto,
   TransitionResultDto,
   UpdateInvoiceRequestDto,
@@ -1687,4 +1692,566 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
         TContext
       > => {
       return useMutation(getPaymentsTransitionMutationOptions(options), queryClient);
+    }
+    export type depositsListResponse200 = {
+  data: DepositPageDto
+  status: 200
+}
+
+export type depositsListResponseSuccess = (depositsListResponse200) & {
+  headers: Headers;
+};
+;
+
+export type depositsListResponse = (depositsListResponseSuccess)
+
+export const getDepositsListUrl = (params?: DepositsListParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `/api/v1/deposits?${stringifiedParams}` : `/api/v1/deposits`
+}
+
+export const depositsList = async (params?: DepositsListParams, options?: Parameters<typeof apiFetch>[1]): Promise<depositsListResponse> => {
+
+  return apiFetch<depositsListResponse>(getDepositsListUrl(params),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDepositsListQueryKey = (params?: DepositsListParams,) => {
+    return [
+    `/api/v1/deposits`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getDepositsListQueryOptions = <TData = Awaited<ReturnType<typeof depositsList>>, TError = unknown>(params?: DepositsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDepositsListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof depositsList>>> = ({ signal }) => depositsList(params, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof depositsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DepositsListQueryResult = NonNullable<Awaited<ReturnType<typeof depositsList>>>
+export type DepositsListQueryError = unknown
+
+
+export function useDepositsList<TData = Awaited<ReturnType<typeof depositsList>>, TError = unknown>(
+ params: undefined |  DepositsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof depositsList>>,
+          TError,
+          Awaited<ReturnType<typeof depositsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsList<TData = Awaited<ReturnType<typeof depositsList>>, TError = unknown>(
+ params?: DepositsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof depositsList>>,
+          TError,
+          Awaited<ReturnType<typeof depositsList>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsList<TData = Awaited<ReturnType<typeof depositsList>>, TError = unknown>(
+ params?: DepositsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsList<TData = Awaited<ReturnType<typeof depositsList>>, TError = unknown>(
+ params?: DepositsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsList>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDepositsListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type depositsGetResponse200 = {
+  data: DepositDto
+  status: 200
+}
+
+export type depositsGetResponseSuccess = (depositsGetResponse200) & {
+  headers: Headers;
+};
+;
+
+export type depositsGetResponse = (depositsGetResponseSuccess)
+
+export const getDepositsGetUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/deposits/${id}`
+}
+
+export const depositsGet = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<depositsGetResponse> => {
+
+  return apiFetch<depositsGetResponse>(getDepositsGetUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDepositsGetQueryKey = (id: string,) => {
+    return [
+    `/api/v1/deposits/${id}`
+    ] as const;
+    }
+
+
+export const getDepositsGetQueryOptions = <TData = Awaited<ReturnType<typeof depositsGet>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDepositsGetQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof depositsGet>>> = ({ signal }) => depositsGet(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof depositsGet>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DepositsGetQueryResult = NonNullable<Awaited<ReturnType<typeof depositsGet>>>
+export type DepositsGetQueryError = unknown
+
+
+export function useDepositsGet<TData = Awaited<ReturnType<typeof depositsGet>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsGet>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof depositsGet>>,
+          TError,
+          Awaited<ReturnType<typeof depositsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsGet<TData = Awaited<ReturnType<typeof depositsGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsGet>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof depositsGet>>,
+          TError,
+          Awaited<ReturnType<typeof depositsGet>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsGet<TData = Awaited<ReturnType<typeof depositsGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsGet<TData = Awaited<ReturnType<typeof depositsGet>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDepositsGetQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type depositsSetCommitmentResponse200 = {
+  data: DepositDto
+  status: 200
+}
+
+export type depositsSetCommitmentResponseSuccess = (depositsSetCommitmentResponse200) & {
+  headers: Headers;
+};
+;
+
+export type depositsSetCommitmentResponse = (depositsSetCommitmentResponseSuccess)
+
+export const getDepositsSetCommitmentUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/deposits/${id}/commitment`
+}
+
+export const depositsSetCommitment = async (id: string,
+    setCommitmentDto: SetCommitmentDto, options?: Parameters<typeof apiFetch>[1]): Promise<depositsSetCommitmentResponse> => {
+
+  return apiFetch<depositsSetCommitmentResponse>(getDepositsSetCommitmentUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(setCommitmentDto)
+  }
+);}
+
+
+
+
+
+export const getDepositsSetCommitmentMutationKey = () => ['depositsSetCommitment'] as const;
+
+export const getDepositsSetCommitmentMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof depositsSetCommitment>>, TError,DepositsSetCommitmentMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof depositsSetCommitment>>, TError,DepositsSetCommitmentMutationVariables, TContext> => {
+
+const mutationKey = getDepositsSetCommitmentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof depositsSetCommitment>>, DepositsSetCommitmentMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  depositsSetCommitment(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DepositsSetCommitmentMutationResult = NonNullable<Awaited<ReturnType<typeof depositsSetCommitment>>>
+    export type DepositsSetCommitmentMutationBody = SetCommitmentDto
+    export type DepositsSetCommitmentMutationError = unknown
+    export type DepositsSetCommitmentMutationVariables = {id: string;data: SetCommitmentDto}
+
+    export const useDepositsSetCommitment = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof depositsSetCommitment>>, TError,DepositsSetCommitmentMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof depositsSetCommitment>>,
+        TError,
+        DepositsSetCommitmentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDepositsSetCommitmentMutationOptions(options), queryClient);
+    }
+    export type depositsRecordTransferResponse201 = {
+  data: void
+  status: 201
+}
+
+export type depositsRecordTransferResponseSuccess = (depositsRecordTransferResponse201) & {
+  headers: Headers;
+};
+;
+
+export type depositsRecordTransferResponse = (depositsRecordTransferResponseSuccess)
+
+export const getDepositsRecordTransferUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/deposits/${id}/transfers`
+}
+
+export const depositsRecordTransfer = async (id: string,
+    recordTransferDto: RecordTransferDto, options?: Parameters<typeof apiFetch>[1]): Promise<depositsRecordTransferResponse> => {
+
+  return apiFetch<depositsRecordTransferResponse>(getDepositsRecordTransferUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(recordTransferDto)
+  }
+);}
+
+
+
+
+
+export const getDepositsRecordTransferMutationKey = () => ['depositsRecordTransfer'] as const;
+
+export const getDepositsRecordTransferMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof depositsRecordTransfer>>, TError,DepositsRecordTransferMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof depositsRecordTransfer>>, TError,DepositsRecordTransferMutationVariables, TContext> => {
+
+const mutationKey = getDepositsRecordTransferMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof depositsRecordTransfer>>, DepositsRecordTransferMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  depositsRecordTransfer(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DepositsRecordTransferMutationResult = NonNullable<Awaited<ReturnType<typeof depositsRecordTransfer>>>
+    export type DepositsRecordTransferMutationBody = RecordTransferDto
+    export type DepositsRecordTransferMutationError = unknown
+    export type DepositsRecordTransferMutationVariables = {id: string;data: RecordTransferDto}
+
+    export const useDepositsRecordTransfer = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof depositsRecordTransfer>>, TError,DepositsRecordTransferMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof depositsRecordTransfer>>,
+        TError,
+        DepositsRecordTransferMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDepositsRecordTransferMutationOptions(options), queryClient);
+    }
+    export type depositsAvailableTransitionsResponse200 = {
+  data: AvailableTransitionsDto
+  status: 200
+}
+
+export type depositsAvailableTransitionsResponseSuccess = (depositsAvailableTransitionsResponse200) & {
+  headers: Headers;
+};
+;
+
+export type depositsAvailableTransitionsResponse = (depositsAvailableTransitionsResponseSuccess)
+
+export const getDepositsAvailableTransitionsUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/deposits/${id}/available-transitions`
+}
+
+export const depositsAvailableTransitions = async (id: string, options?: Parameters<typeof apiFetch>[1]): Promise<depositsAvailableTransitionsResponse> => {
+
+  return apiFetch<depositsAvailableTransitionsResponse>(getDepositsAvailableTransitionsUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getDepositsAvailableTransitionsQueryKey = (id: string,) => {
+    return [
+    `/api/v1/deposits/${id}/available-transitions`
+    ] as const;
+    }
+
+
+export const getDepositsAvailableTransitionsQueryOptions = <TData = Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getDepositsAvailableTransitionsQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof depositsAvailableTransitions>>> = ({ signal }) => depositsAvailableTransitions(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type DepositsAvailableTransitionsQueryResult = NonNullable<Awaited<ReturnType<typeof depositsAvailableTransitions>>>
+export type DepositsAvailableTransitionsQueryError = unknown
+
+
+export function useDepositsAvailableTransitions<TData = Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError = unknown>(
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof depositsAvailableTransitions>>,
+          TError,
+          Awaited<ReturnType<typeof depositsAvailableTransitions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsAvailableTransitions<TData = Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof depositsAvailableTransitions>>,
+          TError,
+          Awaited<ReturnType<typeof depositsAvailableTransitions>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsAvailableTransitions<TData = Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useDepositsAvailableTransitions<TData = Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError = unknown>(
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof depositsAvailableTransitions>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getDepositsAvailableTransitionsQueryOptions(id,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export type depositsTransitionResponse200 = {
+  data: TransitionResultDto
+  status: 200
+}
+
+export type depositsTransitionResponseSuccess = (depositsTransitionResponse200) & {
+  headers: Headers;
+};
+;
+
+export type depositsTransitionResponse = (depositsTransitionResponseSuccess)
+
+export const getDepositsTransitionUrl = (id: string,) => {
+
+
+
+
+  return `/api/v1/deposits/${id}/transitions`
+}
+
+export const depositsTransition = async (id: string,
+    transitionDto: TransitionDto, options?: Parameters<typeof apiFetch>[1]): Promise<depositsTransitionResponse> => {
+
+  return apiFetch<depositsTransitionResponse>(getDepositsTransitionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(transitionDto)
+  }
+);}
+
+
+
+
+
+export const getDepositsTransitionMutationKey = () => ['depositsTransition'] as const;
+
+export const getDepositsTransitionMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof depositsTransition>>, TError,DepositsTransitionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof depositsTransition>>, TError,DepositsTransitionMutationVariables, TContext> => {
+
+const mutationKey = getDepositsTransitionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof depositsTransition>>, DepositsTransitionMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  depositsTransition(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DepositsTransitionMutationResult = NonNullable<Awaited<ReturnType<typeof depositsTransition>>>
+    export type DepositsTransitionMutationBody = TransitionDto
+    export type DepositsTransitionMutationError = unknown
+    export type DepositsTransitionMutationVariables = {id: string;data: TransitionDto}
+
+    export const useDepositsTransition = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof depositsTransition>>, TError,DepositsTransitionMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof depositsTransition>>,
+        TError,
+        DepositsTransitionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDepositsTransitionMutationOptions(options), queryClient);
     }

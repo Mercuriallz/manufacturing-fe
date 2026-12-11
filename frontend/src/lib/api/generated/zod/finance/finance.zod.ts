@@ -636,3 +636,300 @@ export const PaymentsTransitionResponse = zod.object({
   "entity": zod.unknown()
 })
 
+export const depositsListQueryPageDefault = 1;
+export const depositsListQueryPageMin = 1;
+export const depositsListQueryPageMax = 9007199254740991;
+
+export const depositsListQueryPageSizeDefault = 25;
+export const depositsListQueryPageSizeMin = 1;
+export const depositsListQueryPageSizeMax = 100;
+
+export const depositsListQueryQMax = 200;
+
+export const depositsListQueryMasterPoIdRegExp = new RegExp('^\\d+$');
+export const depositsListQueryClientIdRegExp = new RegExp('^\\d+$');
+
+
+export const DepositsListQueryParams = zod.object({
+  "page": zod.int().min(depositsListQueryPageMin).max(depositsListQueryPageMax).default(depositsListQueryPageDefault),
+  "pageSize": zod.int().min(depositsListQueryPageSizeMin).max(depositsListQueryPageSizeMax).default(depositsListQueryPageSizeDefault),
+  "q": zod.string().max(depositsListQueryQMax).optional(),
+  "status": zod.enum(['ditagih', 'diterima', 'ditahan', 'dalam_pemeriksaan', 'siap_kembali', 'dikembalikan', 'hak_perusahaan', 'penyelesaian_lain']).optional(),
+  "masterPoId": zod.string().regex(depositsListQueryMasterPoIdRegExp).optional(),
+  "clientId": zod.string().regex(depositsListQueryClientIdRegExp).optional(),
+  "refundOverdue": zod.enum(['true', 'false']).optional()
+})
+
+export const depositsListResponseDataItemApprovalCurrentStepMin = -9007199254740991;
+export const depositsListResponseDataItemApprovalCurrentStepMax = 9007199254740991;
+
+export const depositsListResponseDataItemSettlementUnpaidInvoiceCountMin = -9007199254740991;
+export const depositsListResponseDataItemSettlementUnpaidInvoiceCountMax = 9007199254740991;
+
+export const depositsListResponseDataItemSettlementOpenRequestCountMin = -9007199254740991;
+export const depositsListResponseDataItemSettlementOpenRequestCountMax = 9007199254740991;
+
+export const depositsListResponseMetaPageMin = -9007199254740991;
+export const depositsListResponseMetaPageMax = 9007199254740991;
+
+export const depositsListResponseMetaPageSizeMin = -9007199254740991;
+export const depositsListResponseMetaPageSizeMax = 9007199254740991;
+
+export const depositsListResponseMetaTotalMin = -9007199254740991;
+export const depositsListResponseMetaTotalMax = 9007199254740991;
+
+
+
+export const DepositsListResponse = zod.object({
+  "data": zod.array(zod.object({
+  "id": zod.string(),
+  "masterPoId": zod.string(),
+  "invoiceId": zod.string().nullable(),
+  "amount": zod.string(),
+  "receivedDate": zod.string().nullable(),
+  "status": zod.enum(['ditagih', 'diterima', 'ditahan', 'dalam_pemeriksaan', 'siap_kembali', 'dikembalikan', 'hak_perusahaan', 'penyelesaian_lain']),
+  "commitmentCompletedDate": zod.string().nullable(),
+  "refundDueDate": zod.string().nullable(),
+  "decisionApprovalId": zod.string().nullable(),
+  "isRefundOverdue": zod.boolean(),
+  "masterPo": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "invoice": zod.object({
+  "id": zod.string(),
+  "invoiceNo": zod.string(),
+  "status": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(depositsListResponseDataItemApprovalCurrentStepMin).max(depositsListResponseDataItemApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transfers": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "settlement": zod.object({
+  "commitmentCompleted": zod.boolean(),
+  "unpaidInvoiceCount": zod.int().min(depositsListResponseDataItemSettlementUnpaidInvoiceCountMin).max(depositsListResponseDataItemSettlementUnpaidInvoiceCountMax),
+  "openRequestCount": zod.int().min(depositsListResponseDataItemSettlementOpenRequestCountMin).max(depositsListResponseDataItemSettlementOpenRequestCountMax)
+}).optional(),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})),
+  "meta": zod.object({
+  "page": zod.int().min(depositsListResponseMetaPageMin).max(depositsListResponseMetaPageMax),
+  "pageSize": zod.int().min(depositsListResponseMetaPageSizeMin).max(depositsListResponseMetaPageSizeMax),
+  "total": zod.int().min(depositsListResponseMetaTotalMin).max(depositsListResponseMetaTotalMax)
+})
+})
+
+export const DepositsGetParams = zod.object({
+  "id": zod.string()
+})
+
+export const depositsGetResponseApprovalCurrentStepMin = -9007199254740991;
+export const depositsGetResponseApprovalCurrentStepMax = 9007199254740991;
+
+export const depositsGetResponseSettlementUnpaidInvoiceCountMin = -9007199254740991;
+export const depositsGetResponseSettlementUnpaidInvoiceCountMax = 9007199254740991;
+
+export const depositsGetResponseSettlementOpenRequestCountMin = -9007199254740991;
+export const depositsGetResponseSettlementOpenRequestCountMax = 9007199254740991;
+
+
+
+export const DepositsGetResponse = zod.object({
+  "id": zod.string(),
+  "masterPoId": zod.string(),
+  "invoiceId": zod.string().nullable(),
+  "amount": zod.string(),
+  "receivedDate": zod.string().nullable(),
+  "status": zod.enum(['ditagih', 'diterima', 'ditahan', 'dalam_pemeriksaan', 'siap_kembali', 'dikembalikan', 'hak_perusahaan', 'penyelesaian_lain']),
+  "commitmentCompletedDate": zod.string().nullable(),
+  "refundDueDate": zod.string().nullable(),
+  "decisionApprovalId": zod.string().nullable(),
+  "isRefundOverdue": zod.boolean(),
+  "masterPo": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "invoice": zod.object({
+  "id": zod.string(),
+  "invoiceNo": zod.string(),
+  "status": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(depositsGetResponseApprovalCurrentStepMin).max(depositsGetResponseApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transfers": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "settlement": zod.object({
+  "commitmentCompleted": zod.boolean(),
+  "unpaidInvoiceCount": zod.int().min(depositsGetResponseSettlementUnpaidInvoiceCountMin).max(depositsGetResponseSettlementUnpaidInvoiceCountMax),
+  "openRequestCount": zod.int().min(depositsGetResponseSettlementOpenRequestCountMin).max(depositsGetResponseSettlementOpenRequestCountMax)
+}).optional(),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const DepositsSetCommitmentParams = zod.object({
+  "id": zod.string()
+})
+
+export const depositsSetCommitmentBodyCompletedDateRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$');
+
+
+export const DepositsSetCommitmentBody = zod.object({
+  "completedDate": zod.iso.date().regex(depositsSetCommitmentBodyCompletedDateRegExp)
+})
+
+export const depositsSetCommitmentResponseApprovalCurrentStepMin = -9007199254740991;
+export const depositsSetCommitmentResponseApprovalCurrentStepMax = 9007199254740991;
+
+export const depositsSetCommitmentResponseSettlementUnpaidInvoiceCountMin = -9007199254740991;
+export const depositsSetCommitmentResponseSettlementUnpaidInvoiceCountMax = 9007199254740991;
+
+export const depositsSetCommitmentResponseSettlementOpenRequestCountMin = -9007199254740991;
+export const depositsSetCommitmentResponseSettlementOpenRequestCountMax = 9007199254740991;
+
+
+
+export const DepositsSetCommitmentResponse = zod.object({
+  "id": zod.string(),
+  "masterPoId": zod.string(),
+  "invoiceId": zod.string().nullable(),
+  "amount": zod.string(),
+  "receivedDate": zod.string().nullable(),
+  "status": zod.enum(['ditagih', 'diterima', 'ditahan', 'dalam_pemeriksaan', 'siap_kembali', 'dikembalikan', 'hak_perusahaan', 'penyelesaian_lain']),
+  "commitmentCompletedDate": zod.string().nullable(),
+  "refundDueDate": zod.string().nullable(),
+  "decisionApprovalId": zod.string().nullable(),
+  "isRefundOverdue": zod.boolean(),
+  "masterPo": zod.object({
+  "id": zod.string(),
+  "poNo": zod.string(),
+  "status": zod.string(),
+  "clientId": zod.string()
+}),
+  "client": zod.object({
+  "id": zod.string(),
+  "legalName": zod.string()
+}),
+  "invoice": zod.object({
+  "id": zod.string(),
+  "invoiceNo": zod.string(),
+  "status": zod.string()
+}).nullable(),
+  "approval": zod.object({
+  "id": zod.string(),
+  "status": zod.string(),
+  "currentStep": zod.int().min(depositsSetCommitmentResponseApprovalCurrentStepMin).max(depositsSetCommitmentResponseApprovalCurrentStepMax).nullable()
+}).nullable(),
+  "transfers": zod.array(zod.object({
+  "id": zod.string(),
+  "txnType": zod.string(),
+  "amount": zod.string(),
+  "txnDate": zod.string(),
+  "proofDocId": zod.string().nullable()
+})),
+  "settlement": zod.object({
+  "commitmentCompleted": zod.boolean(),
+  "unpaidInvoiceCount": zod.int().min(depositsSetCommitmentResponseSettlementUnpaidInvoiceCountMin).max(depositsSetCommitmentResponseSettlementUnpaidInvoiceCountMax),
+  "openRequestCount": zod.int().min(depositsSetCommitmentResponseSettlementOpenRequestCountMin).max(depositsSetCommitmentResponseSettlementOpenRequestCountMax)
+}).optional(),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+
+export const DepositsRecordTransferParams = zod.object({
+  "id": zod.string()
+})
+
+export const depositsRecordTransferBodyTxnDateRegExp = new RegExp('^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$');
+export const depositsRecordTransferBodyProofDocIdRegExp = new RegExp('^\\d+$');
+
+
+export const DepositsRecordTransferBody = zod.object({
+  "txnDate": zod.iso.date().regex(depositsRecordTransferBodyTxnDateRegExp),
+  "proofDocId": zod.string().regex(depositsRecordTransferBodyProofDocIdRegExp)
+})
+
+export const DepositsRecordTransferResponse = zod.void()
+
+export const DepositsAvailableTransitionsParams = zod.object({
+  "id": zod.string()
+})
+
+export const DepositsAvailableTransitionsResponse = zod.object({
+  "status": zod.string(),
+  "transitions": zod.array(zod.object({
+  "action": zod.string(),
+  "to": zod.string(),
+  "allowed": zod.boolean(),
+  "reasons": zod.array(zod.object({
+  "code": zod.string(),
+  "message": zod.string(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+}).optional()
+}))
+}))
+})
+
+export const DepositsTransitionParams = zod.object({
+  "id": zod.string()
+})
+
+export const depositsTransitionBodyActionMin = 1;
+export const depositsTransitionBodyActionMax = 64;
+
+export const depositsTransitionBodyNoteMax = 2000;
+
+
+
+export const DepositsTransitionBody = zod.object({
+  "action": zod.string().min(depositsTransitionBodyActionMin).max(depositsTransitionBodyActionMax),
+  "note": zod.string().max(depositsTransitionBodyNoteMax).optional()
+})
+
+export const DepositsTransitionResponse = zod.object({
+  "id": zod.string(),
+  "from": zod.string(),
+  "to": zod.string(),
+  "entity": zod.unknown()
+})
+

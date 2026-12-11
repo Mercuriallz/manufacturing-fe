@@ -195,7 +195,7 @@ export default function PoDetailPage({ params }: { params: Promise<{ id: string 
           </TabsContent>
         )}
 
-        {canBill && <TabsContent value="tagihan" className="pt-4"><PoBilling poId={id} active={po.status === "aktif"} /></TabsContent>}
+        {canBill && <TabsContent value="tagihan" className="pt-4"><PoBilling poId={id} active={po.status === "aktif"} isMaster={po.poType === "induk"} /></TabsContent>}
 
         <TabsContent value="dokumen" className="pt-4">
           <DocumentList entityType="purchase_orders" entityId={id}
