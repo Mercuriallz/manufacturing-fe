@@ -317,6 +317,12 @@ export const dashboardOpsResponseCountsApprovalsWaitingMax = 9007199254740991;
 export const dashboardOpsResponseWorkloadItemOpenTasksMin = -9007199254740991;
 export const dashboardOpsResponseWorkloadItemOpenTasksMax = 9007199254740991;
 
+export const dashboardOpsResponseStockAlertsCriticalMin = -9007199254740991;
+export const dashboardOpsResponseStockAlertsCriticalMax = 9007199254740991;
+
+export const dashboardOpsResponseStockAlertsWarningMin = -9007199254740991;
+export const dashboardOpsResponseStockAlertsWarningMax = 9007199254740991;
+
 
 
 export const DashboardOpsResponse = zod.object({
@@ -345,6 +351,22 @@ export const DashboardOpsResponse = zod.object({
   "id": zod.string()
 })
 })),
+  "stockAlerts": zod.object({
+  "critical": zod.int().min(dashboardOpsResponseStockAlertsCriticalMin).max(dashboardOpsResponseStockAlertsCriticalMax),
+  "warning": zod.int().min(dashboardOpsResponseStockAlertsWarningMin).max(dashboardOpsResponseStockAlertsWarningMax),
+  "items": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+}),
+  "severity": zod.enum(['peringatan', 'kritis'])
+}))
+}),
   "waitingModules": zod.array(zod.string())
 })
 

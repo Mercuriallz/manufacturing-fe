@@ -1,11 +1,13 @@
 "use client";
 
-import { AlertTriangle, CalendarClock, ClipboardCheck, ClipboardList, FileSignature, FileText, FlaskConical, FolderKanban, Hourglass, PackageCheck, PackageSearch, ShieldCheck, UserPlus, Users } from "lucide-react";
+import { AlertTriangle, CalendarClock, ClipboardCheck, ClipboardList, FileSignature, FileText, FlaskConical, FolderKanban, Hourglass, Boxes, PackageCheck, PackageSearch, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useDashboardCs, useDashboardLegal, useDashboardOps } from "@/lib/api/generated/endpoints/dashboard/dashboard";
 import { formatDateTime } from "@/lib/format";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import { ItemList, Stat, WaitingModules } from "./dashboard-parts";
 
 const REFRESH = { query: { refetchInterval: 60_000 } };
@@ -81,7 +83,7 @@ export function OpsDashboard() {
   const q = useDashboardOps(REFRESH);
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, workload, notReadyProducts, waitingModules, generatedAt } = q.data.data;
+  const { counts: c, workload, notReadyProducts, stockAlerts, waitingModules, generatedAt } = q.data.data;
   return (
     <>
       <PageHeader title="Dashboard Operasional" description={`Kesiapan produk dan beban kerja tim · diperbarui ${formatDateTime(generatedAt)}`} />
@@ -92,8 +94,30 @@ export function OpsDashboard() {
         <Stat label="Tugas terbuka" value={c.openTasks} href="/tugas" icon={ClipboardList} />
         <Stat label="Tugas terlambat" value={c.overdueTasks} hint="Aktif setelah Deadline Engine (Fase 3)" href="/tugas?overdue=true" icon={AlertTriangle} tone="danger" />
         <Stat label="Menunggu keputusan saya" value={c.approvalsWaiting} href="/persetujuan" icon={ClipboardCheck} tone="waiting" />
+        <Stat label="Peringatan stok kritis" value={stockAlerts.critical} href="/persediaan" icon={Boxes} tone="danger" />
+        <Stat label="Peringatan stok lainnya" value={stockAlerts.warning} href="/persediaan" icon={Boxes} tone="waiting" />
       </section>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <section aria-label="Peringatan stok" className="min-w-0 lg:col-span-2">
+          <h2 className="mb-2 text-sm font-semibold">Peringatan stok</h2>
+          {stockAlerts.items.length === 0 ? (
+            <Card><CardHeader><CardTitle className="text-sm">Tidak ada peringatan stok</CardTitle><CardDescription>Stok di atas minimum dan tidak ada lot yang mendekati kedaluwarsa.</CardDescription></CardHeader></Card>
+          ) : (
+            <ul className="divide-y rounded-lg border">
+              {stockAlerts.items.map((it) => (
+                <li key={`${it.ref.type}-${it.ref.id}-${it.id}`}>
+                  <Link href={it.ref.type === "inventory_batches" ? `/persediaan/lot/${it.ref.id}` : "/persediaan"} className="flex items-center justify-between gap-3 p-3 hover:bg-muted/50">
+                    <span className="min-w-0 text-sm">{it.title}</span>
+                    <Badge variant={it.severity === "kritis" ? "destructive" : "secondary"}>{it.severity === "kritis" ? "Kritis" : "Peringatan"}</Badge>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {stockAlerts.critical + stockAlerts.warning > stockAlerts.items.length && (
+            <p className="mt-2 text-xs text-muted-foreground">Menampilkan {stockAlerts.items.length} dari {stockAlerts.critical + stockAlerts.warning} peringatan. <Link href="/persediaan" className="underline">Lihat semua</Link></p>
+          )}
+        </section>
         <ItemList title="Produk belum siap diproduksi" items={notReadyProducts} emptyText="Semua produk aktif sudah siap" />
         <section aria-label="Beban kerja PIC Teknis">
           <h2 className="mb-2 text-sm font-semibold">Beban kerja per PIC</h2>

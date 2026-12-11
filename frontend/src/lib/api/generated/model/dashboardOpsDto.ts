@@ -6,6 +6,7 @@
  */
 import type { DashboardOpsDtoCounts } from './dashboardOpsDtoCounts';
 import type { DashboardOpsDtoNotReadyProductsItem } from './dashboardOpsDtoNotReadyProductsItem';
+import type { DashboardOpsDtoStockAlerts } from './dashboardOpsDtoStockAlerts';
 import type { DashboardOpsDtoWorkloadItem } from './dashboardOpsDtoWorkloadItem';
 
 export interface DashboardOpsDto {
@@ -13,5 +14,6 @@ export interface DashboardOpsDto {
   counts: DashboardOpsDtoCounts;
   workload: DashboardOpsDtoWorkloadItem[];
   notReadyProducts: DashboardOpsDtoNotReadyProductsItem[];
+  stockAlerts: DashboardOpsDtoStockAlerts;
   waitingModules: string[];
 }
