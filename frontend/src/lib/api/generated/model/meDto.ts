@@ -9,4 +9,5 @@ import type { MeDtoUser } from './meDtoUser';
 export interface MeDto {
   user: MeDtoUser;
   abilities: unknown[];
+  menuModules: string[];
 }

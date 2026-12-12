@@ -33,6 +33,7 @@ export const AuthMeResponse = zod.object({
   "userKind": zod.string(),
   "roles": zod.array(zod.string())
 }),
-  "abilities": zod.array(zod.unknown())
+  "abilities": zod.array(zod.unknown()),
+  "menuModules": zod.array(zod.string())
 })
 

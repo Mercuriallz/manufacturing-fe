@@ -106,7 +106,22 @@ export const UsersSetRolesBody = zod.object({
 
 export const UsersSetRolesResponse = zod.unknown()
 
-export const UsersRolesResponse = zod.unknown()
+export const UsersRolesResponseItem = zod.object({
+  "id": zod.string(),
+  "code": zod.string(),
+  "name": zod.string(),
+  "rolePermissionsByRole": zod.array(zod.object({
+  "module": zod.string(),
+  "action": zod.enum(['view', 'manage', 'verify', 'approve', 'submit', 'delegate', 'menu']),
+  "scope": zod.enum(['all', 'own', 'assigned'])
+})),
+  "createdAt": zod.string(),
+  "createdBy": zod.string().nullable(),
+  "updatedAt": zod.string(),
+  "updatedBy": zod.string().nullable(),
+  "deletedAt": zod.string().nullable()
+})
+export const UsersRolesResponse = zod.array(UsersRolesResponseItem)
 
 export const UsersSetPermissionsParams = zod.object({
   "id": zod.string()
@@ -119,10 +134,18 @@ export const usersSetPermissionsBodyPermissionsMax = 500;
 export const UsersSetPermissionsBody = zod.object({
   "permissions": zod.array(zod.object({
   "module": zod.enum(['dashboard', 'clients', 'products', 'projects_agreements', 'bpom', 'purchase_orders', 'approvals', 'production', 'inventory', 'qc', 'invoices_payments', 'deposits_reconciliation', 'delivery', 'documents', 'tasks_deadlines', 'communications', 'complaints', 'termination_letters', 'reports', 'activity_logs', 'users_config']),
-  "action": zod.enum(['view', 'manage', 'verify', 'approve', 'submit', 'delegate']),
+  "action": zod.enum(['view', 'manage', 'verify', 'approve', 'submit', 'delegate', 'menu']),
   "scope": zod.enum(['all', 'own', 'assigned'])
 })).max(usersSetPermissionsBodyPermissionsMax)
 })
 
-export const UsersSetPermissionsResponse = zod.unknown()
+export const usersSetPermissionsResponseCountMin = -9007199254740991;
+export const usersSetPermissionsResponseCountMax = 9007199254740991;
+
+
+
+export const UsersSetPermissionsResponse = zod.object({
+  "roleId": zod.string(),
+  "count": zod.int().min(usersSetPermissionsResponseCountMin).max(usersSetPermissionsResponseCountMax)
+})
 

@@ -23,17 +23,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const qc = useQueryClient();
-  const { user, ability, hasRole } = useSession();
+  const { user, ability, hasRole, menuModules } = useSession();
   const logout = useAuthLogout();
 
-  // Menu disaring ability. Item ber-`gate: "manage"` (mis. Hari Libur, yang terbaca semua orang sebagai referensi)
-  // hanya tampil untuk yang boleh mengubah tanpa batasan scope.
+  // RBAC menu: item tampil bila modulnya ada di `menuModules` peran (Hak Akses Modul) dan ability membolehkan `read`.
+  // Item ber-`gate: "manage"` (konfigurasi, mis. Hari Libur) hanya untuk yang boleh mengubah tanpa batasan scope.
   const full = (a: string, s: string) => ability.rulesFor(a, s).some((r) => !r.conditions && !r.inverted);
-  const ACTIONS = ["create", "update", "approve", "verify", "submit", "delegate"];
-  const canAct = (subject: string) => ACTIONS.some((a) => ability.can(a, subject));
   const visible = NAV.map((g) => ({
     ...g,
-    items: g.items.filter((i) => !(i.hideForRoles && hasRole(...i.hideForRoles)) && ((i.roles && hasRole(...i.roles)) || (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject) && (!i.needsAction || hasRole("DIR") || canAct(i.subject))))),
+    items: g.items.filter((i) => !(i.hideForRoles && hasRole(...i.hideForRoles)) && (!i.onlyRoles || hasRole(...i.onlyRoles)) && menuModules.includes(i.module) && (i.gate === "manage" ? full("update", i.subject) : ability.can("read", i.subject))),
   })).filter((g) => g.items.length);
 
   async function onLogout() {

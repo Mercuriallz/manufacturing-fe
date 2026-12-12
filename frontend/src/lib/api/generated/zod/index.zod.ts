@@ -4,6 +4,7 @@ export * from './approvals/approvals.zod';
 export * from './auth/auth.zod';
 export * from './bpom/bpom.zod';
 export * from './clients/clients.zod';
+export * from './communications/communications.zod';
 export * from './complaints/complaints.zod';
 export * from './dashboard/dashboard.zod';
 export * from './deadlines/deadlines.zod';

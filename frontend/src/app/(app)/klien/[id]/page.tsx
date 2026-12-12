@@ -10,6 +10,8 @@ import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { StatusBadge } from "@/components/app/status-badge";
 import { TransitionActions } from "@/components/app/transition-actions";
 import { Button } from "@/components/ui/button";
+import { CommunicationDialog } from "@/features/communications/communication-dialogs";
+import { CommunicationList } from "@/features/communications/communication-list";
 import { ClientEditDialog, ContactDialog } from "@/features/master/client-dialogs";
 import type { ClientDetailDtoClientContactsByClientItem } from "@/lib/api/generated/model";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -29,6 +31,7 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
 export default function ClientDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const [editing, setEditing] = useState(false);
+  const [logging, setLogging] = useState(false);
   const [contact, setContact] = useState<ClientDetailDtoClientContactsByClientItem | "new" | null>(null);
   const { detail, client, transitions, transitionsLoading, runTransition } = useClientDetail(id);
 
@@ -46,6 +49,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
         <TabsList>
           <TabsTrigger value="ringkasan">Ringkasan</TabsTrigger>
           <TabsTrigger value="kontak">Kontak</TabsTrigger>
+          <TabsTrigger value="komunikasi">Komunikasi</TabsTrigger>
           <TabsTrigger value="dokumen">Dokumen</TabsTrigger>
           <TabsTrigger value="tugas">Tugas</TabsTrigger><TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
@@ -76,6 +80,10 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
             </ul>
           )}
         </TabsContent>
+        <TabsContent value="komunikasi" className="pt-4">
+          <Can I="create" a="CommunicationLog"><div className="mb-3 flex justify-end"><Button size="sm" variant="outline" onClick={() => setLogging(true)}>Catat komunikasi</Button></div></Can>
+          <CommunicationList params={{ clientId: id, pageSize: 50 }} showClient={false} />
+        </TabsContent>
         <TabsContent value="dokumen" className="pt-4">
           <DocumentList entityType="clients" entityId={id}
             actions={<Can I="create" a="Document"><EvidenceUploader link={{ entityType: "clients", entityId: id }} docType="dokumen_klien" docCategory="klien" label="Unggah dokumen" /></Can>} />
@@ -84,6 +92,7 @@ export default function ClientDetailPage({ params }: { params: Promise<{ id: str
         <TabsContent value="riwayat" className="pt-4"><ActivityTimeline entityType="clients" entityId={id} /></TabsContent>
       </Tabs>
       {editing && <ClientEditDialog client={client} onClose={() => setEditing(false)} />}
+      {logging && <CommunicationDialog presetClientId={id} onClose={() => setLogging(false)} />}
       {contact && <ContactDialog clientId={id} contact={contact === "new" ? undefined : contact} onClose={() => setContact(null)} />}
     </>
   );

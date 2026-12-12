@@ -4,6 +4,7 @@ export * from './approvals/approvals';
 export * from './auth/auth';
 export * from './bpom/bpom';
 export * from './clients/clients';
+export * from './communications/communications';
 export * from './complaints/complaints';
 export * from './dashboard/dashboard';
 export * from './deadlines/deadlines';

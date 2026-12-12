@@ -50,6 +50,10 @@ export const invalidateDelivery = (qc: QueryClient) =>
 export const invalidateComplaints = (qc: QueryClient) =>
   prefix(qc, "/api/v1/complaints", "/api/v1/production-batches", "/api/v1/deliveries", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
 
+/** Catatan komunikasi memengaruhi daftar catatan, tugas tindak lanjut, deadline SLA-11, notifikasi, dan riwayat. */
+export const invalidateCommunications = (qc: QueryClient) =>
+  prefix(qc, "/api/v1/communications", "/api/v1/tasks", "/api/v1/deadlines", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
+
 /** Surat hukum memengaruhi deadline (DL-06/08/10), perjanjian (tanggal pengakhiran), notifikasi, dokumen, persetujuan, dan dashboard. */
 export const invalidateLegalNotices = (qc: QueryClient) =>
   prefix(qc, "/api/v1/legal-notices", "/api/v1/agreements", "/api/v1/deadlines", "/api/v1/notifications", "/api/v1/documents", "/api/v1/approvals", "/api/v1/activity-logs", "/api/v1/dashboard");

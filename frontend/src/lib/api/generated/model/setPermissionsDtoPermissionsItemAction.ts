@@ -15,4 +15,5 @@ export const SetPermissionsDtoPermissionsItemAction = {
   approve: 'approve',
   submit: 'submit',
   delegate: 'delegate',
+  menu: 'menu',
 } as const;

@@ -25,7 +25,9 @@ import type {
 
 import type {
   CreateUserDto,
+  RoleWithPermissionsDto,
   SetPermissionsDto,
+  SetPermissionsResultDto,
   SetUserRolesDto,
   UpdateUserDto,
   UserDirectoryListDto,
@@ -644,7 +646,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       return useMutation(getUsersSetRolesMutationOptions(options), queryClient);
     }
     export type usersRolesResponse200 = {
-  data: void
+  data: RoleWithPermissionsDto[]
   status: 200
 }
 
@@ -749,7 +751,7 @@ export function useUsersRoles<TData = Awaited<ReturnType<typeof usersRoles>>, TE
 
 
 export type usersSetPermissionsResponse200 = {
-  data: void
+  data: SetPermissionsResultDto
   status: 200
 }
 

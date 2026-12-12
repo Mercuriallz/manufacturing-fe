@@ -512,3 +512,13 @@ export const legalNoticeActionLabel: Record<string, string> = {
   complete: "Tandai selesai",
   cancel: "Batalkan",
 };
+
+export const communicationChannel: Record<string, string> = {
+  telepon: "Telepon",
+  tatap_muka: "Tatap muka",
+  whatsapp: "WhatsApp",
+  email: "Email",
+  manual: "Lainnya",
+};
+export const communicationDirection: Record<string, string> = { masuk: "Dari klien", keluar: "Ke klien" };
+export const communicationTopic: Record<string, string> = { umum: "Umum", legal: "Hukum", operasional: "Operasional", keuangan: "Keuangan" };

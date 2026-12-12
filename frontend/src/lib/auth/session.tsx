@@ -14,6 +14,8 @@ interface SessionValue {
   user: MeDtoUser;
   ability: AppAbility;
   hasRole: (...codes: string[]) => boolean;
+  /** Modul yang tampil di menu peran ini (RBAC menu). */
+  menuModules: string[];
 }
 const SessionContext = createContext<SessionValue | null>(null);
 
@@ -38,7 +40,7 @@ export function SessionProvider({ children, fallback }: { children: ReactNode; f
     const ability = createMongoAbility<[string, string]>(
       unpackRules(me.abilities as never) as never,
     );
-    return { user: me.user, ability, hasRole: (...codes) => codes.some((c) => me.user.roles.includes(c)) };
+    return { user: me.user, ability, menuModules: me.menuModules, hasRole: (...codes) => codes.some((c) => me.user.roles.includes(c)) };
   }, [me]);
 
   if (isError && !(error instanceof ApiError && error.status === 401)) {
