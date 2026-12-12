@@ -80,7 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sidebar>
       <SidebarInset>
         <header className="flex h-12 items-center gap-2 border-b px-4">
-          <SidebarTrigger />
+          <SidebarTrigger className="max-md:size-10" />
           <Separator orientation="vertical" className="h-5" />
           <span className="text-sm text-muted-foreground">Monitoring Maklon</span>
           <div className="ml-auto"><NotificationBell /></div>

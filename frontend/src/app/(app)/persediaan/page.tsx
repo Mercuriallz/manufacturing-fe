@@ -13,7 +13,7 @@ import { ItemDialog, LocationDialog, ReceiveLotDialog, SupplierDialog } from "@/
 import {
   useLocationsList, useLotsList, usePackagingItemsList, useRawMaterialsList, useStockAlertsList, useSuppliersList,
 } from "@/lib/api/generated/endpoints/inventory/inventory";
-import type { LotsListQualityStatus } from "@/lib/api/generated/model";
+import type { LotsListQualityStatus, StockAlertsDtoAlertsItem } from "@/lib/api/generated/model";
 import { Can } from "@/lib/auth/session";
 import { formatDate, formatQty } from "@/lib/format";
 import { alertSeverity, alertType, lotQuality } from "@/lib/format/status";
@@ -22,13 +22,11 @@ const SELECT = "h-9 rounded-md border bg-background px-3 text-sm";
 const ITEM_GRID = "md:grid-cols-[8rem_minmax(0,1fr)_7rem_7rem_7rem_7rem]";
 const LOT_GRID = "md:grid-cols-[minmax(0,1.2fr)_8rem_7rem_7rem_8rem_8rem_5.5rem]";
 
-function Alerts() {
-  const q = useStockAlertsList();
-  if (q.isPending) return <PageSkeleton rows={3} />;
-  if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const alerts = q.data.data.alerts;
-  if (!alerts.length) return <EmptyState title="Tidak ada peringatan stok" description="Stok di atas minimum, tidak ada lot mendekati kedaluwarsa, dan rencana produksi tercukupi." />;
-  const href = (a: (typeof alerts)[number]) => (a.ref.type === "inventory_batches" ? `/persediaan/lot/${a.ref.id}` : null);
+type StockAlert = StockAlertsDtoAlertsItem;
+
+function AlertList({ alerts }: { alerts: StockAlert[] }) {
+  if (!alerts.length) return <EmptyState title="Tidak ada peringatan" description="Tidak ada peringatan pada kategori ini." />;
+  const href = (a: StockAlert) => (a.ref.type === "inventory_batches" ? `/persediaan/lot/${a.ref.id}` : null);
   return (
     <ul className="space-y-2">
       {alerts.map((a, i) => {
@@ -42,6 +40,32 @@ function Alerts() {
         return <li key={i}>{to ? <Link href={to} className="flex items-start gap-3 rounded-lg border p-3 hover:bg-muted/50">{body}</Link> : <div className="flex items-start gap-3 rounded-lg border p-3">{body}</div>}</li>;
       })}
     </ul>
+  );
+}
+
+function Alerts() {
+  const q = useStockAlertsList();
+  const [tab, setTab] = useState("semua");
+  if (q.isPending) return <PageSkeleton rows={3} />;
+  if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
+  const alerts = q.data.data.alerts;
+  if (!alerts.length) return <EmptyState title="Tidak ada peringatan stok" description="Stok di atas minimum, tidak ada lot mendekati kedaluwarsa, dan rencana produksi tercukupi." />;
+  // Hanya kategori yang punya isi yang menjadi tab; urutan mengikuti daftar jenis di alertType.
+  const types = (Object.keys(alertType) as (keyof typeof alertType)[]).filter((t) => alerts.some((a) => a.type === t));
+  const active = tab === "semua" || types.includes(tab as keyof typeof alertType) ? tab : "semua";
+  const shown = active === "semua" ? alerts : alerts.filter((a) => a.type === active);
+  const count = (t: string) => (t === "semua" ? alerts.length : alerts.filter((a) => a.type === t).length);
+  return (
+    <div className="space-y-3">
+      <div role="tablist" className="flex flex-wrap gap-2">
+        {["semua", ...types].map((t) => (
+          <Button key={t} type="button" role="tab" aria-selected={active === t} size="sm" variant={active === t ? "default" : "outline"} onClick={() => setTab(t)}>
+            {t === "semua" ? "Semua" : alertType[t as keyof typeof alertType]} ({count(t)})
+          </Button>
+        ))}
+      </div>
+      <AlertList alerts={shown} />
+    </div>
   );
 }
 

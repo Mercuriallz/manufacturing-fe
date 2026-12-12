@@ -1,10 +1,31 @@
+"use client";
+
 import { Eye } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 /** Bilah judul kolom untuk daftar kartu (hanya tampil di layar lebar). `grid` = kelas `md:grid-cols-[...]` yang sama dengan barisnya. */
 /** `actions={false}` untuk daftar yang barisnya tidak punya kolom aksi (grid tidak menyediakan kolom ekstra). */
 export function ListHeader({ cols, grid, actions = true }: { cols: string[]; grid: string; actions?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Di ponsel judul kolom tersembunyi, jadi tiap sel baris diberi label (kolom pertama = judul baris, Status = badge: tanpa label).
+  useEffect(() => {
+    const list = ref.current?.nextElementSibling;
+    if (!list || list.tagName !== "UL") return;
+    const apply = () => {
+      list.querySelectorAll(":scope > li > *").forEach((row) => {
+        cols.forEach((c, i) => {
+          const cell = row.children[i];
+          if (cell && i > 0 && c !== "Status" && !cell.hasAttribute("data-label")) cell.setAttribute("data-label", c);
+        });
+      });
+    };
+    apply();
+    const mo = new MutationObserver(apply);
+    mo.observe(list, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [cols]);
   return (
-    <div className={`mb-2 hidden gap-x-3 rounded-lg border bg-muted/50 px-3 py-2 text-xs font-medium text-muted-foreground md:grid ${grid}`}>
+    <div ref={ref} className={`mb-2 hidden gap-x-3 rounded-lg border bg-muted/50 px-3 py-2 text-xs font-medium text-muted-foreground md:grid ${grid}`}>
       {cols.map((c, i) => <span key={i} className={c === "Status" ? "text-center" : undefined}>{c}</span>)}
       {actions && <span className="text-right">Aksi</span>}
     </div>

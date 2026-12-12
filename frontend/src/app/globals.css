@@ -128,3 +128,16 @@
     @apply font-sans;
   }
 }
+/* Layar sentuh: area ketuk checkbox/radio lebih besar. */
+@media (max-width: 767px) {
+  input[type="checkbox"], input[type="radio"] { width: 1.25rem; height: 1.25rem; }
+}
+/* Label kolom pada baris kartu daftar (diisi ListHeader lewat atribut data-label). */
+@media (max-width: 767px) {
+  [data-label]::before {
+    content: attr(data-label) ": ";
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+}
