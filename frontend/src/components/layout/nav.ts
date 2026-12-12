@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, SlidersHorizontal, ListChecks, Receipt, FileSpreadsheet, Banknote, Landmark, Scale, Factory, Boxes, ShoppingBasket, ClipboardList, Truck, MessageSquareWarning, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, SlidersHorizontal, ListChecks, Receipt, FileSpreadsheet, Banknote, Landmark, Scale, Factory, Boxes, ShoppingBasket, ClipboardList, Truck, MessageSquareWarning, Gavel, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   label: string;
@@ -46,6 +46,7 @@ export const NAV: NavGroup[] = [
       { label: "Notifikasi BPOM", href: "/bpom", icon: ShieldCheck, subject: "BpomNotification", needsAction: true },
       { label: "Purchase Order", href: "/po", icon: ShoppingCart, subject: "PurchaseOrder", needsAction: true },
       { label: "Komplain", href: "/komplain", icon: MessageSquareWarning, subject: "Complaint", hideForRoles: ["PIC_TEKNIS"] },
+      { label: "Surat Hukum", href: "/hukum", icon: Gavel, subject: "LegalNotice" },
     ],
   },
   {

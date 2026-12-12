@@ -6,9 +6,14 @@
  */
 import type { DashboardLegalDtoCounts } from './dashboardLegalDtoCounts';
 import type { DashboardLegalDtoDeadlinesItem } from './dashboardLegalDtoDeadlinesItem';
+import type { DashboardLegalDtoDefaultRisksItem } from './dashboardLegalDtoDefaultRisksItem';
 import type { DashboardLegalDtoExpiringItem } from './dashboardLegalDtoExpiringItem';
+import type { DashboardLegalDtoNoticesToSendItem } from './dashboardLegalDtoNoticesToSendItem';
 import type { DashboardLegalDtoPosToVerifyItem } from './dashboardLegalDtoPosToVerifyItem';
+import type { DashboardLegalDtoTerminationDepositsItem } from './dashboardLegalDtoTerminationDepositsItem';
+import type { DashboardLegalDtoTerminationsItem } from './dashboardLegalDtoTerminationsItem';
 import type { DashboardLegalDtoUnsignedItem } from './dashboardLegalDtoUnsignedItem';
+import type { DashboardLegalDtoWarningsItem } from './dashboardLegalDtoWarningsItem';
 
 export interface DashboardLegalDto {
   generatedAt: string;
@@ -18,6 +23,11 @@ export interface DashboardLegalDto {
      */
   expiringWithinDays: number;
   counts: DashboardLegalDtoCounts;
+  noticesToSend: DashboardLegalDtoNoticesToSendItem[];
+  warnings: DashboardLegalDtoWarningsItem[];
+  terminations: DashboardLegalDtoTerminationsItem[];
+  defaultRisks: DashboardLegalDtoDefaultRisksItem[];
+  terminationDeposits: DashboardLegalDtoTerminationDepositsItem[];
   posToVerify: DashboardLegalDtoPosToVerifyItem[];
   /**
      * @minimum -9007199254740991

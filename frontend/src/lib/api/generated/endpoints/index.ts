@@ -13,6 +13,7 @@ export * from './finance/finance';
 export * from './health/health';
 export * from './holidays/holidays';
 export * from './inventory/inventory';
+export * from './legal-notices/legal-notices';
 export * from './notifications/notifications';
 export * from './production/production';
 export * from './products/products';

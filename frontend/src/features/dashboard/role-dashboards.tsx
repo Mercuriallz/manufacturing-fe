@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CalendarClock, ClipboardCheck, ClipboardList, FileSignature, FileText, FlaskConical, FolderKanban, Hourglass, Boxes, Factory, MessageSquareWarning, PackageCheck, Truck, TestTubes, PackageSearch, ShieldCheck, UserPlus, Users } from "lucide-react";
+import { AlertTriangle, CalendarClock, ClipboardCheck, ClipboardList, FileSignature, FileText, FlaskConical, FolderKanban, Hourglass, Boxes, Factory, Gavel, Send, MessageSquareWarning, PackageCheck, Truck, TestTubes, PackageSearch, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -54,7 +54,7 @@ export function LegalDashboard() {
   const q = useDashboardLegal(REFRESH);
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, expiring, unsigned, posToVerify, expiringWithinDays, deadlines, deadlineWarningDays, waitingModules, generatedAt } = q.data.data;
+  const { counts: c, expiring, unsigned, posToVerify, expiringWithinDays, deadlines, deadlineWarningDays, noticesToSend, warnings, terminations, defaultRisks, terminationDeposits, waitingModules, generatedAt } = q.data.data;
   return (
     <>
       <PageHeader title="Dashboard Legal" description={`Perjanjian dan kewajiban kontraktual · diperbarui ${formatDateTime(generatedAt)}`} />
@@ -68,10 +68,20 @@ export function LegalDashboard() {
         <Stat label="Deadline berjalan" value={c.openDeadlines} href="/deadline" icon={Hourglass} />
         <Stat label="Deadline terlewat" value={c.overdueDeadlines} href="/deadline" icon={AlertTriangle} tone="danger" />
         <Stat label="Produksi pertama mendekati batas" value={c.firstProductionNear} hint={`Jatuh tempo ≤ ${deadlineWarningDays} hari`} href="/deadline" icon={CalendarClock} tone="waiting" />
+        <Stat label="Surat perlu dikirim" value={c.noticesToSend} hint="Disetujui, tanggal kirim/terima belum dicatat" href="/hukum?status=disetujui" icon={Send} tone="waiting" />
+        <Stat label="Teguran berjalan" value={c.warningsInProgress} href="/hukum?type=teguran&scope=open" icon={Gavel} />
+        <Stat label="Pengakhiran berjalan" value={c.terminationsInProgress} href="/hukum?type=pengakhiran&scope=open" icon={Gavel} tone="waiting" />
+        <Stat label="Risiko wanprestasi" value={c.defaultRisks} hint="Batas teguran terlewat / FM melewati batas" href="/hukum?scope=open" icon={AlertTriangle} tone="danger" />
+        <Stat label="Deposit pascapengakhiran" value={c.terminationDeposits} href="/keuangan/deposit" icon={Hourglass} />
         <Stat label="Tugas terbuka saya" value={c.myOpenTasks} href="/tugas" icon={ClipboardList} />
         <Stat label="Menunggu keputusan saya" value={c.approvalsWaiting} href="/persetujuan" icon={ClipboardCheck} tone="waiting" />
       </section>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <ItemList title="Surat yang harus dikirim" items={noticesToSend} emptyText="Tidak ada surat yang menunggu dikirim" />
+        <ItemList title="Teguran yang sedang berjalan" items={warnings} emptyText="Tidak ada teguran berjalan" />
+        <ItemList title="Pengakhiran kerja sama" items={terminations} emptyText="Tidak ada pengakhiran berjalan" />
+        <ItemList title="Risiko wanprestasi" items={defaultRisks} emptyText="Tidak ada risiko wanprestasi" />
+        <ItemList title="Deposit setelah pengakhiran" items={terminationDeposits} emptyText="Tidak ada Deposit terkait pengakhiran" />
         <ItemList title="Deadline terdekat" items={deadlines} emptyText="Tidak ada deadline yang berjalan" />
         <ItemList title="PO menunggu verifikasi Legal" items={posToVerify} emptyText="Tidak ada PO yang menunggu verifikasi" />
         <ItemList title="Perjanjian segera berakhir" items={expiring} emptyText="Tidak ada perjanjian yang segera berakhir" />

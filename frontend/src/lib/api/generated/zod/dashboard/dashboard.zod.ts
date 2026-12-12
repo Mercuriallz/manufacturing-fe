@@ -274,6 +274,21 @@ export const dashboardLegalResponseCountsFirstProductionNearMax = 90071992547409
 export const dashboardLegalResponseCountsPosToVerifyMin = -9007199254740991;
 export const dashboardLegalResponseCountsPosToVerifyMax = 9007199254740991;
 
+export const dashboardLegalResponseCountsNoticesToSendMin = -9007199254740991;
+export const dashboardLegalResponseCountsNoticesToSendMax = 9007199254740991;
+
+export const dashboardLegalResponseCountsWarningsInProgressMin = -9007199254740991;
+export const dashboardLegalResponseCountsWarningsInProgressMax = 9007199254740991;
+
+export const dashboardLegalResponseCountsTerminationsInProgressMin = -9007199254740991;
+export const dashboardLegalResponseCountsTerminationsInProgressMax = 9007199254740991;
+
+export const dashboardLegalResponseCountsDefaultRisksMin = -9007199254740991;
+export const dashboardLegalResponseCountsDefaultRisksMax = 9007199254740991;
+
+export const dashboardLegalResponseCountsTerminationDepositsMin = -9007199254740991;
+export const dashboardLegalResponseCountsTerminationDepositsMax = 9007199254740991;
+
 export const dashboardLegalResponseDeadlineWarningDaysMin = -9007199254740991;
 export const dashboardLegalResponseDeadlineWarningDaysMax = 9007199254740991;
 
@@ -293,8 +308,68 @@ export const DashboardLegalResponse = zod.object({
   "openDeadlines": zod.int().min(dashboardLegalResponseCountsOpenDeadlinesMin).max(dashboardLegalResponseCountsOpenDeadlinesMax),
   "overdueDeadlines": zod.int().min(dashboardLegalResponseCountsOverdueDeadlinesMin).max(dashboardLegalResponseCountsOverdueDeadlinesMax),
   "firstProductionNear": zod.int().min(dashboardLegalResponseCountsFirstProductionNearMin).max(dashboardLegalResponseCountsFirstProductionNearMax),
-  "posToVerify": zod.int().min(dashboardLegalResponseCountsPosToVerifyMin).max(dashboardLegalResponseCountsPosToVerifyMax)
+  "posToVerify": zod.int().min(dashboardLegalResponseCountsPosToVerifyMin).max(dashboardLegalResponseCountsPosToVerifyMax),
+  "noticesToSend": zod.int().min(dashboardLegalResponseCountsNoticesToSendMin).max(dashboardLegalResponseCountsNoticesToSendMax),
+  "warningsInProgress": zod.int().min(dashboardLegalResponseCountsWarningsInProgressMin).max(dashboardLegalResponseCountsWarningsInProgressMax),
+  "terminationsInProgress": zod.int().min(dashboardLegalResponseCountsTerminationsInProgressMin).max(dashboardLegalResponseCountsTerminationsInProgressMax),
+  "defaultRisks": zod.int().min(dashboardLegalResponseCountsDefaultRisksMin).max(dashboardLegalResponseCountsDefaultRisksMax),
+  "terminationDeposits": zod.int().min(dashboardLegalResponseCountsTerminationDepositsMin).max(dashboardLegalResponseCountsTerminationDepositsMax)
 }),
+  "noticesToSend": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "warnings": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "terminations": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "defaultRisks": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "terminationDeposits": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
   "posToVerify": zod.array(zod.object({
   "id": zod.string(),
   "title": zod.string(),

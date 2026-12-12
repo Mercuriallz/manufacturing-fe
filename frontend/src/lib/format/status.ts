@@ -13,6 +13,8 @@ import type {
   DepositDtoStatus,
   ReconciliationDtoStatus,
   ComplaintDtoStatus,
+  LegalNoticeDtoStatus,
+  LegalNoticeDtoNoticeType,
   ComplaintDtoType,
   DeliveryDtoMethod,
   DeliveryDtoStatus,
@@ -483,4 +485,30 @@ export const complaintActionLabel: Record<string, string> = {
   client_replied: "Klien sudah menanggapi",
   resolve: "Tandai selesai",
   reject: "Tolak komplain",
+};
+
+export const legalNoticeStatus: Record<LegalNoticeDtoStatus, StatusMeta> = {
+  draft: { label: "Draft", tone: "neutral" },
+  menunggu_approval: { label: "Menunggu Direktur", tone: "waiting" },
+  disetujui: { label: "Disetujui, belum dikirim", tone: "waiting" },
+  berjalan: { label: "Berjalan", tone: "progress" },
+  inventarisasi: { label: "Inventarisasi", tone: "progress" },
+  selesai: { label: "Selesai", tone: "success" },
+  batal: { label: "Batal", tone: "stopped" },
+};
+
+export const legalNoticeType: Record<LegalNoticeDtoNoticeType, string> = {
+  teguran: "Teguran",
+  force_majeure: "Force Majeure",
+  pengakhiran: "Pengakhiran kerja sama",
+};
+
+export const legalNoticeActionLabel: Record<string, string> = {
+  submit: "Ajukan ke Direktur",
+  approve: "Setujui surat",
+  reject: "Kembalikan",
+  record: "Catat tanggal kirim/terima",
+  record_inventory: "Catat inventarisasi",
+  complete: "Tandai selesai",
+  cancel: "Batalkan",
 };

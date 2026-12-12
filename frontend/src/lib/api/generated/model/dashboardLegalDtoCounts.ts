@@ -61,4 +61,29 @@ export type DashboardLegalDtoCounts = {
      * @maximum 9007199254740991
      */
   posToVerify: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  noticesToSend: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  warningsInProgress: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  terminationsInProgress: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  defaultRisks: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  terminationDeposits: number;
 };
