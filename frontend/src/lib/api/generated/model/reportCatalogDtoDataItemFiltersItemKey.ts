@@ -16,4 +16,6 @@ export const ReportCatalogDtoDataItemFiltersItemKey = {
   clientId: 'clientId',
   party: 'party',
   table: 'table',
+  view: 'view',
+  itemType: 'itemType',
 } as const;

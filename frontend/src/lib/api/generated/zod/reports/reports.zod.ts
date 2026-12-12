@@ -14,7 +14,7 @@ export const ReportsCatalogResponse = zod.object({
   "description": zod.string(),
   "roles": zod.array(zod.string()),
   "filters": zod.array(zod.object({
-  "key": zod.enum(['from', 'to', 'status', 'picUserId', 'clientId', 'party', 'table']),
+  "key": zod.enum(['from', 'to', 'status', 'picUserId', 'clientId', 'party', 'table', 'view', 'itemType']),
   "label": zod.string(),
   "type": zod.enum(['date', 'select', 'user', 'client']),
   "options": zod.array(zod.object({
@@ -58,6 +58,8 @@ export const ReportsPreviewQueryParams = zod.object({
   "clientId": zod.string().regex(reportsPreviewQueryClientIdRegExp).optional(),
   "party": zod.enum(['klien', 'perusahaan', 'eksternal', 'belum']).optional(),
   "table": zod.enum(['clients', 'products', 'projects', 'agreements', 'bpom_notifications', 'purchase_orders', 'purchase_order_items', 'tasks', 'deadlines']).optional(),
+  "view": zod.enum(['lot', 'opname']).optional(),
+  "itemType": zod.enum(['raw_material', 'packaging', 'packaging_client']).optional(),
   "page": zod.int().min(reportsPreviewQueryPageMin).max(reportsPreviewQueryPageMax).default(reportsPreviewQueryPageDefault),
   "pageSize": zod.int().min(reportsPreviewQueryPageSizeMin).max(reportsPreviewQueryPageSizeMax).default(reportsPreviewQueryPageSizeDefault)
 })
@@ -97,7 +99,9 @@ export const ReportsExportQueryParams = zod.object({
   "picUserId": zod.string().regex(reportsExportQueryPicUserIdRegExp).optional(),
   "clientId": zod.string().regex(reportsExportQueryClientIdRegExp).optional(),
   "party": zod.enum(['klien', 'perusahaan', 'eksternal', 'belum']).optional(),
-  "table": zod.enum(['clients', 'products', 'projects', 'agreements', 'bpom_notifications', 'purchase_orders', 'purchase_order_items', 'tasks', 'deadlines']).optional()
+  "table": zod.enum(['clients', 'products', 'projects', 'agreements', 'bpom_notifications', 'purchase_orders', 'purchase_order_items', 'tasks', 'deadlines']).optional(),
+  "view": zod.enum(['lot', 'opname']).optional(),
+  "itemType": zod.enum(['raw_material', 'packaging', 'packaging_client']).optional()
 })
 
 export const ReportsExportResponse = zod.unknown()
