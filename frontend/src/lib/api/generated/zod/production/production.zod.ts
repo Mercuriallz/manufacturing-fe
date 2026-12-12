@@ -673,6 +673,13 @@ export const BatchesListResponse = zod.object({
   "retainUntil": zod.string().nullable(),
   "locationId": zod.string().nullable()
 })),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "ticketNo": zod.string(),
+  "type": zod.enum(['kurang_qty', 'kemasan_rusak', 'cacat_terlihat', 'cacat_tersembunyi', 'lainnya']),
+  "status": zod.enum(['baru', 'investigasi', 'menunggu_klien', 'selesai', 'ditolak']),
+  "reportedDate": zod.string()
+})),
   "createdAt": zod.string(),
   "createdBy": zod.string().nullable(),
   "updatedAt": zod.string(),
@@ -752,6 +759,13 @@ export const BatchesCreateResponse = zod.object({
   "retainUntil": zod.string().nullable(),
   "locationId": zod.string().nullable()
 })),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "ticketNo": zod.string(),
+  "type": zod.enum(['kurang_qty', 'kemasan_rusak', 'cacat_terlihat', 'cacat_tersembunyi', 'lainnya']),
+  "status": zod.enum(['baru', 'investigasi', 'menunggu_klien', 'selesai', 'ditolak']),
+  "reportedDate": zod.string()
+})),
   "createdAt": zod.string(),
   "createdBy": zod.string().nullable(),
   "updatedAt": zod.string(),
@@ -813,6 +827,13 @@ export const BatchesGetResponse = zod.object({
   "qty": zod.string(),
   "retainUntil": zod.string().nullable(),
   "locationId": zod.string().nullable()
+})),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "ticketNo": zod.string(),
+  "type": zod.enum(['kurang_qty', 'kemasan_rusak', 'cacat_terlihat', 'cacat_tersembunyi', 'lainnya']),
+  "status": zod.enum(['baru', 'investigasi', 'menunggu_klien', 'selesai', 'ditolak']),
+  "reportedDate": zod.string()
 })),
   "createdAt": zod.string(),
   "createdBy": zod.string().nullable(),
@@ -894,6 +915,13 @@ export const BatchesUpdateResponse = zod.object({
   "retainUntil": zod.string().nullable(),
   "locationId": zod.string().nullable()
 })),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "ticketNo": zod.string(),
+  "type": zod.enum(['kurang_qty', 'kemasan_rusak', 'cacat_terlihat', 'cacat_tersembunyi', 'lainnya']),
+  "status": zod.enum(['baru', 'investigasi', 'menunggu_klien', 'selesai', 'ditolak']),
+  "reportedDate": zod.string()
+})),
   "createdAt": zod.string(),
   "createdBy": zod.string().nullable(),
   "updatedAt": zod.string(),
@@ -966,6 +994,13 @@ export const BatchesSetDelayReasonResponse = zod.object({
   "retainUntil": zod.string().nullable(),
   "locationId": zod.string().nullable()
 })),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "ticketNo": zod.string(),
+  "type": zod.enum(['kurang_qty', 'kemasan_rusak', 'cacat_terlihat', 'cacat_tersembunyi', 'lainnya']),
+  "status": zod.enum(['baru', 'investigasi', 'menunggu_klien', 'selesai', 'ditolak']),
+  "reportedDate": zod.string()
+})),
   "createdAt": zod.string(),
   "createdBy": zod.string().nullable(),
   "updatedAt": zod.string(),
@@ -1034,6 +1069,13 @@ export const BatchesApproveExcessResponse = zod.object({
   "qty": zod.string(),
   "retainUntil": zod.string().nullable(),
   "locationId": zod.string().nullable()
+})),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "ticketNo": zod.string(),
+  "type": zod.enum(['kurang_qty', 'kemasan_rusak', 'cacat_terlihat', 'cacat_tersembunyi', 'lainnya']),
+  "status": zod.enum(['baru', 'investigasi', 'menunggu_klien', 'selesai', 'ditolak']),
+  "reportedDate": zod.string()
 })),
   "createdAt": zod.string(),
   "createdBy": zod.string().nullable(),

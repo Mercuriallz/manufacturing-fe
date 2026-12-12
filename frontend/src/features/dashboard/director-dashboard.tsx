@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { AlertTriangle, CalendarClock, ClipboardList, FileSignature, FolderKanban, Package, ShoppingCart, Users } from "lucide-react";
+import { AlertTriangle, CalendarClock, ClipboardList, Factory, FileSignature, FolderKanban, MessageSquareWarning, Package, ReceiptText, ShieldCheck, ShoppingCart, Users, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, ErrorState, PageSkeleton } from "@/components/app/states";
 import { PageHeader } from "@/components/app/page-header";
 import { useDashboardDirector } from "@/lib/api/generated/endpoints/dashboard/dashboard";
 import type { DashboardDirectorDtoAttentionItem } from "@/lib/api/generated/model";
-import { formatDate, formatDateTime } from "@/lib/format";
+import { formatDate, formatDateTime, formatRupiah } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Stat } from "./dashboard-parts";
 
@@ -28,7 +28,7 @@ export function DirectorDashboard() {
   const q = useDashboardDirector({ query: { refetchInterval: 60_000 } });
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, attention, delayByParty: d, expiringWithinDays, generatedAt } = q.data.data;
+  const { counts: c, attention, delayByParty: d, depositHeldTotal, expiringWithinDays, generatedAt } = q.data.data;
 
   return (
     <>
@@ -66,6 +66,11 @@ export function DirectorDashboard() {
         <Stat label="Tugas terlambat" value={c.overdueTasks} hint="Dihitung otomatis dari deadline" href="/tugas?overdue=true" icon={AlertTriangle} tone="danger" />
         <Stat label="Perjanjian menunggu persetujuan" value={c.agreementsAwaitingApproval} href="/perjanjian?status=review" icon={FileSignature} tone="waiting" />
         <Stat label="Perjanjian segera berakhir" value={c.agreementsExpiring} hint={`Berakhir ≤ ${expiringWithinDays} hari`} href={`/perjanjian?status=ditandatangani&expiring=${expiringWithinDays}`} icon={CalendarClock} tone="waiting" />
+        <Stat label="Produksi berjalan" value={c.productionsInProgress} hint="Batch sedang diproduksi atau tertunda" href="/produksi" icon={Factory} />
+        <Stat label="BPOM mendekati tenggat" value={c.bpomNearDeadline} hint="Batas 6 bulan sejak pemberitahuan" href="/deadline" icon={ShieldCheck} tone="waiting" />
+        <Stat label="Invoice belum lunas" value={c.unpaidInvoices} href="/keuangan/invoice" icon={ReceiptText} tone="waiting" />
+        <Stat label="Deposit dikuasai" value={formatRupiah(depositHeldTotal)} hint="Belum dikembalikan dan belum menjadi hak perusahaan" href="/keuangan/deposit" icon={Wallet} />
+        <Stat label="Komplain terbuka" value={c.openComplaints} href="/komplain" icon={MessageSquareWarning} tone="waiting" />
       </section>
 
       <Card className="mt-6">

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { ApiError, type ApiReason } from "@/lib/api/fetcher";
+import { reasonsToShow } from "@/lib/api/reasons";
 
 /** Peta tipe `ref` backend → rute FE, supaya tiap alasan bisa diklik ke record terkait. */
 const REF_ROUTE: Record<string, string> = {
@@ -16,6 +17,8 @@ const REF_ROUTE: Record<string, string> = {
   deposits: "/keuangan/deposit",
   reconciliations: "/keuangan/rekonsiliasi",
   production_records: "/produksi",
+  deliveries: "/penyerahan",
+  complaints: "/komplain",
 };
 const refHref = (r?: ApiReason["ref"]) => (r && REF_ROUTE[r.type] ? `${REF_ROUTE[r.type]}/${r.id}` : undefined);
 
@@ -51,13 +54,14 @@ export function BlockedReasons({ error }: { error: unknown }) {
       </Alert>
     );
   if (!(error instanceof ApiError)) return null;
+  const reasons = reasonsToShow(error.message, error.reasons);
   return (
     <Alert variant="destructive" role="alert">
       <ShieldAlert />
       <AlertTitle>{error.message}</AlertTitle>
-      {error.reasons.length > 0 && (
+      {reasons.length > 0 && (
         <AlertDescription>
-          <ReasonList reasons={error.reasons} />
+          <ReasonList reasons={reasons} />
         </AlertDescription>
       )}
     </Alert>

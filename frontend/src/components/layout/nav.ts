@@ -1,4 +1,4 @@
-import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, SlidersHorizontal, ListChecks, Receipt, FileSpreadsheet, Banknote, Landmark, Scale, Factory, Boxes, ShoppingBasket, ClipboardList, type LucideIcon } from "lucide-react";
+import { LayoutDashboard, Building2, CheckSquare, FileText, FolderKanban, Handshake, Package, Users, CalendarDays, ClipboardCheck, ShieldCheck, Hourglass, ShoppingCart, BarChart3, SlidersHorizontal, ListChecks, Receipt, FileSpreadsheet, Banknote, Landmark, Scale, Factory, Boxes, ShoppingBasket, ClipboardList, Truck, MessageSquareWarning, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   label: string;
@@ -45,12 +45,14 @@ export const NAV: NavGroup[] = [
       { label: "Proyek", href: "/proyek", icon: FolderKanban, subject: "Project", needsAction: true },
       { label: "Notifikasi BPOM", href: "/bpom", icon: ShieldCheck, subject: "BpomNotification", needsAction: true },
       { label: "Purchase Order", href: "/po", icon: ShoppingCart, subject: "PurchaseOrder", needsAction: true },
+      { label: "Komplain", href: "/komplain", icon: MessageSquareWarning, subject: "Complaint", hideForRoles: ["PIC_TEKNIS"] },
     ],
   },
   {
     label: "Operasional",
     items: [
       { label: "Kesiapan Produksi", href: "/produksi", icon: Factory, subject: "ProductionRecord" },
+      { label: "Penyerahan", href: "/penyerahan", icon: Truck, subject: "Delivery" },
       { label: "Persediaan", href: "/persediaan", icon: Boxes, subject: "InventoryBatch" },
       { label: "Purchase Request", href: "/persediaan/purchase-request", icon: ShoppingBasket, subject: "PurchaseRequest" },
       { label: "Stock Opname", href: "/persediaan/opname", icon: ClipboardList, subject: "StockOpname" },

@@ -43,6 +43,18 @@ export const dashboardDirectorResponseCountsAgreementsExpiringMax = 900719925474
 export const dashboardDirectorResponseCountsActivePurchaseOrdersMin = -9007199254740991;
 export const dashboardDirectorResponseCountsActivePurchaseOrdersMax = 9007199254740991;
 
+export const dashboardDirectorResponseCountsProductionsInProgressMin = -9007199254740991;
+export const dashboardDirectorResponseCountsProductionsInProgressMax = 9007199254740991;
+
+export const dashboardDirectorResponseCountsBpomNearDeadlineMin = -9007199254740991;
+export const dashboardDirectorResponseCountsBpomNearDeadlineMax = 9007199254740991;
+
+export const dashboardDirectorResponseCountsUnpaidInvoicesMin = -9007199254740991;
+export const dashboardDirectorResponseCountsUnpaidInvoicesMax = 9007199254740991;
+
+export const dashboardDirectorResponseCountsOpenComplaintsMin = -9007199254740991;
+export const dashboardDirectorResponseCountsOpenComplaintsMax = 9007199254740991;
+
 export const dashboardDirectorResponseDelayByPartyKlienMin = -9007199254740991;
 export const dashboardDirectorResponseDelayByPartyKlienMax = 9007199254740991;
 
@@ -71,8 +83,13 @@ export const DashboardDirectorResponse = zod.object({
   "overdueTasks": zod.int().min(dashboardDirectorResponseCountsOverdueTasksMin).max(dashboardDirectorResponseCountsOverdueTasksMax),
   "agreementsAwaitingApproval": zod.int().min(dashboardDirectorResponseCountsAgreementsAwaitingApprovalMin).max(dashboardDirectorResponseCountsAgreementsAwaitingApprovalMax),
   "agreementsExpiring": zod.int().min(dashboardDirectorResponseCountsAgreementsExpiringMin).max(dashboardDirectorResponseCountsAgreementsExpiringMax),
-  "activePurchaseOrders": zod.int().min(dashboardDirectorResponseCountsActivePurchaseOrdersMin).max(dashboardDirectorResponseCountsActivePurchaseOrdersMax)
+  "activePurchaseOrders": zod.int().min(dashboardDirectorResponseCountsActivePurchaseOrdersMin).max(dashboardDirectorResponseCountsActivePurchaseOrdersMax),
+  "productionsInProgress": zod.int().min(dashboardDirectorResponseCountsProductionsInProgressMin).max(dashboardDirectorResponseCountsProductionsInProgressMax),
+  "bpomNearDeadline": zod.int().min(dashboardDirectorResponseCountsBpomNearDeadlineMin).max(dashboardDirectorResponseCountsBpomNearDeadlineMax),
+  "unpaidInvoices": zod.int().min(dashboardDirectorResponseCountsUnpaidInvoicesMin).max(dashboardDirectorResponseCountsUnpaidInvoicesMax),
+  "openComplaints": zod.int().min(dashboardDirectorResponseCountsOpenComplaintsMin).max(dashboardDirectorResponseCountsOpenComplaintsMax)
 }),
+  "depositHeldTotal": zod.string(),
   "delayByParty": zod.object({
   "klien": zod.int().min(dashboardDirectorResponseDelayByPartyKlienMin).max(dashboardDirectorResponseDelayByPartyKlienMax),
   "perusahaan": zod.int().min(dashboardDirectorResponseDelayByPartyPerusahaanMin).max(dashboardDirectorResponseDelayByPartyPerusahaanMax),
@@ -118,6 +135,12 @@ export const dashboardCsResponseCountsApprovalsWaitingMax = 9007199254740991;
 export const dashboardCsResponseCountsPosAwaitingClientMin = -9007199254740991;
 export const dashboardCsResponseCountsPosAwaitingClientMax = 9007199254740991;
 
+export const dashboardCsResponseCountsOpenComplaintsMin = -9007199254740991;
+export const dashboardCsResponseCountsOpenComplaintsMax = 9007199254740991;
+
+export const dashboardCsResponseCountsScheduledDeliveriesMin = -9007199254740991;
+export const dashboardCsResponseCountsScheduledDeliveriesMax = 9007199254740991;
+
 
 
 export const DashboardCsResponse = zod.object({
@@ -131,8 +154,32 @@ export const DashboardCsResponse = zod.object({
   "myOpenTasks": zod.int().min(dashboardCsResponseCountsMyOpenTasksMin).max(dashboardCsResponseCountsMyOpenTasksMax),
   "followUpsToday": zod.int().min(dashboardCsResponseCountsFollowUpsTodayMin).max(dashboardCsResponseCountsFollowUpsTodayMax),
   "approvalsWaiting": zod.int().min(dashboardCsResponseCountsApprovalsWaitingMin).max(dashboardCsResponseCountsApprovalsWaitingMax),
-  "posAwaitingClient": zod.int().min(dashboardCsResponseCountsPosAwaitingClientMin).max(dashboardCsResponseCountsPosAwaitingClientMax)
+  "posAwaitingClient": zod.int().min(dashboardCsResponseCountsPosAwaitingClientMin).max(dashboardCsResponseCountsPosAwaitingClientMax),
+  "openComplaints": zod.int().min(dashboardCsResponseCountsOpenComplaintsMin).max(dashboardCsResponseCountsOpenComplaintsMax),
+  "scheduledDeliveries": zod.int().min(dashboardCsResponseCountsScheduledDeliveriesMin).max(dashboardCsResponseCountsScheduledDeliveriesMax)
 }),
+  "complaints": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "deliveries": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
   "followUps": zod.array(zod.object({
   "id": zod.string(),
   "title": zod.string(),
@@ -314,6 +361,24 @@ export const dashboardOpsResponseCountsOverdueTasksMax = 9007199254740991;
 export const dashboardOpsResponseCountsApprovalsWaitingMin = -9007199254740991;
 export const dashboardOpsResponseCountsApprovalsWaitingMax = 9007199254740991;
 
+export const dashboardOpsResponseCountsProductionsRunningMin = -9007199254740991;
+export const dashboardOpsResponseCountsProductionsRunningMax = 9007199254740991;
+
+export const dashboardOpsResponseCountsProductionsTodayMin = -9007199254740991;
+export const dashboardOpsResponseCountsProductionsTodayMax = 9007199254740991;
+
+export const dashboardOpsResponseCountsProductionsOverdueMin = -9007199254740991;
+export const dashboardOpsResponseCountsProductionsOverdueMax = 9007199254740991;
+
+export const dashboardOpsResponseCountsBatchesAwaitingQcMin = -9007199254740991;
+export const dashboardOpsResponseCountsBatchesAwaitingQcMax = 9007199254740991;
+
+export const dashboardOpsResponseCountsBatchesFailedQcMin = -9007199254740991;
+export const dashboardOpsResponseCountsBatchesFailedQcMax = 9007199254740991;
+
+export const dashboardOpsResponseCountsBatchesReadyToHandOverMin = -9007199254740991;
+export const dashboardOpsResponseCountsBatchesReadyToHandOverMax = 9007199254740991;
+
 export const dashboardOpsResponseWorkloadItemOpenTasksMin = -9007199254740991;
 export const dashboardOpsResponseWorkloadItemOpenTasksMax = 9007199254740991;
 
@@ -333,8 +398,58 @@ export const DashboardOpsResponse = zod.object({
   "projectsAwaitingFeasibility": zod.int().min(dashboardOpsResponseCountsProjectsAwaitingFeasibilityMin).max(dashboardOpsResponseCountsProjectsAwaitingFeasibilityMax),
   "openTasks": zod.int().min(dashboardOpsResponseCountsOpenTasksMin).max(dashboardOpsResponseCountsOpenTasksMax),
   "overdueTasks": zod.int().min(dashboardOpsResponseCountsOverdueTasksMin).max(dashboardOpsResponseCountsOverdueTasksMax),
-  "approvalsWaiting": zod.int().min(dashboardOpsResponseCountsApprovalsWaitingMin).max(dashboardOpsResponseCountsApprovalsWaitingMax)
+  "approvalsWaiting": zod.int().min(dashboardOpsResponseCountsApprovalsWaitingMin).max(dashboardOpsResponseCountsApprovalsWaitingMax),
+  "productionsRunning": zod.int().min(dashboardOpsResponseCountsProductionsRunningMin).max(dashboardOpsResponseCountsProductionsRunningMax),
+  "productionsToday": zod.int().min(dashboardOpsResponseCountsProductionsTodayMin).max(dashboardOpsResponseCountsProductionsTodayMax),
+  "productionsOverdue": zod.int().min(dashboardOpsResponseCountsProductionsOverdueMin).max(dashboardOpsResponseCountsProductionsOverdueMax),
+  "batchesAwaitingQc": zod.int().min(dashboardOpsResponseCountsBatchesAwaitingQcMin).max(dashboardOpsResponseCountsBatchesAwaitingQcMax),
+  "batchesFailedQc": zod.int().min(dashboardOpsResponseCountsBatchesFailedQcMin).max(dashboardOpsResponseCountsBatchesFailedQcMax),
+  "batchesReadyToHandOver": zod.int().min(dashboardOpsResponseCountsBatchesReadyToHandOverMin).max(dashboardOpsResponseCountsBatchesReadyToHandOverMax)
 }),
+  "runningBatches": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "qcPendingBatches": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "qcFailedBatches": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
+  "readyToHandOver": zod.array(zod.object({
+  "id": zod.string(),
+  "title": zod.string(),
+  "detail": zod.string().nullish(),
+  "clientName": zod.string().nullish(),
+  "date": zod.string().nullish(),
+  "ref": zod.object({
+  "type": zod.string(),
+  "id": zod.string()
+})
+})),
   "workload": zod.array(zod.object({
   "userId": zod.string(),
   "name": zod.string(),

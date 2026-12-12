@@ -9,7 +9,7 @@ import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function Stat({ label, value, hint, href, icon: Icon, tone }: {
-  label: string; value: number; hint?: string; href: string; icon: LucideIcon; tone?: "danger" | "waiting";
+  label: string; value: number | string; hint?: string; href: string; icon: LucideIcon; tone?: "danger" | "waiting";
 }) {
   return (
     <Link href={href} className="group block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
@@ -20,8 +20,8 @@ export function Stat({ label, value, hint, href, icon: Icon, tone }: {
         </CardHeader>
         <CardContent>
           <p className={cn("text-3xl font-semibold tabular-nums",
-            tone === "danger" && value > 0 && "text-red-700 dark:text-red-300",
-            tone === "waiting" && value > 0 && "text-amber-700 dark:text-amber-300")}>{value}</p>
+            tone === "danger" && Number(value) > 0 && "text-red-700 dark:text-red-300",
+            tone === "waiting" && Number(value) > 0 && "text-amber-700 dark:text-amber-300")}>{value}</p>
           {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
         </CardContent>
       </Card>

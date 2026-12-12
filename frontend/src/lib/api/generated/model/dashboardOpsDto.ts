@@ -6,12 +6,20 @@
  */
 import type { DashboardOpsDtoCounts } from './dashboardOpsDtoCounts';
 import type { DashboardOpsDtoNotReadyProductsItem } from './dashboardOpsDtoNotReadyProductsItem';
+import type { DashboardOpsDtoQcFailedBatchesItem } from './dashboardOpsDtoQcFailedBatchesItem';
+import type { DashboardOpsDtoQcPendingBatchesItem } from './dashboardOpsDtoQcPendingBatchesItem';
+import type { DashboardOpsDtoReadyToHandOverItem } from './dashboardOpsDtoReadyToHandOverItem';
+import type { DashboardOpsDtoRunningBatchesItem } from './dashboardOpsDtoRunningBatchesItem';
 import type { DashboardOpsDtoStockAlerts } from './dashboardOpsDtoStockAlerts';
 import type { DashboardOpsDtoWorkloadItem } from './dashboardOpsDtoWorkloadItem';
 
 export interface DashboardOpsDto {
   generatedAt: string;
   counts: DashboardOpsDtoCounts;
+  runningBatches: DashboardOpsDtoRunningBatchesItem[];
+  qcPendingBatches: DashboardOpsDtoQcPendingBatchesItem[];
+  qcFailedBatches: DashboardOpsDtoQcFailedBatchesItem[];
+  readyToHandOver: DashboardOpsDtoReadyToHandOverItem[];
   workload: DashboardOpsDtoWorkloadItem[];
   notReadyProducts: DashboardOpsDtoNotReadyProductsItem[];
   stockAlerts: DashboardOpsDtoStockAlerts;

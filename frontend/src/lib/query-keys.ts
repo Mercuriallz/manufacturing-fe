@@ -17,7 +17,7 @@ export const invalidateResource = (qc: QueryClient, resource: string) =>
   prefix(qc, `/api/v1/${resource}`, "/api/v1/activity-logs", "/api/v1/approvals", "/api/v1/dashboard");
 export const invalidateTasks = (qc: QueryClient) => prefix(qc, "/api/v1/tasks", "/api/v1/activity-logs", "/api/v1/dashboard");
 /** Banyak guard transisi menghitung dokumen (naskah perjanjian, BA sampel, TTD PO, hasil QC), jadi available-transitions entitas itu ikut dimuat ulang. */
-const DOCUMENT_DEPENDENT = ["agreements", "products", "projects", "purchase-orders", "bpom-notifications", "production-records", "production-batches", "qc-records", "reconciliations", "deposits", "invoices", "payments"];
+const DOCUMENT_DEPENDENT = ["agreements", "products", "projects", "purchase-orders", "bpom-notifications", "production-records", "production-batches", "qc-records", "reconciliations", "deposits", "invoices", "payments", "deliveries", "complaints"];
 export const invalidateDocuments = (qc: QueryClient) =>
   prefix(qc, "/api/v1/documents", "/api/v1/signatures", "/api/v1/activity-logs", "/api/v1/tasks", ...DOCUMENT_DEPENDENT.map((r) => `/api/v1/${r}`));
 export const invalidateUsers = (qc: QueryClient) => prefix(qc, "/api/v1/users", "/api/v1/roles", "/api/v1/activity-logs");
@@ -41,3 +41,11 @@ export const invalidateProduction = (qc: QueryClient) =>
 /** Persediaan: stok, lot, transaksi, alokasi, BOM, PR, opname, dan item PO (material-check). */
 export const invalidateInventory = (qc: QueryClient) =>
   prefix(qc, "/api/v1/raw-materials", "/api/v1/packaging-items", "/api/v1/suppliers", "/api/v1/inventory", "/api/v1/products", "/api/v1/purchase-requests", "/api/v1/stock-opnames", "/api/v1/purchase-order-items", "/api/v1/purchase-orders", "/api/v1/notifications", "/api/v1/approvals", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
+
+/** Penyerahan memengaruhi item PO (qty diterima, status), Batch, deadline klaim DL-05, notifikasi, dokumen BA, dan dashboard. */
+export const invalidateDelivery = (qc: QueryClient) =>
+  prefix(qc, "/api/v1/deliveries", "/api/v1/purchase-orders", "/api/v1/production-records", "/api/v1/production-batches", "/api/v1/deadlines", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");
+
+/** Komplain memengaruhi tiket, riwayat Batch, notifikasi, dokumen bukti, dan dashboard. */
+export const invalidateComplaints = (qc: QueryClient) =>
+  prefix(qc, "/api/v1/complaints", "/api/v1/production-batches", "/api/v1/deliveries", "/api/v1/notifications", "/api/v1/documents", "/api/v1/activity-logs", "/api/v1/dashboard");

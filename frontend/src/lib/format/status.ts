@@ -12,6 +12,10 @@ import type {
   DeadlineDtoStatus,
   DepositDtoStatus,
   ReconciliationDtoStatus,
+  ComplaintDtoStatus,
+  ComplaintDtoType,
+  DeliveryDtoMethod,
+  DeliveryDtoStatus,
   ProductionRecordDtoStatus,
   ProductionBatchDtoStatus,
   QcRecordDtoStatus,
@@ -439,4 +443,44 @@ export const alertSeverity: Record<StockAlertsDtoAlertsItemSeverity, StatusMeta>
 export const txnTypeLabel: Record<TransactionsListTxnType, string> = {
   masuk: "Masuk", keluar: "Keluar", pakai: "Pakai produksi", retur: "Retur ke stok", penyesuaian: "Penyesuaian",
   rusak: "Rusak", kedaluwarsa: "Dibuang kedaluwarsa", pindah: "Pindah lokasi", opname: "Stock opname",
+};
+
+export const deliveryStatus: Record<DeliveryDtoStatus, StatusMeta> = {
+  disiapkan: { label: "Disiapkan", tone: "waiting" },
+  dikirim: { label: "Dikirim", tone: "progress" },
+  diterima: { label: "Diterima klien", tone: "success" },
+};
+
+export const deliveryMethod: Record<DeliveryDtoMethod, string> = {
+  diambil_klien: "Diambil klien",
+  dikirim: "Dikirim perusahaan",
+};
+
+export const deliveryActionLabel: Record<string, string> = {
+  ship: "Tandai dikirim",
+  receive: "Tandai diterima klien",
+};
+
+export const complaintStatus: Record<ComplaintDtoStatus, StatusMeta> = {
+  baru: { label: "Baru", tone: "waiting" },
+  investigasi: { label: "Investigasi", tone: "progress" },
+  menunggu_klien: { label: "Menunggu klien", tone: "waiting" },
+  selesai: { label: "Selesai", tone: "success" },
+  ditolak: { label: "Ditolak", tone: "stopped" },
+};
+
+export const complaintType: Record<ComplaintDtoType, string> = {
+  kurang_qty: "Kekurangan qty",
+  kemasan_rusak: "Kemasan rusak",
+  cacat_terlihat: "Cacat terlihat",
+  cacat_tersembunyi: "Cacat tersembunyi",
+  lainnya: "Lainnya",
+};
+
+export const complaintActionLabel: Record<string, string> = {
+  start: "Mulai investigasi",
+  ask_client: "Tunggu tanggapan klien",
+  client_replied: "Klien sudah menanggapi",
+  resolve: "Tandai selesai",
+  reject: "Tolak komplain",
 };

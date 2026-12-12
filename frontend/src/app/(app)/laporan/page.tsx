@@ -11,7 +11,7 @@ import { useClientsList } from "@/lib/api/generated/endpoints/clients/clients";
 import { useReportsCatalog, useReportsPreview } from "@/lib/api/generated/endpoints/reports/reports";
 import { useUsersDirectory } from "@/lib/api/generated/endpoints/users/users";
 import type { ReportsPreviewParams } from "@/lib/api/generated/model";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatQty, formatRupiah } from "@/lib/format";
 
 const SELECT = "h-9 w-full rounded-md border bg-background px-3 text-sm";
 type Filters = Record<string, string>;
@@ -98,8 +98,8 @@ export default function ReportsPage() {
                         <tr key={i} className="border-t">
                           {res.columns.map((c) => {
                             const v = r[c.key];
-                            const shown = v === null || v === undefined ? "–" : c.type === "date" && typeof v === "string" && isoDate.test(v) ? formatDate(v) : String(v);
-                            return <td key={c.key} className={`px-3 py-2 ${c.type === "int" || c.type === "percent" ? "text-right tabular-nums" : ""}`}>{shown}</td>;
+                            const shown = v === null || v === undefined ? "–" : c.type === "date" && typeof v === "string" && isoDate.test(v) ? formatDate(v) : c.type === "money" ? formatRupiah(String(v)) : c.type === "qty" ? formatQty(String(v)) : String(v);
+                            return <td key={c.key} className={`px-3 py-2 ${c.type === "int" || c.type === "percent" || c.type === "money" || c.type === "qty" ? "text-right tabular-nums" : ""}`}>{shown}</td>;
                           })}
                         </tr>
                       ))}
@@ -121,7 +121,7 @@ export default function ReportsPage() {
         <div className="mt-8 rounded-lg border border-dashed p-4 text-sm">
           <p className="font-medium">Menyusul bersama modulnya</p>
           <ul className="mt-1 list-disc pl-5 text-muted-foreground">
-            {catalog.data!.data.pending.map((p) => <li key={p.code}>{p.code} · {p.name} (butuh {p.needs})</li>)}
+            {catalog.data!.data.pending.map((p) => <li key={p.code}>{p.code} · {p.name} ({p.needs})</li>)}
           </ul>
         </div>
       )}

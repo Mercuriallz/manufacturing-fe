@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { ProductionBatchDtoClient } from './productionBatchDtoClient';
+import type { ProductionBatchDtoComplaintsItem } from './productionBatchDtoComplaintsItem';
 import type { ProductionBatchDtoDelayReason } from './productionBatchDtoDelayReason';
 import type { ProductionBatchDtoPo } from './productionBatchDtoPo';
 import type { ProductionBatchDtoProduct } from './productionBatchDtoProduct';
@@ -39,6 +40,7 @@ export interface ProductionBatchDto {
   product: ProductionBatchDtoProduct;
   qcRecords: ProductionBatchDtoQcRecordsItem[];
   retainedSamples: ProductionBatchDtoRetainedSamplesItem[];
+  complaints: ProductionBatchDtoComplaintsItem[];
   createdAt: string;
   /** @nullable */
   createdBy: string | null;

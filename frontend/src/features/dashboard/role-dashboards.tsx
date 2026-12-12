@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, CalendarClock, ClipboardCheck, ClipboardList, FileSignature, FileText, FlaskConical, FolderKanban, Hourglass, Boxes, PackageCheck, PackageSearch, ShieldCheck, UserPlus, Users } from "lucide-react";
+import { AlertTriangle, CalendarClock, ClipboardCheck, ClipboardList, FileSignature, FileText, FlaskConical, FolderKanban, Hourglass, Boxes, Factory, MessageSquareWarning, PackageCheck, Truck, TestTubes, PackageSearch, ShieldCheck, UserPlus, Users } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
 import { ErrorState, PageSkeleton } from "@/components/app/states";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +18,7 @@ export function CsDashboard() {
   const q = useDashboardCs(REFRESH);
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, followUps, awaitingDocuments, awaitingSample, awaitingPo, inBpom, waitingModules, generatedAt } = q.data.data;
+  const { counts: c, followUps, awaitingDocuments, awaitingSample, awaitingPo, inBpom, complaints, deliveries, waitingModules, generatedAt } = q.data.data;
   return (
     <>
       <PageHeader title="Dashboard CS" description={`Pekerjaan klien dan tindak lanjut Anda · diperbarui ${formatDateTime(generatedAt)}`} />
@@ -29,6 +29,8 @@ export function CsDashboard() {
         <Stat label="Sampel dalam pengembangan" value={c.productsInDevelopment} href="/produk" icon={PackageSearch} />
  <Stat label="PO menunggu TTD klien" value={c.posAwaitingClient} href="/po?status=menunggu_ttd_klien" icon={FileSignature} tone="waiting" />
         <Stat label="Produk sedang diproses BPOM" value={c.productsInBpom} href="/bpom" icon={ShieldCheck} />
+        <Stat label="Komplain belum selesai" value={c.openComplaints} href="/komplain" icon={MessageSquareWarning} tone="waiting" />
+        <Stat label="Pengiriman/pengambilan terjadwal" value={c.scheduledDeliveries} href="/penyerahan" icon={Truck} />
         <Stat label="Follow-up hari ini" value={c.followUpsToday} href="/tugas" icon={ClipboardList} tone="waiting" />
         <Stat label="Tugas terbuka saya" value={c.myOpenTasks} href="/tugas" icon={ClipboardCheck} />
         <Stat label="Menunggu keputusan saya" value={c.approvalsWaiting} href="/persetujuan" icon={FileSignature} tone="waiting" />
@@ -39,6 +41,8 @@ export function CsDashboard() {
         <ItemList title="Produk menunggu tanggapan sampel" items={awaitingSample} emptyText="Tidak ada sampel yang menunggu" />
         <ItemList title="PO menunggu tanda tangan klien" items={awaitingPo} emptyText="Tidak ada PO yang menunggu klien" />
         <ItemList title="Produk dalam proses BPOM" items={inBpom} emptyText="Tidak ada produk dalam proses BPOM" />
+        <ItemList title="Komplain belum selesai" items={complaints} emptyText="Tidak ada komplain terbuka" />
+        <ItemList title="Jadwal pengiriman atau pengambilan" items={deliveries} emptyText="Tidak ada penyerahan terjadwal" />
       </div>
       <WaitingModules items={waitingModules} />
     </>
@@ -83,7 +87,7 @@ export function OpsDashboard() {
   const q = useDashboardOps(REFRESH);
   if (q.isPending) return <PageSkeleton rows={4} />;
   if (q.isError) return <ErrorState error={q.error} onRetry={() => q.refetch()} />;
-  const { counts: c, workload, notReadyProducts, stockAlerts, waitingModules, generatedAt } = q.data.data;
+  const { counts: c, workload, notReadyProducts, stockAlerts, runningBatches, qcPendingBatches, qcFailedBatches, readyToHandOver, waitingModules, generatedAt } = q.data.data;
   return (
     <>
       <PageHeader title="Dashboard Operasional" description={`Kesiapan produk dan beban kerja tim · diperbarui ${formatDateTime(generatedAt)}`} />
@@ -94,6 +98,12 @@ export function OpsDashboard() {
         <Stat label="Tugas terbuka" value={c.openTasks} href="/tugas" icon={ClipboardList} />
         <Stat label="Tugas terlambat" value={c.overdueTasks} hint="Aktif setelah Deadline Engine (Fase 3)" href="/tugas?overdue=true" icon={AlertTriangle} tone="danger" />
         <Stat label="Menunggu keputusan saya" value={c.approvalsWaiting} href="/persetujuan" icon={ClipboardCheck} tone="waiting" />
+        <Stat label="Produksi berjalan" value={c.productionsRunning} href="/produksi" icon={Factory} />
+        <Stat label="Jadwal produksi hari ini" value={c.productionsToday} href="/produksi" icon={Factory} tone="waiting" />
+        <Stat label="Produksi terlambat" value={c.productionsOverdue} href="/deadline" icon={AlertTriangle} tone="danger" />
+        <Stat label="Batch menunggu QC" value={c.batchesAwaitingQc} href="/produksi" icon={TestTubes} tone="waiting" />
+        <Stat label="Batch tidak lulus QC" value={c.batchesFailedQc} href="/produksi" icon={TestTubes} tone="danger" />
+        <Stat label="Siap diserahkan" value={c.batchesReadyToHandOver} href="/penyerahan" icon={Truck} />
         <Stat label="Peringatan stok kritis" value={stockAlerts.critical} href="/persediaan" icon={Boxes} tone="danger" />
         <Stat label="Peringatan stok lainnya" value={stockAlerts.warning} href="/persediaan" icon={Boxes} tone="waiting" />
       </section>
@@ -118,6 +128,10 @@ export function OpsDashboard() {
             <p className="mt-2 text-xs text-muted-foreground">Menampilkan {stockAlerts.items.length} dari {stockAlerts.critical + stockAlerts.warning} peringatan. <Link href="/persediaan" className="underline">Lihat semua</Link></p>
           )}
         </section>
+        <ItemList title="Produksi berjalan" items={runningBatches} emptyText="Tidak ada Batch yang sedang berjalan" />
+        <ItemList title="Batch menunggu QC" items={qcPendingBatches} emptyText="Tidak ada Batch menunggu QC" />
+        <ItemList title="Batch tidak lulus QC" items={qcFailedBatches} emptyText="Tidak ada Batch yang gagal QC" />
+        <ItemList title="Produk siap diserahkan" items={readyToHandOver} emptyText="Belum ada Batch lulus yang menunggu penyerahan" />
         <ItemList title="Produk belum siap diproduksi" items={notReadyProducts} emptyText="Semua produk aktif sudah siap" />
         <section aria-label="Beban kerja PIC Teknis">
           <h2 className="mb-2 text-sm font-semibold">Beban kerja per PIC</h2>

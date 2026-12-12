@@ -2,7 +2,7 @@
 export const DEADLINE_ENTITY_HREF: Record<string, string> = {
   clients: "/klien", products: "/produk", projects: "/proyek", agreements: "/perjanjian", bpom_notifications: "/bpom",
   purchase_orders: "/po", tasks: "/tugas", documents: "/dokumen", deposits: "/keuangan/deposit",
-  reconciliations: "/keuangan/rekonsiliasi", production_records: "/produksi", invoices: "/keuangan/invoice", invoice_requests: "/keuangan/permintaan",
+  reconciliations: "/keuangan/rekonsiliasi", production_records: "/produksi", deliveries: "/penyerahan", complaints: "/komplain", invoices: "/keuangan/invoice", invoice_requests: "/keuangan/permintaan",
   inventory_batches: "/persediaan/lot", purchase_requests: "/persediaan/purchase-request", stock_opname: "/persediaan/opname",
 };
 /** Entitas tanpa halaman detail: tautan menuju daftarnya saja. */

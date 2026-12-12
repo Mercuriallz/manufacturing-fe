@@ -13,4 +13,6 @@ export const ReportResultDtoColumnsItemType = {
   date: 'date',
   int: 'int',
   percent: 'percent',
+  money: 'money',
+  qty: 'qty',
 } as const;

@@ -68,7 +68,7 @@ export const ReportsPreviewResponse = zod.object({
   "columns": zod.array(zod.object({
   "key": zod.string(),
   "label": zod.string(),
-  "type": zod.enum(['text', 'date', 'int', 'percent']).optional()
+  "type": zod.enum(['text', 'date', 'int', 'percent', 'money', 'qty']).optional()
 })),
   "rows": zod.array(zod.record(zod.string(), zod.union([zod.union([zod.string(),zod.number()]),zod.null()]))),
   "meta": zod.object({

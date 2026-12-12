@@ -7,13 +7,17 @@
 import type { DashboardCsDtoAwaitingDocumentsItem } from './dashboardCsDtoAwaitingDocumentsItem';
 import type { DashboardCsDtoAwaitingPoItem } from './dashboardCsDtoAwaitingPoItem';
 import type { DashboardCsDtoAwaitingSampleItem } from './dashboardCsDtoAwaitingSampleItem';
+import type { DashboardCsDtoComplaintsItem } from './dashboardCsDtoComplaintsItem';
 import type { DashboardCsDtoCounts } from './dashboardCsDtoCounts';
+import type { DashboardCsDtoDeliveriesItem } from './dashboardCsDtoDeliveriesItem';
 import type { DashboardCsDtoFollowUpsItem } from './dashboardCsDtoFollowUpsItem';
 import type { DashboardCsDtoInBpomItem } from './dashboardCsDtoInBpomItem';
 
 export interface DashboardCsDto {
   generatedAt: string;
   counts: DashboardCsDtoCounts;
+  complaints: DashboardCsDtoComplaintsItem[];
+  deliveries: DashboardCsDtoDeliveriesItem[];
   followUps: DashboardCsDtoFollowUpsItem[];
   awaitingPo: DashboardCsDtoAwaitingPoItem[];
   awaitingDocuments: DashboardCsDtoAwaitingDocumentsItem[];

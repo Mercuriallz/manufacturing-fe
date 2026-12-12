@@ -61,4 +61,24 @@ export type DashboardDirectorDtoCounts = {
      * @maximum 9007199254740991
      */
   activePurchaseOrders: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  productionsInProgress: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  bpomNearDeadline: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  unpaidInvoices: number;
+  /**
+     * @minimum -9007199254740991
+     * @maximum 9007199254740991
+     */
+  openComplaints: number;
 };

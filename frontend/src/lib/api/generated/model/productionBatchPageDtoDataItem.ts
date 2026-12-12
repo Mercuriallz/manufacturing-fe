@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { ProductionBatchPageDtoDataItemClient } from './productionBatchPageDtoDataItemClient';
+import type { ProductionBatchPageDtoDataItemComplaintsItem } from './productionBatchPageDtoDataItemComplaintsItem';
 import type { ProductionBatchPageDtoDataItemDelayReason } from './productionBatchPageDtoDataItemDelayReason';
 import type { ProductionBatchPageDtoDataItemPo } from './productionBatchPageDtoDataItemPo';
 import type { ProductionBatchPageDtoDataItemProduct } from './productionBatchPageDtoDataItemProduct';
@@ -39,6 +40,7 @@ export type ProductionBatchPageDtoDataItem = {
   product: ProductionBatchPageDtoDataItemProduct;
   qcRecords: ProductionBatchPageDtoDataItemQcRecordsItem[];
   retainedSamples: ProductionBatchPageDtoDataItemRetainedSamplesItem[];
+  complaints: ProductionBatchPageDtoDataItemComplaintsItem[];
   createdAt: string;
   /** @nullable */
   createdBy: string | null;

@@ -16,6 +16,7 @@ export interface DashboardDirectorDto {
      */
   expiringWithinDays: number;
   counts: DashboardDirectorDtoCounts;
+  depositHeldTotal: string;
   delayByParty: DashboardDirectorDtoDelayByParty;
   attention: DashboardDirectorDtoAttentionItem[];
 }

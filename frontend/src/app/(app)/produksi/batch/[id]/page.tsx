@@ -22,7 +22,7 @@ import { useQcAvailableTransitions, useQcTransition } from "@/lib/api/generated/
 import type { ProductionBatchDtoQcRecordsItem } from "@/lib/api/generated/model";
 import { Can } from "@/lib/auth/session";
 import { formatDate, formatQty } from "@/lib/format";
-import { batchActionLabel, batchStatus, qcActionLabel, qcStatus } from "@/lib/format/status";
+import { batchActionLabel, batchStatus, complaintStatus, complaintType, qcActionLabel, qcStatus } from "@/lib/format/status";
 import { invalidateProduction } from "@/lib/query-keys";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -100,6 +100,7 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
         <TabsList>
           <TabsTrigger value="qc">QC ({b.qcRecords.length})</TabsTrigger>
           <TabsTrigger value="retained">Retained sample ({b.retainedSamples.length})</TabsTrigger>
+          <TabsTrigger value="komplain">Komplain ({b.complaints.length})</TabsTrigger>
           <TabsTrigger value="dokumen">Dokumen</TabsTrigger>
           <TabsTrigger value="riwayat">Riwayat</TabsTrigger>
         </TabsList>
@@ -128,6 +129,18 @@ export default function BatchDetailPage({ params }: { params: Promise<{ id: stri
             <div key={s.id} className="rounded-lg border p-3 text-sm">
               Qty {formatQty(s.qty, "")} · disimpan sampai {s.retainUntil ? formatDate(s.retainUntil) : "–"}
             </div>
+          ))}
+        </TabsContent>
+        <TabsContent value="komplain" className="space-y-2 pt-4">
+          {b.complaints.length === 0 && <p className="text-sm text-muted-foreground">Belum ada komplain untuk Batch ini.</p>}
+          {b.complaints.map((c) => (
+            <Link key={c.id} href={`/komplain/${c.id}`} className="flex flex-wrap items-center gap-3 rounded-lg border p-3 hover:bg-muted/50">
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium">{c.ticketNo}</p>
+                <p className="text-xs text-muted-foreground">{complaintType[c.type]} · {formatDate(c.reportedDate)}</p>
+              </div>
+              <StatusBadge meta={complaintStatus[c.status]} />
+            </Link>
           ))}
         </TabsContent>
         <TabsContent value="dokumen" className="pt-4"><DocumentList entityType="production_batches" entityId={id} /></TabsContent>
